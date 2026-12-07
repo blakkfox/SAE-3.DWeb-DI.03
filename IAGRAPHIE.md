@@ -19,6 +19,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `CLAUDE.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture du contenu par l'équipe.
 
+### 2026-12-07 — Passage sur `main` et suppression de la branche
+
+- **Demande :** mettre les changements directement sur `main` plutôt que sur une branche dédiée, puis supprimer cette branche.
+- **Ce que l'IA a fait :** intégration du commit sur `main` et envoi sur GitHub ; suppression de la branche locale. La suppression de la branche distante a été refusée par les droits de la session (erreur 403) : elle reste à supprimer à la main sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (cette entrée).
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
