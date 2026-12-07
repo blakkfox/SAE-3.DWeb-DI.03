@@ -1,0 +1,34 @@
+# SAÉ 3.DWeb-DI.03 — Visualisations de données pour le web
+
+BUT2 MMI · parcours DWDI · 2026-2027
+
+Récit de données interactif : 5 thèses sur un territoire, chacune confirmée, réfutée ou nuancée, données à l'appui.
+
+## Équipe
+
+- Matthias Accini
+- _(binôme)_
+
+**Paquet de thèses :** _(Eau et climat / Énergie / Mobilités et territoire)_
+
+## Arborescence
+
+```
+.
+├── README.md
+├── SOURCES.md            fiches sources (avant la revue de fin de J2)
+├── BILAN.md              bilan de prédiction (1 page)
+├── IAGRAPHIE.md          brouillon de l'IAgraphie (reprise en fin de récit)
+├── decisions/            journaux de décisions
+│   ├── DECISIONS.md      index + décisions communes
+│   └── these-1.md … these-5.md
+├── data/
+│   ├── raw/              fichiers bruts téléchargés
+│   └── processed/        données utilisées par les visualisations
+├── scripts/              scripts de préparation (reproductibles)
+└── site/                 récit de données (hébergement statique)
+```
+
+## Liens
+
+- Récit en ligne : _(à venir)_
