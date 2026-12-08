@@ -4,16 +4,15 @@ Une fiche par source retenue, remplie avant la revue de fin de J2.
 
 **Paquet Énergie** — territoire : région Nouvelle-Aquitaine (code INSEE 75).
 
-Les quatre sources sont publiées sur **ODRÉ** (Open Data Réseaux Énergies), la plateforme open data commune à RTE, NaTran et Teréga. Elles sont téléchargées filtrées sur la région 75 par l'API Opendatasoft v2.1 (`exports/csv`), avec le script reproductible [`scripts/telecharger_donnees.sh`](scripts/telecharger_donnees.sh). Les fichiers bruts sont dans [`data/raw/`](data/raw/).
+Les trois sources sont publiées sur **ODRÉ** (Open Data Réseaux Énergies), la plateforme open data commune à RTE, NaTran et Teréga. Elles sont téléchargées filtrées sur la région 75 par l'API Opendatasoft v2.1 (`exports/csv`), avec le script reproductible [`scripts/telecharger_donnees.sh`](scripts/telecharger_donnees.sh). Les fichiers bruts sont dans [`data/raw/`](data/raw/).
 
 | # | Source | Fichier brut | Thèses |
 |---|---|---|---|
 | 1 | Données éCO2mix régionales consolidées et définitives | `eco2mix-regional-cons-def_nouvelle-aquitaine.csv` | 1, 2, 3, 4, 5 |
 | 2 | Température quotidienne régionale | `temperature-quotidienne-regionale_nouvelle-aquitaine.csv` | 3 (2) |
-| 3 | Production régionale annuelle par filière | `prod-region-annuelle-filiere_nouvelle-aquitaine.csv` | 1, 4, 5 |
-| 4 | Parc régional annuel de production par filière | `parc-region-annuel-production-filiere_nouvelle-aquitaine.csv` | 4, 5 |
+| 3 | Parc régional annuel de production par filière | `parc-region-annuel-production-filiere_nouvelle-aquitaine.csv` | 4, 5 |
 
-**Règle d'usage commune :** tout **total annuel** de production vient de la source 3 ; tout calcul **infra-annuel** (saisons, jours, mois, échanges, consommation) vient de la source 1. Voir la limite « hydraulique » de la source 1.
+**Règle d'usage commune :** éCO2mix (source 1) est la **seule source** pour l'électricité (consommation, production, échanges), à toutes les échelles de temps : les totaux annuels sont recalculés en additionnant les demi-heures. Voir la décision [D-01](decisions/DECISIONS.md) et la limite « hydraulique » de la source 1.
 
 ---
 
@@ -27,8 +26,8 @@ Les quatre sources sont publiées sur **ODRÉ** (Open Data Réseaux Énergies), 
 | Granularité | Pas de **30 minutes** ; maille **région**. Valeurs en **MW** (puissance moyenne sur la demi-heure) : énergie en MWh = MW × 0,5. |
 | Format et accès | CSV (séparateur `;`), 239 568 lignes, 39 Mo. API publique sans clé. Quota de 50 000 appels API par utilisateur et par mois. Colonnes utilisées : `consommation`, `nucleaire`, `thermique`, `hydraulique`, `eolien`, `solaire`, `bioenergies`, `pompage`, `ech_physiques`, et les taux `tco_*` (couverture) et `tch_*` (charge). |
 | Licence | Licence Ouverte v2.0 (Etalab). Mention : « Source : RTE, éCO2mix — données régionales consolidées et définitives, via ODRÉ ». |
-| Limites repérées | **Signe des échanges** : `ech_physiques` est le solde avec les **régions limitrophes** ; il est **exportateur si négatif**, importateur si positif (définition officielle du champ). Il ne dit pas **quelle filière** est exportée. **Hydraulique** : de 2014 à 2020, la somme annuelle éCO2mix est environ 15 % inférieure au bilan annuel officiel (source 3), par exemple 4 121 contre 4 805 GWh en 2014. Les deux séries se rejoignent à partir de 2021. Selon RTE, les données sont « élaborées à partir des comptages et complétées par des forfaits », ce qui peut expliquer l'écart (hypothèse non vérifiée). Thermique et bioénergies montrent aussi de petits écarts. **Pas de puissance installée**. |
-| Pourquoi celle-ci | C'est la seule source qui donne **consommation, production par filière et échanges au même pas de temps**, nécessaire pour les saisons (thèse 2), le croisement avec la température (thèse 3), le détail mensuel de 2022 (thèse 4) et le solde exportateur (thèse 1). Alternatives écartées : `eco2mix-regional-tr` (temps réel, non consolidé) ; `consommation-annuelle-brute-regionale` (redondante : moins de 1,4 % d'écart avec la somme éCO2mix, et le gaz y est inutile) ; `fc-tc-regionaux-mensuels-enr` (taux de couverture et facteurs de charge recalculables à partir des sources 1 et 4). |
+| Limites repérées | **Signe des échanges** : `ech_physiques` est le solde avec les **régions limitrophes** ; il est **exportateur si négatif**, importateur si positif (définition officielle du champ). Il ne dit pas **quelle filière** est exportée. **Hydraulique** : de 2014 à 2020, la somme annuelle éCO2mix est environ 15 % inférieure au bilan annuel officiel de RTE (`prod-region-annuelle-filiere`, non retenu), par exemple 4 121 contre 4 805 GWh en 2014. Les deux séries se rejoignent à partir de 2021. **Solaire 2022-2024** : éCO2mix n'intègre pas la révision de RTE sur l'autoconsommation (4 702 contre 4 810 GWh en 2022, soit environ 2 %). **Pas de données avant 2013.** Selon RTE, les données sont « élaborées à partir des comptages et complétées par des forfaits », ce qui peut expliquer l'écart (hypothèse non vérifiée). Thermique et bioénergies montrent aussi de petits écarts. **Pas de puissance installée**. |
+| Pourquoi celle-ci | C'est la seule source qui donne **consommation, production par filière et échanges au même pas de temps**, nécessaire pour les saisons (thèse 2), le croisement avec la température (thèse 3), le détail mensuel de 2022 (thèse 4) et le solde exportateur (thèse 1). Alternatives écartées : `prod-region-annuelle-filiere` (production annuelle officielle révisée depuis 2008 : même grandeur à une autre échelle de temps, écartée pour garder une seule source, voir D-01) ; `prod-region-annuelle-enr` (mêmes valeurs que le précédent, hors bioénergies) ; `eco2mix-regional-tr` (temps réel, non consolidé) ; `consommation-annuelle-brute-regionale` (redondante : moins de 1,4 % d'écart avec la somme éCO2mix, et le gaz y est inutile) ; `fc-tc-regionaux-mensuels-enr` (taux de couverture et facteurs de charge recalculables à partir des sources 1 et 3). |
 
 ---
 
@@ -47,22 +46,7 @@ Les quatre sources sont publiées sur **ODRÉ** (Open Data Réseaux Énergies), 
 
 ---
 
-## Source 3 — Production régionale annuelle par filière (2008 à 2025)
-
-| Rubrique | Contenu |
-|---|---|
-| Thèse(s) concernée(s) | 1, 4, 5 |
-| Producteur et lien | **RTE**, NaTran, Teréga (bilans annuels). Jeu `prod-region-annuelle-filiere` : <https://odre.opendatasoft.com/explore/dataset/prod-region-annuelle-filiere/>. Téléchargé le 07/12/2026 (modifié le 07/05/2025, données traitées le 17/02/2026). |
-| Couverture | 2008 → 2025, Nouvelle-Aquitaine. 18 années, aucune valeur manquante. |
-| Granularité | **Année** ; maille **région**. Valeurs en **GWh**. |
-| Format et accès | CSV (`;`), 18 lignes. API publique sans clé. Colonnes : `production_nucleaire`, `production_thermique`, `production_hydraulique`, `production_eolienne`, `production_solaire`, `production_bioenergies`. Contient aussi des colonnes `geo_shape_region` et `geo_point_region` (contour de la région) inutiles, qui expliquent le poids du fichier (336 Ko). |
-| Licence | Licence Ouverte v2.0 (Etalab). Mention : « Source : RTE, NaTran, Teréga — production régionale annuelle par filière, via ODRÉ » (attribution des fonds cartographiques : INSEE, IGN, Natural Earth). |
-| Limites repérées | **Annuel uniquement** : pas de saisonnalité ni de détail mensuel. **Ni consommation ni échanges**. **Solaire révisé** : selon le producteur, « suite à un recalcul de l'autoconsommation photovoltaïque, la production photovoltaïque sur les années 2022 à 2024 a augmenté » (par exemple 4 810 GWh en 2022 contre 4 702 GWh dans éCO2mix). La série solaire n'est donc pas calculée de façon strictement identique sur toute la période. Bioénergies : total, **part non renouvelable incluse**. |
-| Pourquoi celle-ci | C'est la **série annuelle officielle et révisée**. Elle corrige l'hydraulique sous-estimée par éCO2mix avant 2021 (voir source 1) et remonte à **2008**, ce qui permet de situer 2022 sur une longue période (thèse 4) et de couvrir « dix ans » de solaire (thèse 5). Alternative écartée : `prod-region-annuelle-enr` (mêmes valeurs pour l'hydraulique, l'éolien et le solaire ; seule différence, la part renouvelable des bioénergies, environ 90 % du total). |
-
----
-
-## Source 4 — Parc régional annuel de production par filière
+## Source 3 — Parc régional annuel de production par filière
 
 | Rubrique | Contenu |
 |---|---|
@@ -72,5 +56,5 @@ Les quatre sources sont publiées sur **ODRÉ** (Open Data Réseaux Énergies), 
 | Granularité | **Année** (état au 31/12) ; maille **région**. Valeurs en **MW** (puissance installée). |
 | Format et accès | CSV (`;`), 18 lignes. API publique sans clé. Colonnes : `parc_nucleaire_mw`, `parc_thermique_fossile_mw`, `parc_hydraulique_mw`, `parc_eolien_mw`, `parc_solaire_mw`, `parc_bioenergies_mw` (plus `geo_*` inutiles). |
 | Licence | Licence Ouverte v2.0 (Etalab). Mention : « Source : RTE — parc régional annuel de production par filière, via ODRÉ ». |
-| Limites repérées | **Photographie au 31 décembre** : ne montre ni la date de mise en service en cours d'année ni la **disponibilité** réelle. Un réacteur à l'arrêt reste compté dans le parc. **Solaire révisé 2022-2024** (recalcul de l'autoconsommation, même remarque que la source 3). Couvre toutes les installations raccordées aux réseaux publics (RTE, Enedis, EDF SEI, ELD), donc pas l'autoconsommation non raccordée. |
+| Limites repérées | **Photographie au 31 décembre** : ne montre ni la date de mise en service en cours d'année ni la **disponibilité** réelle. Un réacteur à l'arrêt reste compté dans le parc. **Solaire révisé 2022-2024** : selon RTE, « suite à un recalcul de l'autoconsommation photovoltaïque, le parc photovoltaïque sur les années 2022 à 2024 a augmenté ». Couvre toutes les installations raccordées aux réseaux publics (RTE, Enedis, EDF SEI, ELD), donc pas l'autoconsommation non raccordée. |
 | Pourquoi celle-ci | C'est la **seule source de puissance installée** (absente d'éCO2mix). Elle permet de distinguer une **baisse de production à parc constant** (indisponibilité, thèse 4) d'une baisse de capacité, et de séparer dans la hausse du solaire ce qui vient de **nouvelles installations** de ce qui vient de l'ensoleillement (thèse 5). Alternative écartée : `parc-regional-annuel-prod-eolien-solaire` (valeurs identiques de 2008 à 2025 ; il ajoute seulement 2001-2007, où le solaire est quasi nul, et ne contient pas le nucléaire). |
