@@ -11,14 +11,15 @@ mkdir -p "$DEST"
 
 # jeu_de_données  champ_de_tri
 JEUX=(
-  "eco2mix-regional-cons-def date_heure"                  # conso, prod par filière, échanges — pas 30 min, 2013→
-  "temperature-quotidienne-regionale date"                # températures min/moy/max — jour, 2016→
-  "fc-tc-regionaux-mensuels-enr mois"                     # facteurs de charge / taux de couverture EnR — mois
-  "prod-region-annuelle-filiere annee"                    # production annuelle par filière (GWh)
-  "prod-region-annuelle-enr annee"                        # production annuelle renouvelable (GWh)
-  "parc-region-annuel-production-filiere annee"           # parc installé par filière (MW)
-  "parc-regional-annuel-prod-eolien-solaire annee"        # parc éolien et solaire (MW), 2001→
-  "consommation-annuelle-brute-regionale annee"           # consommation annuelle brute (GWh)
+  # Infra-annuel : consommation, production par filière, échanges — pas 30 min, 2013→
+  "eco2mix-regional-cons-def date_heure"
+  # Températures min/moy/max régionales — jour, 2016→
+  "temperature-quotidienne-regionale date"
+  # Production annuelle par filière (GWh), 2008→ — série officielle révisée :
+  # corrige l'hydraulique sous-estimée par éCO2mix avant 2021
+  "prod-region-annuelle-filiere annee"
+  # Puissance installée par filière (MW), 2008→ — absente d'éCO2mix
+  "parc-region-annuel-production-filiere annee"
 )
 
 for ligne in "${JEUX[@]}"; do
