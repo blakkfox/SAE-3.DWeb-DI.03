@@ -15,9 +15,6 @@ JEUX=(
   "eco2mix-regional-cons-def date_heure"
   # Températures min/moy/max régionales — jour, 2016→
   "temperature-quotidienne-regionale date"
-  # Production annuelle par filière (GWh), 2008→ — série officielle révisée :
-  # corrige l'hydraulique sous-estimée par éCO2mix avant 2021
-  "prod-region-annuelle-filiere annee"
   # Puissance installée par filière (MW), 2008→ — absente d'éCO2mix
   "parc-region-annuel-production-filiere annee"
 )
