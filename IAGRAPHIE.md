@@ -19,6 +19,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `CLAUDE.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture du contenu par l'équipe.
 
+### 2026-12-09 — Vérification de la disponibilité des fichiers de données
+
+- **Demande :** vérifier que chaque source a bien un fichier de données dans le dépôt (ou un extrait représentatif si la source est trop volumineuse), dans un format lisible dans un simple éditeur.
+- **Ce que l'IA a fait :** contrôle des trois sources de `SOURCES.md` : présence et suivi git des fichiers dans `data/raw/`, format (CSV texte UTF-8, séparateur `;`), structure (même nombre de colonnes sur toutes les lignes), empreintes SHA-256 identiques à celles des fiches sources. Signalement de deux points de confort de lecture (taille du fichier éCO2mix, colonne de géométrie très longue dans le fichier du parc). Aucune donnée modifiée.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
