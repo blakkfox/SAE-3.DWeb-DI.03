@@ -94,6 +94,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/preparer_donnees.py`, `data/processed/` (`bilan_annuel.csv`, `production_annuelle_long.csv`, `eco2mix_journalier.csv`, `eco2mix_mensuel.csv`, `eco2mix_annuel.csv`, `profil_horaire.csv`, `README.md`), `SOURCES.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le passage au parc moyen pour les facteurs de charge et la fenêtre de mesure de `date_obs` (non documentée par le producteur).
 
+### 2026-12-10 — Fusion du contrôle de la temporalité dans `main`
+
+- **Demande :** fusionner dans `main` la branche du contrôle de la temporalité.
+- **Ce que l'IA a fait :** fusion de `claude/bold-noether-aa0pfs` dans `main` (aucun conflit, `main` n'avait pas bougé depuis), puis relance de `scripts/preparer_donnees.py` pour vérifier que les tables fusionnées sont identiques à celles que produit le script et que les contrôles temporels passent.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée précédente).
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
