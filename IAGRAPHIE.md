@@ -115,6 +115,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-10 — Suppression des branches `claude/*` déjà fusionnées
+
+- **Demande :** supprimer les branches `claude/*` déjà fusionnées dans `main`.
+- **Ce que l'IA a fait :** contrôle que les 7 branches `claude/*` du dépôt sont entièrement contenues dans `main` (`charming-volta-r21ye7`, `clever-lovelace-uhgurq`, `cool-galileo-iwv1qd`, `great-hamilton-u2tbr9`, `keen-mayer-fwhhtd`, `vigilant-bell-bh7k15` et la branche de session `bold-noether-aa0pfs`) : c'est le cas, aucun travail ne serait perdu. La suppression a été refusée à la session, par git (erreur 403) puis par ses permissions : elle reste à faire par l'équipe sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
