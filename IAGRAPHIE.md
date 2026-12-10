@@ -19,6 +19,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `CLAUDE.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture du contenu par l'équipe.
 
+### 2026-12-10 — Renommage des branches selon leur contenu
+
+- **Demande :** renommer les branches du dépôt d'après ce qui a été fait dedans.
+- **Ce que l'IA a fait :** inventaire des branches et de leurs commits. Copie de `claude/clever-lovelace-uhgurq` vers `iagraphie/verification-fichiers-donnees` et de `claude/great-hamilton-u2tbr9` vers `iagraphie/tri-rapide-theses`. Repérage de deux doublons exacts : `claude/charming-volta-r21ye7` (= `donnees/ajout-donnees-brutes-odre`) et `claude/keen-mayer-fwhhtd` (= `donnees/preparation-tables-visualisations`). La suppression des anciens noms `claude/*` a été refusée à la session : elle reste à faire par l'équipe sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (aucun fichier de contenu touché ; seules des branches ont été créées).
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
