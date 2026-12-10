@@ -79,6 +79,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `SOURCES.md`, `decisions/DECISIONS.md`, `IAGRAPHIE.md`, `scripts/telecharger_donnees.sh`, `scripts/extraire_donnees_lisibles.py`, `scripts/preparer_donnees.py`, `data/raw/` (fichier de température remplacé), `data/extraits/` (fichier de température remplacé, README), `data/processed/` (`eco2mix_journalier.csv`, `eco2mix_mensuel.csv`, nouveau `temperature_departements_mensuelle.csv`, README).
 - **Vérification humaine :** relecture par l'équipe, en particulier le choix de la moyenne non pondérée (D-02).
 
+### 2026-12-10 — Fusion de la température départementale dans `main`
+
+- **Demande :** fusionner dans `main` la branche contenant le remplacement de la source 2.
+- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits, puis fusion de `claude/vigilant-bell-bh7k15` dans `main` sans conflit et envoi sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
