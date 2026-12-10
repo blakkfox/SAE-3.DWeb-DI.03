@@ -9,6 +9,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Rédaction du fichier `CLAUDE.md` et mise en place du journal d'utilisation de l'IA dans `IAGRAPHIE.md` | « Dans le fichier IAgraphie.md, explique l'utilisation de l'IA : fais un résumé de ce qu'on te demande de faire, et écris cette consigne dans un CLAUDE.md pour que tes prochaines utilisations la comprennent. » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Exploration rapide des données et verdict pressenti sur les cinq thèses | « Tu peux me dire déjà très rapidement lesquelles sont dans quel état » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Préparation de fichiers de données lisibles par source (extrait représentatif d'éCO2mix, retrait des colonnes géographiques), script d'extraction, liens dans les fiches sources, renommage des branches Git | « Pour chacune de vos sources : ayez dans votre repo un fichier de données (ou un extrait représentatif), lisible dans un simple éditeur, et indiquez dans chaque fiche source un lien vers ce fichier. Fais-le dans une nouvelle branche avec un nom normal, et renomme les branches avec des noms compréhensibles. » | AIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Script de préparation des données (nettoyage, agrégations, indicateurs calculés, contrôles de cohérence) et dictionnaire des données | « J'ai besoin que tu prennes les données brutes et que tu les processes pour qu'on puisse en faire quelque chose. » | GIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -20,6 +21,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Ce que l'IA a fait :** création de `CLAUDE.md` (consigne permanente : tenir à jour l'IAgraphie après chaque demande) ; ajout de ce journal et de la première ligne du tableau récapitulatif.
 - **Fichiers modifiés :** `CLAUDE.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture du contenu par l'équipe.
+
+### 2026-12-07 — Préparation des données brutes
+
+- **Demande :** traiter les données brutes pour les rendre exploitables dans les visualisations.
+- **Ce que l'IA a fait :** récupération des 8 fichiers bruts ODRÉ (Nouvelle-Aquitaine) et du script de téléchargement depuis la branche où ils avaient été ajoutés ; écriture de `scripts/preparer_donnees.py` (pandas) qui retire les colonnes géographiques, convertit les pas de 30 min éCO2mix en énergie (GWh) agrégée par jour, mois et année, fusionne températures, degrés-jours et facteurs de charge, construit un bilan annuel 2008-2025 (production, parc, consommation, part EnR, taux de couverture, solde exportateur, facteurs de charge), un format long par filière, des profils horaires moyens et le contour GeoJSON ; contrôles de cohérence (bilan production + échanges = consommation, écart avec les bilans RTE < 1,5 %) ; rédaction d'un dictionnaire des données.
+- **Fichiers modifiés :** `data/raw/*.csv`, `scripts/telecharger_donnees.sh`, `scripts/preparer_donnees.py`, `data/processed/*` (7 fichiers + `README.md`), `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
 
 ### 2026-12-08 — Fichiers de données par source
 
@@ -55,6 +63,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Ce que l'IA a fait :** comparaison de chaque branche distante avec `main`, puis fusion d'essai en local (rien n'a été poussé sur `main`). Seules `donnees/ajout-donnees-brutes-odre`, `donnees/sources-energie-odre` et leur doublon `claude/charming-volta-r21ye7` sont fusionnées. Les autres ne le sont pas : `iagraphie/verification-fichiers-donnees` passerait sans conflit ; `donnees/fichiers-par-source` (conflit dans `SOURCES.md`), `donnees/preparation-tables-visualisations` (conflit dans `scripts/telecharger_donnees.sh`), `iagraphie/tri-rapide-theses` et la branche de session (conflits dans `IAGRAPHIE.md`) demandent une résolution. Les deux branches `donnees/*` reposent encore sur `prod-region-annuelle-filiere`, jeu retiré par la décision D-01.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-10 — Fusion de toutes les branches dans `main`
+
+- **Demande :** fusionner dans `main` toutes les branches qui ne l'étaient pas.
+- **Ce que l'IA a fait :** fusion de `iagraphie/verification-fichiers-donnees`, `iagraphie/tri-rapide-theses` et de la branche de session (conflits du journal résolus en gardant toutes les entrées par ordre de date). Fusion de `donnees/fichiers-par-source` en gardant les fiches détaillées de `main` et en y ajoutant la rubrique « Fichier de données » ; l'extrait de `prod-region-annuelle-filiere` (jeu écarté par D-01) est retiré du script, de `data/extraits/` et de son README. Fusion de `donnees/preparation-tables-visualisations` adaptée à D-01 : les 5 fichiers bruts écartés ne sont pas repris, `scripts/telecharger_donnees.sh` reste celui de `main`, et `scripts/preparer_donnees.py` calcule désormais le bilan annuel à partir des sommes éCO2mix (2013 → 2025) et du parc installé, sans facteurs de charge mensuels ODRÉ ; le contour GeoJSON est pris dans le fichier du parc. Tables de `data/processed/` régénérées (contrôle : production − consommation = −échanges à 0,11 % près) et README mis à jour, notamment sur les bioénergies comptées en entier dans les EnR.
+- **Fichiers modifiés :** `IAGRAPHIE.md`, `SOURCES.md`, `scripts/extraire_donnees_lisibles.py`, `scripts/preparer_donnees.py`, `data/extraits/` (README et 3 fichiers CSV), `data/processed/` (7 fichiers et README).
+- **Vérification humaine :** relecture par l'équipe, en particulier le nouveau calcul de `bilan_annuel.csv`.
 
 ## Citations APA
 
