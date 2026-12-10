@@ -1,0 +1,10 @@
+etape,groupe,variation_gwh
+solde_2013,départ,5223
+nucleaire,non EnR,-523.3
+thermique,non EnR,-321.8
+hydraulique,EnR,-599.5
+eolien,EnR,3409.4
+solaire,EnR,6657.2
+bioenergies,EnR,375.7
+consommation,demande,3431.9
+solde_2025,arrivée,17652.5

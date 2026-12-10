@@ -26,6 +26,13 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 | `profil_horaire.csv` | année × mois × heure | 2013 → 2026 | courbes de charge types (ex. « cloche » solaire de juillet) |
 | `temperature_departements_mensuelle.csv` | mois × département | 2018-01 → 2026-11 | écarts de température entre départements, carte |
 | `region_nouvelle-aquitaine.geojson` | 1 polygone | — | carte / fond de contexte |
+| `these1_bilans_annuels.csv` | 1 ligne / année | 2013 → 2025 | thèse 1 : solde réel et soldes « sans EnR » / « sans nucléaire » |
+| `these1_decomposition.csv` | 1 ligne / étape | 2013 → 2025 | thèse 1 : cascade de la variation du solde |
+| `these1_pas30_annuel.csv` | 1 ligne / année | 2013 → 2025 | thèse 1 : part du temps en export, part dépendant des EnR |
+| `these1_mois_heure.csv` | année × mois × heure | 2013 → 2025 | thèse 1 : carte de chaleur des heures d'export |
+
+Les tables `these1_*` sont produites par `python3 scripts/analyser_these1.py` (après `preparer_donnees.py`) ;
+définitions dans l'en-tête du script et dans [`decisions/these-1.md`](../../decisions/these-1.md).
 
 ## Colonnes principales
 

@@ -1,6 +1,6 @@
 # Thèse 1 — La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables
 
-Statut : en revue
+Statut : en revue (verdict proposé : nuancée, à valider par l'équipe)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -79,11 +79,66 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 
 ## 6. Après exécution : pronostic vs résultats
 
-_(à remplir après l'analyse)_
+Calculs : `python3 scripts/analyser_these1.py` → `data/processed/these1_*.csv`. Solde = production − consommation
+(> 0 : export). Les chiffres ci-dessous sont en TWh (1 TWh = 1 000 GWh), années 2013-2025.
+
+| Année | Solde réel | Sans EnR | Sans nucléaire | EnR / conso | Nucléaire / conso |
+|---|---|---|---|---|---|
+| 2013 | +5,2 | −2,0 | −36,7 | 16 % | 94 % |
+| 2014 | +8,1 | +0,8 | −34,4 | 17 % | 101 % |
+| 2015 | +5,2 | −2,0 | −35,1 | 17 % | 94 % |
+| 2016 | +7,8 | −0,7 | −34,3 | 20 % | 96 % |
+| 2017 | +10,4 | +2,2 | −34,8 | 19 % | 102 % |
+| 2018 | +13,0 | +2,9 | −32,7 | 23 % | 104 % |
+| 2019 | +14,9 | +4,9 | −32,3 | 23 % | 109 % |
+| 2020 | +8,4 | −2,6 | −29,8 | 27 % | 92 % |
+| 2021 | +6,6 | −6,3 | −30,1 | 29 % | 84 % |
+| 2022 | **−6,3** | −18,6 | −28,1 | 30 % | 53 % |
+| 2023 | +11,9 | −3,0 | −25,2 | 37 % | 91 % |
+| 2024 | +14,9 | −1,5 | −23,8 | 40 % | 95 % |
+| 2025 | +17,7 | +0,6 | −23,7 | 41 % | 100 % |
+
+- **C1 — export : vrai.** La région exporte 12 années sur 13 (de 5 à 18 TWh par an). Seule exception : 2022, où elle
+  importe 6,3 TWh à cause de la chute du nucléaire (arrêts pour corrosion sous contrainte), alors que les EnR, elles,
+  étaient au niveau habituel.
+- **C2 — les EnR suffisent-elles ? Non.** Elles couvrent 16 % (2013) à 41 % (2025) de la consommation. Au pas de 30 min,
+  elles ne la couvrent jamais avant 2023, puis 0,2 % à 1,9 % du temps (2023-2025).
+- **C3 — sans EnR ? La région importerait 8 années sur 13** (2013, 2015, 2016, 2020 à 2024), dont toutes les années de
+  2020 à 2024. Elle exporterait encore en 2014, 2017-2019 et, de justesse, en 2025 (+0,6 TWh).
+- **C4 — sans nucléaire ? La région importerait toutes les années**, de 24 à 37 TWh, soit 58 % à 82 % de sa consommation.
+  Le nucléaire seul couvre 84 % à 109 % de la consommation (hors 2022).
+- **C5 — d'où vient la hausse de l'export (+12,4 TWh entre 2013 et 2025) ?** Solaire +6,7 TWh, éolien +3,4 TWh,
+  bioénergies +0,4 TWh, baisse de la consommation +3,4 TWh ; en sens inverse, hydraulique −0,6 TWh (année sèche en 2025),
+  nucléaire −0,5 TWh, thermique −0,3 TWh. **Les EnR expliquent l'essentiel de la hausse ; le nucléaire n'y contribue pas.**
+- **C6 — pas de 30 min :** la région exporte 66 % à 96 % du temps (21,6 % en 2022). Parmi ces moments, la part où
+  l'export disparaîtrait sans les EnR va de 23 % (2019) à 66 % (2021), autour de 40-48 % en 2023-2025. Elle dépend
+  fortement de l'heure : en été 2023-2025, entre 12 h et 15 h, l'export dépend des EnR (surtout du solaire) environ
+  80 % du temps, contre 12-16 % vers 4-5 h du matin. Sans le nucléaire, la région n'exporte presque jamais (au plus 2 %
+  du temps, en 2025).
+- **Sensibilité :** compter seulement la moitié des bioénergies comme renouvelable (part déchets inconnue) ajoute
+  environ 0,75 TWh au solde « sans EnR » : 2016 passerait à l'équilibre, les autres années ne changent pas de signe. La
+  sous-estimation de l'hydraulique de 2014 à 2020 (D-01) n'affecte pas le solde « sans EnR ». Les conclusions tiennent.
+
+**Lecture :** le nucléaire est **nécessaire chaque année** (sans lui, aucune exportation) et suffit certaines années ;
+les EnR ne **suffisent jamais**, mais elles sont **nécessaires la plupart des années**, de plus en plus souvent, et elles
+font toute la croissance de l'export depuis 2013. Le nucléaire couvre à peu près la consommation régionale ; les EnR
+produisent l'excédent qui part vers les voisins.
+
+**Verdict proposé : nuancée.** « La Nouvelle-Aquitaine exporte grâce à son nucléaire *et* à ses renouvelables : le
+nucléaire couvre ses propres besoins, les EnR font l'excédent. » L'énoncé est faux s'il veut dire que les EnR suffiraient
+à rendre la région exportatrice ; il est juste s'il veut dire que, sans elles, l'export disparaîtrait la plupart des
+années.
+
+**Pronostic vs résultat :** pronostic « nuancée, plutôt réfutée » (70 %). Le verdict reste « nuancée », mais il penche
+de l'autre côté : je pensais que la région exporterait encore sans les EnR la plupart des années, c'est l'inverse
+(8 années d'import sur 13). Raison de l'erreur : j'avais regardé le poids du nucléaire dans la *production* (70-85 %)
+au lieu de le comparer à la *consommation* (souvent un peu moins de 100 %). Le rôle des EnR dans la hausse de l'export
+(C5) était, lui, anticipé.
 
 ## Modifications du plan
 
-_(aucune pour l'instant)_
+- **T1-05** : la règle de verdict de la section 1 ne prévoyait pas le cas où **les deux filières sont nécessaires**.
+  Appliquée à la lettre, C3 donnerait « confirmée » ; le verdict proposé est « nuancée » pour tenir compte de C2 et C4.
 
 ## Entrées
 
@@ -116,3 +171,25 @@ _(aucune pour l'instant)_
   le calcul des critères C3 à C6.
 - **Alternatives écartées :** aucune.
 - **Raison :** consigne du journal : le pronostic est écrit avant l'exécution pour pouvoir le comparer au résultat.
+
+### T1-04 — 2026-12-10 15:05 — Exécution des calculs
+
+- **Décision :** script `scripts/analyser_these1.py`, qui réutilise le chargement d'éCO2mix de
+  `scripts/preparer_donnees.py` (recalage UTC compris) et écrit quatre tables : `these1_bilans_annuels.csv` (C1-C4),
+  `these1_decomposition.csv` (C5), `these1_pas30_annuel.csv` et `these1_mois_heure.csv` (C6). Au pas de 30 min,
+  « export grâce aux EnR » = la région exporte, et n'exporterait plus si l'on retirait la production EnR de ce pas.
+- **Alternatives écartées :** utiliser `ech_physiques` comme solde : écartée pour garder la même définition que les
+  contrefactuels (production − consommation) ; l'écart entre les deux est de 0,11 % par an au plus.
+- **Raison :** reproductibilité, une seule définition du solde à toutes les échelles.
+
+### T1-05 — 2026-12-10 15:10 — Verdict proposé : nuancée (modification de la règle)
+
+- **Décision :** proposer le verdict « nuancée » : le nucléaire est nécessaire chaque année, les EnR ne suffisent jamais
+  mais sont nécessaires 8 années sur 13 et font toute la hausse de l'export depuis 2013. **À valider par l'équipe.**
+- **Alternatives écartées :**
+  - *Confirmée*, en appliquant à la lettre le critère C3 de la règle (sans EnR, import la plupart des années) : écartée,
+    car C2 et C4 montrent que les EnR ne produisent qu'une partie de ce qu'il faut ; dire « grâce aux EnR » sans parler
+    du nucléaire tromperait le lecteur.
+  - *Réfutée* : écartée, car la région importerait la plupart des années sans les EnR.
+- **Raison :** la règle écrite en T1-01 était incomplète (elle ne traitait pas le cas où chaque filière est nécessaire
+  et aucune ne suffit) ; ce changement est signalé dans « Modifications du plan » plutôt que caché.
