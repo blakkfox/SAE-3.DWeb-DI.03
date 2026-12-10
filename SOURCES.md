@@ -57,7 +57,8 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 - **Changements d'heure** 🔢 :
   - **fin mars**, les créneaux locaux 02:00 et 02:30 (qui n'existent pas) sont présents et dupliquent les valeurs de 03:00 et 03:30 : **28 horodatages UTC en double** sur la période ;
   - **fin octobre**, l'heure répétée n'apparaît qu'une fois.
-  - Il faut donc utiliser `date` + `heure` comme clé. L'effet net sur un total annuel est quasi nul.
+  - L'effet net sur un total annuel est quasi nul (moins de 0,005 %), mais **un total journalier est faux d'environ 4 %** ces deux jours-là (une heure comptée en trop fin mars, une heure manquante fin octobre).
+  - Traitement retenu dans `scripts/preparer_donnees.py` : la série est recalée sur `date_heure` (UTC), les 28 doublons sont retirés, les 26 demi-heures manquantes d'octobre sont interpolées, puis tout est reconverti en heure de Paris. Le jour du passage à l'heure d'été compte alors **46** demi-heures et celui du passage à l'heure d'hiver **50**, comme dans la réalité : le jour éCO2mix coïncide avec le jour calendaire des températures (source 2).
 
 ### Format et accès
 - **Format** : CSV, UTF-8 avec BOM (caractère invisible en début de fichier, à lire en `utf-8-sig`), séparateur `;`, décimales avec `.`.
@@ -197,6 +198,8 @@ Remplace depuis le 10/12/2026 le jeu `temperature-quotidienne-regionale`, qui ne
 - **Consommation régionale, température départementale** : éCO2mix ne donne la consommation qu'à l'échelle de la région. Pour la jointure, on calcule une température « région » = **moyenne simple des 12 départements** (non pondérée). ❓ Une pondération par la population (la Gironde pèse environ un quart des habitants) serait plus fidèle à la consommation, mais demande une source de plus (INSEE) : choix à valider par l'équipe. 🔢 Cette moyenne simple est en moyenne 0,24 °C plus basse que l'ancienne série régionale (écart quotidien de −1,4 à +1,1 °C).
 - **Méthode départementale non documentée** ❓ : on ne sait pas quelles stations sont retenues dans chaque département ni comment elles sont combinées.
 - **`tmoy` est une moyenne conventionnelle** de `tmin` et `tmax`, pas une moyenne de mesures horaires.
+- **Alignement des jours avec éCO2mix** : la jointure se fait sur la date calendaire (`date_obs` = `date` locale d'éCO2mix, après recalage des changements d'heure, voir source 1). ❓ La fiche ne précise pas la fenêtre exacte de mesure (jour de 0 h à 24 h, ou convention Météo-France où `tmin` porte sur la nuit précédente). Le décalage possible est de quelques heures : sans effet sur les moyennes mensuelles et annuelles, à garder en tête pour une lecture jour par jour.
+- **Va plus loin qu'éCO2mix** : septembre à novembre 2026 n'ont pas de consommation en face. Ces mois restent dans `temperature_departements_mensuelle.csv`, mais aucune comparaison avec l'électricité n'est possible après le 31/08/2026.
 - **Producteur privé** : moins de documentation méthodologique publique que Météo-France.
 - **Température seule** : ni ensoleillement, ni vent, ni durée du jour. Or la durée du jour (éclairage) varie avec les saisons comme la température : les deux effets se confondent dans la thèse 3.
 
@@ -281,7 +284,7 @@ Remplace depuis le 10/12/2026 le jeu `temperature-quotidienne-regionale`, qui ne
 
 ### Limites repérées
 - **Puissance installée ≠ puissance disponible** : un réacteur à l'arrêt (maintenance, contrôle) reste compté. En 2022, le parc nucléaire reste à 6 630 MW. La source montre donc qu'**aucune centrale n'a fermé**, mais **ne dit rien des arrêts** ; ceux-ci se lisent dans la production (source 1).
-- **Photographie au 31 décembre** : une installation mise en service en cours d'année est comptée pour l'année entière. Pour calculer un facteur de charge, mieux vaut utiliser la moyenne du parc entre le 31/12 de l'année précédente et celui de l'année.
+- **Photographie au 31 décembre** : une installation mise en service en cours d'année est comptée pour l'année entière. Pour calculer un facteur de charge, mieux vaut utiliser la moyenne du parc entre le 31/12 de l'année précédente et celui de l'année. **C'est ce que fait désormais `bilan_annuel.csv`** (colonnes `parc_moyen_<filière>_mw`, utilisées pour `fc_<filière>_pct`) ; le parc au 31/12 reste disponible dans `parc_<filière>_mw`. Le parc 2012 sert à calculer la moyenne de 2013.
 - **Saut de l'hydraulique en 2014 : +463 MW** en un an (1 764 → 2 227 MW), sans évolution comparable ensuite. ❓ Probablement un changement de périmètre de comptage plutôt que de nouveaux barrages. Il coïncide avec le début de l'écart hydraulique d'éCO2mix.
 - **Solaire révisé pour 2022-2024** 📄 (autoconsommation) : la série n'est pas calculée de façon strictement identique sur toute la période (thèse 5).
 - **Installations raccordées aux réseaux publics uniquement.**

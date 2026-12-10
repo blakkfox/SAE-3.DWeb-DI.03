@@ -18,7 +18,7 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 
 | Fichier | Grain | Période | Usage typique |
 |---|---|---|---|
-| `bilan_annuel.csv` | 1 ligne / année complète | 2013 → 2025 | évolutions, mix, parc, indicateurs |
+| `bilan_annuel.csv` | 1 ligne / année complète | 2013 → 2025 (climat dès 2018) | évolutions, mix, parc, indicateurs, conso vs climat |
 | `production_annuelle_long.csv` | année × filière | 2013 → 2025 | aires empilées, barres groupées (format « tidy » pour D3 / Observable Plot) |
 | `eco2mix_journalier.csv` | 1 ligne / jour | 2013-01-01 → 2026-08-31 (températures dès 2018) | calendrier thermique, conso vs température, records |
 | `eco2mix_mensuel.csv` | 1 ligne / mois | 2013-01 → 2026-08 (températures dès 2018-01) | saisonnalité, température mensuelle |
@@ -32,23 +32,27 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 ### `bilan_annuel.csv`
 - `prod_<filiere>_gwh` : production annuelle, somme éCO2mix (filières : nucleaire, thermique, hydraulique, eolien, solaire, bioenergies).
 - `conso_electricite_gwh`, `echanges_gwh` : consommation et solde des échanges, sommes éCO2mix.
-- `parc_<filiere>_mw` : puissance installée au 31/12.
+- `parc_<filiere>_mw` : puissance installée au 31/12 ; `parc_moyen_<filiere>_mw` : moyenne du 31/12 de N-1 et de N
+  (parc « en service » pendant l'année).
+- `tmoy` (moyenne des jours), `dju_chauffage`, `dju_climatisation` (sommes annuelles) : climat de l'année,
+  rempli seulement si tous les jours ont une température (2018 → 2025), vide avant.
 - **Calculées :** `prod_totale_gwh` ; `prod_enr_gwh` (hydro + éolien + solaire + bioénergies) ;
   `part_enr_production_pct`, `part_nucleaire_production_pct` ; `couverture_conso_par_prod_pct` et
   `couverture_conso_par_enr_pct` (production / consommation) ; `solde_export_gwh` (production − consommation) ;
-  `fc_<filiere>_pct` = production / (parc × heures de l'année).
+  `fc_<filiere>_pct` = production / (parc **moyen** × heures de l'année).
 
 ### `eco2mix_journalier.csv` / `eco2mix_mensuel.csv` / `eco2mix_annuel.csv`
 - `<filiere>_gwh`, `consommation_gwh`, `production_totale_gwh`, `production_enr_gwh`, `echanges_gwh`
   = Σ puissance (MW) × 0,5 h / 1000.
 - `pointe_conso_mw` / `creux_conso_mw` : max / min de la consommation sur la période (pas 30 min).
 - `taux_couverture_enr_pct`, `taux_couverture_prod_pct` : production (EnR / totale) ÷ consommation.
-- `nb_pas` : nombre de pas de 30 min agrégés (48 par jour) ; `nature` : définitives / consolidées.
-- Journalier seulement : `annee`, `mois`, `jour_semaine` (1 = lundi), `tmin`, `tmax`, `tmoy`
+- `nb_pas` : nombre de pas de 30 min agrégés (48 par jour, **46** le jour du passage à l'heure d'été, **50** à l'heure d'hiver) ;
+  `nb_pas_interpoles` : pas comblés par interpolation ; `nature` : définitives / consolidées.
+- Journalier seulement : `annee`, `mois`, `jour_semaine` (1 = lundi), `jour_complet`, `tmin`, `tmax`, `tmoy`
   (**moyenne simple des 12 départements**, non pondérée), `dju_chauffage` / `dju_climatisation`
   (degrés-jours base 18 °C, calculés sur cette `tmoy`).
-- Mensuel seulement : `tmoy`, DJU cumulés.
-- Annuel seulement : `annee_complete`.
+- Mensuel seulement : `mois_complet`, `tmoy`, DJU cumulés.
+- Annuel seulement : `annee_complete` (tous les pas de l'année présents).
 
 ### `temperature_departements_mensuelle.csv`
 `mois` (AAAA-MM), `code_insee_departement`, `departement`, `tmin`, `tmax`, `tmoy` (moyennes des jours du mois),
@@ -57,18 +61,39 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 ### `profil_horaire.csv`
 Puissance moyenne (MW) par `annee`, `mois`, `heure` (heure locale 0–23) pour la consommation, chaque filière et `ech_physiques_mw`.
 
+## Couverture temporelle et période commune
+
+| Source | Pas | Début | Fin | Années complètes |
+|---|---|---|---|---|
+| éCO2mix (1) | 30 min | 01/01/2013 | 31/08/2026 | 2013 → 2025 |
+| Température départementale (2) | jour | 01/01/2018 | 30/11/2026 | 2018 → 2025 |
+| Parc installé (3) | année (31/12) | 2008 | 2025 | 2008 → 2025 |
+
+- **Période commune aux trois sources : 2018 → 2025** (8 années complètes). Électricité × température au jour ou au mois :
+  du 01/01/2018 au 31/08/2026.
+- Toutes les tables utilisent le **jour calendaire de Paris** : un jour éCO2mix va de 00:00 à 24:00 heure locale, comme
+  `date_obs` de la température.
+- Avant 2018, `tmin`, `tmax`, `tmoy` et les DJU sont vides (pas de valeur inventée).
+- 2026 : à exclure des comparaisons annuelles (`annee_complete` = faux) ; mois complets jusqu'en 2026-08.
+- Le script vérifie à chaque exécution que chaque jour, mois et année a le nombre de demi-heures attendu, que la
+  température a bien 12 départements par jour sans trou, et affiche la période commune.
+
 ## Traitements et limites
 
 - Colonnes géographiques (`geo_shape_region`, `geo_point_region`) retirées des tables et extraites une seule fois dans le GeoJSON.
-- Horodatage : on garde la date et l'heure **locales** fournies par RTE (48 pas par jour, y compris aux changements d'heure).
-- Valeurs « ND » → vides ; 2 trous ponctuels de consommation (début 2013) comblés par interpolation linéaire (≤ 1 h).
+- Horodatage : la série est recalée sur l'horodatage **UTC** (`date_heure`) puis reconvertie en heure de Paris. Le fichier
+  brut force 48 pas par jour local : il **duplique** une heure le jour du passage à l'heure d'été (28 doublons retirés)
+  et en **perd** une le jour du passage à l'heure d'hiver (26 demi-heures interpolées). Sans ce recalage, ces jours-là
+  étaient faux d'environ 4 % ; l'effet sur les totaux annuels est inférieur à 0,005 %.
+- Valeurs « ND » → vides, comblées par interpolation linéaire (≤ 1 h) : 01/01/2026 00:00 et les heures d'hiver ci-dessus.
+  Seule la toute première demi-heure (01/01/2013 00:00) reste vide.
 - **Contrôle réalisé :** production − consommation = −échanges à 0,11 % près chaque année.
 - Écarts connus avec les bilans annuels officiels de RTE (acceptés par D-01, voir `SOURCES.md`) :
   hydraulique environ 15 % plus basse de 2014 à 2020 ; solaire 2022-2024 sans la révision de l'autoconsommation (≈ 2 %).
 - Bioénergies : éCO2mix ne sépare pas la part non renouvelable (déchets) ; elles sont comptées **en entier**
   dans les EnR (`prod_enr_gwh`, `production_enr_gwh`), ce qui surestime légèrement les renouvelables.
-- Facteur de charge annuel calculé avec le parc **de fin d'année** : il sous-estime les filières en forte
-  croissance (solaire). Les taux de charge `tch_*` d'éCO2mix (depuis 2020) peuvent servir de contrôle.
+- Facteur de charge annuel calculé avec le parc **moyen** de l'année (et non plus celui du 31/12, qui sous-estimait
+  les filières en forte croissance comme le solaire). Les taux de charge `tch_*` d'éCO2mix (depuis 2020) peuvent servir de contrôle.
 - 2022 : chute du nucléaire (arrêts pour corrosion sous contrainte) → région importatrice cette année-là.
 - Température : la moyenne des départements n'est pas pondérée par la population (choix à valider, voir D-02) ;
   elle est en moyenne 0,24 °C plus basse que l'ancienne série régionale de Weathernews.
