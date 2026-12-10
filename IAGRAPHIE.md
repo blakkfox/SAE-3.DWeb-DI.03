@@ -87,6 +87,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-10 — Vérification de la présence des données sur GitHub
+
+- **Demande :** un équipier ne voit pas les données sur GitHub ; vérifier si c'est normal.
+- **Ce que l'IA a fait :** contrôle sur GitHub (branche `main`, branche par défaut) : les fichiers de `data/raw/`, `data/extraits/` et `data/processed/` sont bien présents, y compris la nouvelle température départementale. Causes probables côté équipier : dépôt local non mis à jour (`git pull`), autre branche consultée, ou aperçu GitHub indisponible pour le fichier éCO2mix de 40 Mo. Aucune donnée modifiée.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ### 2026-12-10 — Traitement de la température départementale et contrôle de la temporalité
 
 - **Demande :** traiter le nouveau type de donnée (température par département) et vérifier sa temporalité par rapport aux autres sources, pour que tout soit prêt à l'usage.
@@ -99,6 +106,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Demande :** fusionner dans `main` la branche du contrôle de la temporalité.
 - **Ce que l'IA a fait :** fusion de `claude/bold-noether-aa0pfs` dans `main` (aucun conflit, `main` n'avait pas bougé depuis), puis relance de `scripts/preparer_donnees.py` pour vérifier que les tables fusionnées sont identiques à celles que produit le script et que les contrôles temporels passent.
 - **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée précédente).
+- **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-10 — Fusion de la note « présence des données sur GitHub » dans `main`
+
+- **Demande :** ajouter aussi dans `main` la note IAgraphie laissée par une autre session sur `claude/vigilant-bell-bh7k15`.
+- **Ce que l'IA a fait :** fusion de cette branche dans `main` ; conflit dans `IAGRAPHIE.md` résolu en gardant toutes les entrées, par ordre chronologique. Aucun autre fichier touché.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
 ## Citations APA
