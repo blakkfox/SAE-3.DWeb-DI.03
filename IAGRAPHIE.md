@@ -86,6 +86,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-10 — Vérification de la présence des données sur GitHub
+
+- **Demande :** un équipier ne voit pas les données sur GitHub ; vérifier si c'est normal.
+- **Ce que l'IA a fait :** contrôle sur GitHub (branche `main`, branche par défaut) : les fichiers de `data/raw/`, `data/extraits/` et `data/processed/` sont bien présents, y compris la nouvelle température départementale. Causes probables côté équipier : dépôt local non mis à jour (`git pull`), autre branche consultée, ou aperçu GitHub indisponible pour le fichier éCO2mix de 40 Mo. Aucune donnée modifiée.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
