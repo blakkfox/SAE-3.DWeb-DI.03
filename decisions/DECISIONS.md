@@ -16,7 +16,7 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
 
 - **Décision :** retenir trois jeux de données ODRÉ pour la Nouvelle-Aquitaine (code région 75) :
   1. `eco2mix-regional-cons-def` (RTE) : **seule source** pour la consommation, la production par filière et les échanges, à toutes les échelles de temps. Les totaux annuels sont recalculés en additionnant les demi-heures.
-  2. `temperature-quotidienne-regionale` (Weathernews France) : la température, absente d'éCO2mix.
+  2. `temperature-quotidienne-regionale` (Weathernews France) : la température, absente d'éCO2mix. *Remplacé par `temperature-quotidienne-departementale` (D-02).*
   3. `parc-region-annuel-production-filiere` (RTE) : la puissance installée, absente d'éCO2mix.
 
   Le jeu `prod-region-annuelle-filiere` est retiré.
@@ -29,3 +29,15 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
   - Le **solaire 2022-2024** n'intègre pas la révision de RTE sur l'autoconsommation (par exemple 4 702 GWh dans éCO2mix contre 4 810 GWh dans le bilan révisé pour 2022, soit environ 2 %).
   - Pas de données de production **avant 2013**.
   - Le nucléaire, l'éolien et le solaire concordent à 1 à 2 % près avec le bilan officiel : l'impact sur les thèses 4 et 5 est faible.
+
+### D-02 — 2026-12-10 12:50 — Température : jeu départemental au lieu du jeu régional
+
+- **Décision :** remplacer `temperature-quotidienne-regionale` par `temperature-quotidienne-departementale` (Weathernews France, ODRÉ), filtré sur les 12 départements de la Nouvelle-Aquitaine. Pour la jointure avec la consommation régionale d'éCO2mix, la température « région » d'un jour est la **moyenne simple des 12 départements** (un jour incomplet serait laissé vide). Les valeurs par département sont gardées pour les visualisations (`temperature_departements_mensuelle.csv`).
+- **Alternatives écartées :**
+  - *Garder le jeu régional* : une seule moyenne pour toute la région, méthode d'agrégation non documentée, 37 jours manquants. Seul avantage : il commence en 2016.
+  - *Stations Météo-France (data.gouv.fr)* : méthode transparente et historique long, mais ce sont des stations, pas des moyennes départementales ; il faudrait les choisir et les agréger nous-mêmes.
+  - *Moyenne pondérée par la population* : plus proche de la consommation (la Gironde pèse environ un quart des habitants), mais demande une source de plus (INSEE). **À valider par l'équipe.**
+- **Raison :** voir les écarts réels entre départements (en moyenne 5,1 °C entre le plus froid et le plus chaud un même jour) et rendre la moyenne régionale transparente, calculée par l'équipe. Série complète, sans jour manquant.
+- **Conséquences acceptées :**
+  - La thèse 3 est étudiée sur **2018-2025** (8 ans) au lieu de 2016-2025.
+  - La moyenne simple des départements est en moyenne 0,24 °C plus basse que l'ancienne série régionale ; les valeurs de température et de degrés-jours de `data/processed/` changent en conséquence.

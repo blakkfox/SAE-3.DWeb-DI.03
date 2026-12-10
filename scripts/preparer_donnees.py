@@ -6,16 +6,19 @@ des tables propres et légères dans data/processed/. Conformément à la décis
 D-01, éCO2mix est la seule source pour l'électricité : les totaux annuels sont
 recalculés en additionnant les demi-heures. Le parc installé vient de
 parc-region-annuel-production-filiere, la température de
-temperature-quotidienne-regionale.
+temperature-quotidienne-departementale (12 départements de la région ; la
+température « région » est leur moyenne simple, non pondérée).
 
   bilan_annuel.csv            une ligne par année complète (2013→2025) :
                               production par filière, parc installé,
                               consommation, échanges, indicateurs
   production_annuelle_long.csv  même chose en format long (annee, filiere, …)
   eco2mix_journalier.csv      énergie par jour (GWh) + pointe + températures
+                              (moyenne des 12 départements)
   eco2mix_mensuel.csv         énergie par mois (GWh) + température
   eco2mix_annuel.csv          sommes annuelles issues d'éCO2mix (2026 incluse)
   profil_horaire.csv          puissance moyenne (MW) par mois et heure de la journée
+  temperature_departements_mensuelle.csv  température par mois et par département
   region_nouvelle-aquitaine.geojson  contour de la région
 
 Usage : python3 scripts/preparer_donnees.py
@@ -142,9 +145,33 @@ def agreger(e: pd.DataFrame, cle: str) -> pd.DataFrame:
     return energie.reset_index()
 
 
-def journalier(e: pd.DataFrame) -> pd.DataFrame:
+def temperature_departements() -> pd.DataFrame:
+    """Températures quotidiennes des 12 départements (une ligne par jour et département)."""
+    t = lire("temperature-quotidienne-departementale").rename(columns={"date_obs": "date"})
+    t["code_insee_departement"] = t["code_insee_departement"].astype(str).str.zfill(2)
+    return t[["date", "code_insee_departement", "departement", "tmin", "tmax", "tmoy"]]
+
+
+def temperature_region(t: pd.DataFrame) -> pd.DataFrame:
+    """Température « région » d'un jour = moyenne simple des départements présents
+    ce jour-là (non pondérée par la population ni la surface). Un jour où il
+    manque un département est laissé vide plutôt que moyenné sur moins de 12."""
+    g = t.groupby("date")
+    r = g[["tmin", "tmax", "tmoy"]].mean()
+    r[g.size() < 12] = float("nan")
+    return r.reset_index()
+
+
+def temperature_departements_mensuelle(t: pd.DataFrame) -> pd.DataFrame:
+    m = t.assign(mois=t["date"].str[:7]).groupby(["mois", "code_insee_departement", "departement"])
+    out = m[["tmin", "tmax", "tmoy"]].mean()
+    out["nb_jours"] = m.size()
+    return out.reset_index().round(2)
+
+
+def journalier(e: pd.DataFrame, temp: pd.DataFrame) -> pd.DataFrame:
     j = agreger(e, "date")
-    t = lire("temperature-quotidienne-regionale")[["date", "tmin", "tmax", "tmoy"]]
+    t = temperature_region(temp)
     j = j.merge(t, on="date", how="left")
     d = pd.to_datetime(j["date"])
     j.insert(1, "annee", d.dt.year)
@@ -216,12 +243,14 @@ def main() -> None:
     print("Préparation des données →", OUT.relative_to(RACINE))
 
     e = charger_eco2mix()
-    j = journalier(e)
+    temp = temperature_departements()
+    j = journalier(e, temp)
     ecrire(j, "eco2mix_journalier.csv")
     ecrire(mensuel(e, j), "eco2mix_mensuel.csv")
     a = annuel_eco2mix(e)
     ecrire(a, "eco2mix_annuel.csv")
     ecrire(profil_horaire(e), "profil_horaire.csv")
+    ecrire(temperature_departements_mensuelle(temp), "temperature_departements_mensuelle.csv")
 
     bilan = bilan_annuel(a)
     ecrire(bilan, "bilan_annuel.csv")

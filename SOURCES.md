@@ -12,7 +12,7 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 | # | Source | Producteur | Fichier brut | Fichier lisible | Thèses |
 |---|---|---|---|---|---|
 | 1 | Données éCO2mix régionales consolidées et définitives | RTE | `eco2mix-regional-cons-def_nouvelle-aquitaine.csv` | [extrait 2022](data/extraits/eco2mix-regional-cons-def_nouvelle-aquitaine_extrait-2022.csv) | 1, 2, 3, 4, 5 |
-| 2 | Température quotidienne régionale | Weathernews France | `temperature-quotidienne-regionale_nouvelle-aquitaine.csv` | [complet](data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv) | 3 (2) |
+| 2 | Température quotidienne départementale (12 départements) | Weathernews France | `temperature-quotidienne-departementale_nouvelle-aquitaine.csv` | [complet](data/extraits/temperature-quotidienne-departementale_nouvelle-aquitaine.csv) | 3 (2) |
 | 3 | Parc régional annuel de production par filière | RTE | `parc-region-annuel-production-filiere_nouvelle-aquitaine.csv` | [complet, sans `geo_*`](data/extraits/parc-region-annuel-production-filiere_nouvelle-aquitaine_sans-geo.csv) | 4, 5 (1) |
 
 ---
@@ -23,7 +23,7 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 **1, 2, 3, 4, 5.**
 - **Thèse 1** : solde des échanges (`ech_physiques`), production par filière, consommation.
 - **Thèse 2** : consommation agrégée par mois ou par saison (2013-2025).
-- **Thèse 3** : consommation agrégée par jour, croisée avec la source 2 (2016-2025).
+- **Thèse 3** : consommation agrégée par jour, croisée avec la source 2 (2018-2025).
 - **Thèse 4** : production totale et par filière, annuelle et mensuelle ; 2022 comparé à 2013-2025.
 - **Thèse 5** : production solaire annuelle (2015-2025).
 
@@ -135,75 +135,79 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 
 ---
 
-## Source 2 — Température quotidienne régionale (depuis janvier 2016)
+## Source 2 — Température quotidienne départementale (depuis janvier 2018)
+
+Remplace depuis le 10/12/2026 le jeu `temperature-quotidienne-regionale`, qui ne donnait qu'une seule moyenne pour toute la Nouvelle-Aquitaine (voir [D-02](decisions/DECISIONS.md)).
 
 ### Thèse(s) concernée(s)
 **3**, et **2** en complément.
-- **Thèse 3** : jointure par `date` avec la consommation journalière d'éCO2mix ; relation température / consommation sur 2016-2025.
-- **Thèse 2** : illustrer l'écart de température entre l'hiver et l'été.
+- **Thèse 3** : jointure par date avec la consommation journalière d'éCO2mix ; relation température / consommation sur **2018-2025**. La température « région » utilisée pour la jointure est la moyenne des 12 départements (voir « Limites »).
+- **Thèse 2** : illustrer l'écart de température entre l'hiver et l'été, et entre les départements (littoral, Limousin, piémont pyrénéen).
 
 ### Producteur et lien
 - **Producteur** 📄 : **Weathernews France**, société privée de services météorologiques. Le jeu est diffusé sur ODRÉ.
 - **Origine des mesures** 📄 : « mesures officielles du réseau de stations météorologiques françaises » (réseau Météo-France).
-- **Titre officiel** : *Température quotidienne régionale (depuis janvier 2016)*. Identifiant : `temperature-quotidienne-regionale`.
-- **Page d'accès** : <https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-regionale/>
-- **Requête utilisée** : `https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/temperature-quotidienne-regionale/exports/csv?where=code_insee_region%3D%2275%22&order_by=date&delimiter=%3B`
-- **Date de téléchargement** : 07/12/2026, 14:36 (heure de Paris). Mise à jour 📄 : mensuelle.
+- **Titre officiel** : *Température quotidienne départementale (depuis janvier 2018)*. Identifiant : `temperature-quotidienne-departementale`.
+- **Page d'accès** : <https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-departementale/>
+- **Requête utilisée** (filtre sur les 12 départements de la région, le jeu n'a pas de colonne région) : `https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/temperature-quotidienne-departementale/exports/csv?where=code_insee_departement%20in%20(%2216%22%2C%2217%22%2C%2219%22%2C%2223%22%2C%2224%22%2C%2233%22%2C%2240%22%2C%2247%22%2C%2264%22%2C%2279%22%2C%2286%22%2C%2287%22)&order_by=date_obs%2Ccode_insee_departement&delimiter=%3B`
+- **Date de téléchargement** : 10/12/2026, 12:51 (heure de Paris). Mise à jour 📄 : mensuelle (début de mois) ; données traitées le 03/12/2026.
 
 ### Couverture
-- **Période** 🔢 : du 01/01/2016 au 30/11/2026.
-- **Zone** : région Nouvelle-Aquitaine, une valeur agrégée pour toute la région.
-- **Complétude** 🔢 : **3 950 jours sur 3 987, soit 37 jours manquants (0,9 %)**. Aucun doublon ni valeur vide sur les jours présents.
-- **Motif des trous** 🔢 : presque toujours le **dernier jour du mois**. C'est systématique depuis mars 2024 (chaque fin de mois, plus le 30 et le 31/12/2024). Avant, quelques cas isolés : 30/04/2021, 31/07 et 31/08/2022, 31/01, 28/02, 31/08 et 31/10/2023. ❓ Bug probable de publication.
-- **Jours par an** 🔢 : 2016 : 366 · 2017-2019 : 365 · 2020 : 366 · 2021 : 364 · 2022 : 363 · 2023 : 361 · **2024 : 355 · 2025 : 353** · 2026 : 327 (jusqu'au 30/11).
-- **Période commune avec éCO2mix** : du 01/01/2016 au 31/08/2026, soit **2016-2025 en années complètes**.
+- **Période** 🔢 : du 01/01/2018 au 30/11/2026.
+- **Zone** : les **12 départements** de la Nouvelle-Aquitaine : Charente (16), Charente-Maritime (17), Corrèze (19), Creuse (23), Dordogne (24), Gironde (33), Landes (40), Lot-et-Garonne (47), Pyrénées-Atlantiques (64), Deux-Sèvres (79), Vienne (86), Haute-Vienne (87).
+- **Complétude** 🔢 : **3 256 jours × 12 départements = 39 072 lignes, aucun jour manquant**, aucun doublon, aucune valeur vide. (Le jeu régional perdait 37 jours, presque tous des fins de mois.)
+- **Jours par an** 🔢 : 2018-2019 : 365 · 2020 : 366 · 2021-2023 : 365 · 2024 : 366 · 2025 : 365 · 2026 : 334 (jusqu'au 30/11).
+- **Période commune avec éCO2mix** : du 01/01/2018 au 31/08/2026, soit **2018-2025 en années complètes**.
 
 ### Granularité
 - **Pas de temps** : **jour**.
-- **Échelle spatiale** : **région**, une température agrégée pour la Nouvelle-Aquitaine.
-- **Unité** : degré Celsius (°C), deux décimales.
+- **Échelle spatiale** : **département**, une température par département et par jour.
+- **Unité** : degré Celsius (°C), deux décimales au plus.
 
 ### Format et accès
 - **Format** : CSV, UTF-8 avec BOM, séparateur `;`, décimales avec `.`.
-- **Volume** : 3 950 lignes, 291 805 octets, 7 colonnes. SHA-256 🔢 : `9409d19ce7ef00ee7629e631918fc1072788c32a9667469ec52992d0210e44a3`.
+- **Volume** : 39 072 lignes, 1 636 449 octets, 6 colonnes. SHA-256 🔢 : `631d0bd7135a299946248808dda13a956f72983053bc890d0cb189cc3802229b`.
 - **Accès** : API publique Opendatasoft Explore v2.1, sans clé.
-- **Colonnes** (définitions 📄, statistiques 🔢, min / moyenne / max) :
+- **Colonnes** (définitions 📄, statistiques 🔢 sur les 12 départements, min / moyenne / max) :
 
 | Colonne | Contenu | Unité | Min / Moy / Max |
 |---|---|---|---|
-| `id` | Date + code région (ex. `2016-01-01T00:00:00-75`) | — | — |
-| `date` | Date de l'observation (clé de jointure avec éCO2mix) | AAAA-MM-JJ | — |
-| `code_insee_region`, `region` | Région (75, Nouvelle-Aquitaine) | — | — |
-| `tmin` | Température minimale quotidienne | °C | −6,74 (27/02/2018) / 9,64 / 23,70 (25/06/2026) |
-| `tmax` | Température maximale quotidienne | °C | −0,06 (18/01/2017) / 19,23 / 41,27 (24/06/2026) |
-| `tmoy` | Température moyenne quotidienne | °C | −2,82 (27/02/2018) / 14,44 / 32,34 (24/06/2026) |
+| `date_obs` | Date de l'observation (clé de jointure avec éCO2mix) | AAAA-MM-JJ | — |
+| `code_insee_departement`, `departement` | Département (code INSEE et nom) | — | — |
+| `tmin` | Température minimale quotidienne | °C | −13,4 (28/02/2018, Creuse) / 9,50 / 26,2 (23/06/2026, Vienne) |
+| `tmax` | Température maximale quotidienne | °C | −2,9 (27/02/2018, Creuse) / 19,26 / 43,27 (23/06/2026, Gironde) |
+| `tmoy` | Température moyenne quotidienne | °C | −7,0 (28/02/2018, Creuse) / 14,38 / 33,95 (23/06/2026, Vienne) |
 
 🔢 Cohérence : aucun jour où `tmin` > `tmax`. `tmoy` = (`tmin` + `tmax`) ÷ 2 à 0,005 °C près.
 
+🔢 **Écarts entre départements** : `tmoy` moyenne 2018-2026 de **12,2 °C en Creuse** à **15,6 °C dans les Pyrénées-Atlantiques** ; un même jour, l'écart entre le département le plus froid et le plus chaud est en moyenne de **5,1 °C** (jusqu'à 14 °C). C'est précisément ce que la moyenne régionale effaçait.
+
 ### Fichier de données
-- **Complet** : [`data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv`](data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv) (3 950 jours, 285 Ko).
-- **Fichier brut** : [`data/raw/temperature-quotidienne-regionale_nouvelle-aquitaine.csv`](data/raw/temperature-quotidienne-regionale_nouvelle-aquitaine.csv).
+- **Complet** : [`data/extraits/temperature-quotidienne-departementale_nouvelle-aquitaine.csv`](data/extraits/temperature-quotidienne-departementale_nouvelle-aquitaine.csv) (39 072 lignes, 1,6 Mo).
+- **Fichier brut** : [`data/raw/temperature-quotidienne-departementale_nouvelle-aquitaine.csv`](data/raw/temperature-quotidienne-departementale_nouvelle-aquitaine.csv).
+- **Tables préparées** : `tmin`, `tmax`, `tmoy` de [`data/processed/eco2mix_journalier.csv`](data/processed/eco2mix_journalier.csv) (moyenne des 12 départements) et [`data/processed/temperature_departements_mensuelle.csv`](data/processed/temperature_departements_mensuelle.csv) (mois × département).
 
 ### Licence
 - 📄 **Licence Ouverte v2.0 (Etalab)** : réutilisation libre avec mention de la source et de la date de mise à jour.
-- **Mention à citer** : « Source : Weathernews France, température quotidienne régionale (ODRÉ) ».
-- **Référence** : Weathernews France. (2026). *Température quotidienne régionale (depuis janvier 2016)* [Jeu de données]. ODRÉ. https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-regionale/ (consulté le 7 décembre 2026).
+- **Mention à citer** : « Source : Weathernews France, température quotidienne départementale (ODRÉ) ».
+- **Référence** : Weathernews France. (2026). *Température quotidienne départementale (depuis janvier 2018)* [Jeu de données]. ODRÉ. https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-departementale/ (consulté le 10 décembre 2026).
 
 ### Limites repérées
-- **Commence en 2016** : la thèse 3 ne peut être testée que sur **2016-2025**, pas sur 2013-2015.
-- **Méthode d'agrégation régionale non documentée** ❓ : on ne sait ni quelles stations sont retenues ni comment elles sont pondérées (surface ? population ?). Une moyenne régionale lisse les écarts entre le littoral atlantique, le Limousin et les Pyrénées.
+- **Commence en 2018** (contre 2016 pour le jeu régional) : la thèse 3 ne peut être testée que sur **2018-2025**, soit 8 années au lieu de 10.
+- **Consommation régionale, température départementale** : éCO2mix ne donne la consommation qu'à l'échelle de la région. Pour la jointure, on calcule une température « région » = **moyenne simple des 12 départements** (non pondérée). ❓ Une pondération par la population (la Gironde pèse environ un quart des habitants) serait plus fidèle à la consommation, mais demande une source de plus (INSEE) : choix à valider par l'équipe. 🔢 Cette moyenne simple est en moyenne 0,24 °C plus basse que l'ancienne série régionale (écart quotidien de −1,4 à +1,1 °C).
+- **Méthode départementale non documentée** ❓ : on ne sait pas quelles stations sont retenues dans chaque département ni comment elles sont combinées.
 - **`tmoy` est une moyenne conventionnelle** de `tmin` et `tmax`, pas une moyenne de mesures horaires.
-- **37 jours manquants**, à exclure de la jointure. Comme ce sont presque toujours des fins de mois, ils ne devraient pas biaiser la relation, mais 2024 et 2025 comptent environ 12 jours de moins.
 - **Producteur privé** : moins de documentation méthodologique publique que Météo-France.
 - **Température seule** : ni ensoleillement, ni vent, ni durée du jour. Or la durée du jour (éclairage) varie avec les saisons comme la température : les deux effets se confondent dans la thèse 3.
 
 ### Pourquoi celle-ci
-- **Même maille que la consommation** (région, jour) : jointure directe avec éCO2mix agrégé par jour, sans construire nous-mêmes de moyenne régionale, ce qui serait un choix méthodologique de plus à défendre.
-- **Même plateforme et même licence** que les données électriques.
+- **Des valeurs par département** : on voit les écarts réels entre le littoral, le Limousin et le piémont pyrénéen, au lieu d'une moyenne régionale dont la méthode n'était pas documentée. La moyenne régionale devient un calcul de l'équipe, transparent et vérifiable.
+- **Série complète** : aucun jour manquant, contre 37 dans le jeu régional.
+- **Même producteur, même plateforme et même licence** que l'ancienne source et que les données électriques.
 - **Alternatives envisagées** :
-  - `temperature-quotidienne-departementale` (même producteur) : il faudrait choisir et pondérer les 12 départements nous-mêmes.
-  - Stations Météo-France (data.gouv.fr) : historique plus long et méthode transparente, mais l'agrégation régionale est à construire.
-  - **À reconsidérer** si une période antérieure à 2016 est jugée nécessaire ou si la méthode d'agrégation est contestée.
+  - `temperature-quotidienne-regionale` (source précédente) : une seule valeur pour la région, méthode d'agrégation non documentée, 37 jours manquants ; seul avantage, elle commence en 2016. Remplacée (D-02).
+  - Stations Météo-France (data.gouv.fr, données quotidiennes par département) : historique plus long et méthode transparente, mais ce sont des **stations**, pas des moyennes départementales : il faudrait choisir les stations et les agréger nous-mêmes.
+  - **À reconsidérer** si 2016-2017 sont jugées nécessaires pour la thèse 3.
 
 ---
 
