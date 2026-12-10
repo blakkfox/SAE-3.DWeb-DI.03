@@ -3,17 +3,17 @@
 Une fiche par source retenue, remplie avant la revue de fin de J2.
 
 **Paquet Énergie** — territoire : région **Nouvelle-Aquitaine** (code INSEE région **75**).
-Trois sources retenues, toutes diffusées sur **ODRÉ** (Open Data Réseaux Énergies, <https://odre.opendatasoft.com/>), la plateforme open data de RTE, NaTran et Teréga. Elles sont téléchargées avec le script reproductible [`scripts/telecharger_donnees.sh`](scripts/telecharger_donnees.sh) dans [`data/raw/`](data/raw/), et les fichiers bruts ne sont jamais modifiés à la main.
+Trois sources retenues, toutes diffusées sur **ODRÉ** (Open Data Réseaux Énergies, <https://odre.opendatasoft.com/>), la plateforme open data de RTE, NaTran et Teréga. Elles sont téléchargées avec le script reproductible [`scripts/telecharger_donnees.sh`](scripts/telecharger_donnees.sh) dans [`data/raw/`](data/raw/), et les fichiers bruts ne sont jamais modifiés à la main. Une version **lisible dans un simple éditeur de texte** de chaque source (extrait représentatif quand le fichier complet est trop volumineux) est dans [`data/extraits/`](data/extraits/) ; chaque fiche y renvoie à la rubrique « Fichier de données ».
 
 Règle d'usage ([D-01](decisions/DECISIONS.md)) : éCO2mix (source 1) est la **seule source pour l'électricité** à toutes les échelles de temps. Les totaux mensuels et annuels sont recalculés en additionnant les demi-heures.
 
 Légende : 📄 information officielle du producteur · 🔢 constat calculé par l'équipe sur le fichier brut · ❓ hypothèse à confirmer.
 
-| # | Source | Producteur | Fichier brut | Thèses |
-|---|---|---|---|---|
-| 1 | Données éCO2mix régionales consolidées et définitives | RTE | `eco2mix-regional-cons-def_nouvelle-aquitaine.csv` | 1, 2, 3, 4, 5 |
-| 2 | Température quotidienne régionale | Weathernews France | `temperature-quotidienne-regionale_nouvelle-aquitaine.csv` | 3 (2) |
-| 3 | Parc régional annuel de production par filière | RTE | `parc-region-annuel-production-filiere_nouvelle-aquitaine.csv` | 4, 5 (1) |
+| # | Source | Producteur | Fichier brut | Fichier lisible | Thèses |
+|---|---|---|---|---|---|
+| 1 | Données éCO2mix régionales consolidées et définitives | RTE | `eco2mix-regional-cons-def_nouvelle-aquitaine.csv` | [extrait 2022](data/extraits/eco2mix-regional-cons-def_nouvelle-aquitaine_extrait-2022.csv) | 1, 2, 3, 4, 5 |
+| 2 | Température quotidienne régionale | Weathernews France | `temperature-quotidienne-regionale_nouvelle-aquitaine.csv` | [complet](data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv) | 3 (2) |
+| 3 | Parc régional annuel de production par filière | RTE | `parc-region-annuel-production-filiere_nouvelle-aquitaine.csv` | [complet, sans `geo_*`](data/extraits/parc-region-annuel-production-filiere_nouvelle-aquitaine_sans-geo.csv) | 4, 5 (1) |
 
 ---
 
@@ -85,6 +85,10 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 | `tco_<filière>` | 📄 Taux de couverture : part de la consommation régionale couverte par la filière | % | ex. nucléaire 7 / 89 / 203 |
 | `tch_<filière>` | 📄 Taux de charge : production ÷ capacité installée et en service | % | ex. nucléaire 4 / 62 / 102 |
 | `column_30` | Colonne vide (artefact de publication) | — | toujours vide |
+
+### Fichier de données
+- **Extrait représentatif** : [`data/extraits/eco2mix-regional-cons-def_nouvelle-aquitaine_extrait-2022.csv`](data/extraits/eco2mix-regional-cons-def_nouvelle-aquitaine_extrait-2022.csv) — année 2022 complète (17 520 demi-heures, toutes les colonnes, 3,4 Mo).
+- **Fichier complet** 2013 → 2026 (38 Mo, trop lourd pour un éditeur) : [`data/raw/eco2mix-regional-cons-def_nouvelle-aquitaine.csv`](data/raw/eco2mix-regional-cons-def_nouvelle-aquitaine.csv).
 
 ### Licence
 - 📄 **Licence Ouverte v2.0 (Etalab)** : <https://www.etalab.gouv.fr/wp-content/uploads/2017/04/ETALAB-Licence-Ouverte-v2.0.pdf>. Réutilisation libre, y compris commerciale, à condition de **mentionner la source et la date de dernière mise à jour**.
@@ -176,6 +180,10 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 
 🔢 Cohérence : aucun jour où `tmin` > `tmax`. `tmoy` = (`tmin` + `tmax`) ÷ 2 à 0,005 °C près.
 
+### Fichier de données
+- **Complet** : [`data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv`](data/extraits/temperature-quotidienne-regionale_nouvelle-aquitaine.csv) (3 950 jours, 285 Ko).
+- **Fichier brut** : [`data/raw/temperature-quotidienne-regionale_nouvelle-aquitaine.csv`](data/raw/temperature-quotidienne-regionale_nouvelle-aquitaine.csv).
+
 ### Licence
 - 📄 **Licence Ouverte v2.0 (Etalab)** : réutilisation libre avec mention de la source et de la date de mise à jour.
 - **Mention à citer** : « Source : Weathernews France, température quotidienne régionale (ODRÉ) ».
@@ -257,6 +265,10 @@ Légende : 📄 information officielle du producteur · 🔢 constat calculé pa
 | 2023 | 6 630 | 570 | 2 241 | 1 864 | 4 546 | 359 |
 | 2024 | 6 630 | 567 | 2 236 | 2 082 | 5 610 | 357 |
 | 2025 | 6 630 | 552 | 2 238 | 2 152 | 6 782 | 358 |
+
+### Fichier de données
+- **Complet** : [`data/extraits/parc-region-annuel-production-filiere_nouvelle-aquitaine_sans-geo.csv`](data/extraits/parc-region-annuel-production-filiere_nouvelle-aquitaine_sans-geo.csv) (18 années ; colonnes `geo_*` retirées pour la lisibilité).
+- **Fichier brut** : [`data/raw/parc-region-annuel-production-filiere_nouvelle-aquitaine.csv`](data/raw/parc-region-annuel-production-filiere_nouvelle-aquitaine.csv).
 
 ### Licence
 - 📄 **Licence Ouverte v2.0 (Etalab)** : réutilisation libre avec mention de la source et de la date de mise à jour. Attribution des fonds cartographiques 📄 : INSEE, IGN, Natural Earth (concerne seulement les colonnes `geo_*`, non utilisées).

@@ -24,6 +24,7 @@ Récit de données interactif : 5 thèses sur un territoire, chacune confirmée,
 │   └── these-1.md … these-5.md
 ├── data/
 │   ├── raw/              fichiers bruts téléchargés
+│   ├── extraits/         une version lisible par source (liée depuis SOURCES.md)
 │   └── processed/        données utilisées par les visualisations
 ├── scripts/              scripts de préparation (reproductibles)
 └── site/                 récit de données (hébergement statique)
