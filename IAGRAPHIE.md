@@ -34,6 +34,20 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-10 — Renommage des branches selon leur contenu
+
+- **Demande :** renommer les branches du dépôt d'après ce qui a été fait dedans.
+- **Ce que l'IA a fait :** inventaire des branches et de leurs commits. Copie de `claude/clever-lovelace-uhgurq` vers `iagraphie/verification-fichiers-donnees` et de `claude/great-hamilton-u2tbr9` vers `iagraphie/tri-rapide-theses`. Repérage de deux doublons exacts : `claude/charming-volta-r21ye7` (= `donnees/ajout-donnees-brutes-odre`) et `claude/keen-mayer-fwhhtd` (= `donnees/preparation-tables-visualisations`). La suppression des anciens noms `claude/*` a été refusée à la session : elle reste à faire par l'équipe sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (aucun fichier de contenu touché ; seules des branches ont été créées).
+- **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-10 — Vérification des fusions dans `main`
+
+- **Demande :** vérifier que toutes les branches sont bien fusionnées dans `main`.
+- **Ce que l'IA a fait :** comparaison de chaque branche distante avec `main`, puis fusion d'essai en local (rien n'a été poussé sur `main`). Seules `donnees/ajout-donnees-brutes-odre`, `donnees/sources-energie-odre` et leur doublon `claude/charming-volta-r21ye7` sont fusionnées. Les autres ne le sont pas : `iagraphie/verification-fichiers-donnees` passerait sans conflit ; `donnees/fichiers-par-source` (conflit dans `SOURCES.md`), `donnees/preparation-tables-visualisations` (conflit dans `scripts/telecharger_donnees.sh`), `iagraphie/tri-rapide-theses` et la branche de session (conflits dans `IAGRAPHIE.md`) demandent une résolution. Les deux branches `donnees/*` reposent encore sur `prod-region-annuelle-filiere`, jeu retiré par la décision D-01.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
