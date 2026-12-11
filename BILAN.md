@@ -14,7 +14,7 @@
 
 | Thèse | Verdict pressenti (confiance) | Verdict obtenu | Écart expliqué |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Nuancée, plutôt réfutée (≈ 70 %) | Nuancée, penchant vers confirmée _(à valider)_ : nucléaire nécessaire chaque année, EnR nécessaires 8 années sur 13 sans jamais suffire | Poids du nucléaire jugé sur la production (70-85 %) au lieu de la consommation (souvent < 100 %) : sans EnR, la région importerait plus souvent que prévu |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |

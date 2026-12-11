@@ -12,6 +12,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Script de préparation des données (nettoyage, agrégations, indicateurs calculés, contrôles de cohérence) et dictionnaire des données | « J'ai besoin que tu prennes les données brutes et que tu les processes pour qu'on puisse en faire quelque chose. » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Recherche et remplacement d'une source de données (température régionale → départementale), adaptation des scripts, de la fiche source et des tables préparées | « La source n°2 sur la météo fait une moyenne sur la Nouvelle-Aquitaine entière. Est-ce que tu pourrais me la remplacer par une qui a des moyennes par département ? » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Contrôle de l'alignement temporel des sources (changements d'heure, période commune, parc moyen) et correction du script de préparation | « Thomas a ajouté un nouveau type de donnée, tu peux les process et vérifie bien la temporalité par rapport aux autres données, fais en sorte que tout soit nickel pour les utiliser plus tard » | AIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse : cadrage et critères de verdict, pronostic, script de calcul (bilans contrefactuels, décomposition, pas de 30 min), verdict proposé dans le journal de décisions | « Ok maintenant les données sont normalement toutes processed. On va commencer à répondre aux thèses proposées. Commençons par la thèse 1 » | GIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -120,6 +121,20 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Demande :** supprimer les branches `claude/*` déjà fusionnées dans `main`.
 - **Ce que l'IA a fait :** contrôle que les 7 branches `claude/*` du dépôt sont entièrement contenues dans `main` (`charming-volta-r21ye7`, `clever-lovelace-uhgurq`, `cool-galileo-iwv1qd`, `great-hamilton-u2tbr9`, `keen-mayer-fwhhtd`, `vigilant-bell-bh7k15` et la branche de session `bold-noether-aa0pfs`) : c'est le cas, aucun travail ne serait perdu. La suppression a été refusée à la session, par git (erreur 403) puis par ses permissions : elle reste à faire par l'équipe sur GitHub.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-10 — Thèse 1 : export d'électricité et EnR
+
+- **Demande :** commencer à répondre aux thèses, en commençant par la thèse 1 (« La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables », formulation confirmée par l'utilisateur, l'énoncé n'étant pas écrit dans le dépôt).
+- **Ce que l'IA a fait :** rédaction dans `decisions/these-1.md`, avant tout calcul, du cadrage, des critères de verdict (C1 à C6 : export, suffisance et nécessité des EnR, rôle du nucléaire, origine de la hausse de l'export, pas de 30 min), du choix des données et des visualisations, et du pronostic (commit séparé). Écriture de `scripts/analyser_these1.py` (bilans contrefactuels « sans EnR » / « sans nucléaire », décomposition 2013 → 2025, parts de temps en export au pas de 30 min) qui produit quatre tables `these1_*.csv`. Résultat : la région exporte 12 années sur 13 ; sans nucléaire elle importerait toujours, sans EnR elle importerait 8 années sur 13 ; les EnR font toute la hausse de l'export. Verdict proposé « nuancée », avec une modification de la règle de verdict signalée (T1-05). Mise à jour du bilan de prédiction et du README des données.
+- **Fichiers modifiés :** `decisions/these-1.md`, `scripts/analyser_these1.py`, `data/processed/these1_bilans_annuels.csv`, `data/processed/these1_decomposition.csv`, `data/processed/these1_pas30_annuel.csv`, `data/processed/these1_mois_heure.csv`, `data/processed/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le verdict (T1-05), la méthode contrefactuelle et le choix de la librairie de visualisation.
+
+### 2026-12-11 — Fusion de la thèse 1 dans `main`
+
+- **Demande :** fusionner dans `main` le travail sur la thèse 1.
+- **Ce que l'IA a fait :** fusion de `claude/amazing-maxwell-pyfc2p` dans `main` ; un seul conflit, dans `IAGRAPHIE.md`, résolu en gardant toutes les entrées par ordre chronologique. Relance de `scripts/analyser_these1.py` pour vérifier que les tables `these1_*.csv` fusionnées sont identiques à celles que produit le script.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 1 : export d'électricité et EnR »).
 - **Vérification humaine :** relecture par l'équipe.
 
 ## Citations APA
