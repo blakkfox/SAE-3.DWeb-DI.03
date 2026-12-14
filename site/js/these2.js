@@ -1,8 +1,9 @@
 // Thèse 2 — « La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été »
 //
 // Figure 2.1 (Observable Plot) : saisonnalité mois par mois.
-// Figure 2.2 (D3 sur mesure) : rapport hiver / été par année, curseur de seuil,
-//   choix de l'indicateur, et courbe de sensibilité liée (vues liées).
+// Figure 2.2 (D3 sur mesure) : « combien de plus en hiver ? » par année (en %),
+//   curseur de seuil, choix de la comparaison, et vue liée : compteur + bande
+//   qui montre pour quels seuils la thèse tient toutes / certaines / aucune année(s).
 // Figure 2.3 (Observable Plot) : distribution des jours d'hiver et d'été.
 
 import {
@@ -14,14 +15,13 @@ const d3 = window.d3;
 const Plot = window.Plot;
 
 const SEUIL_PRINCIPAL = 1.25; // fixé avant calcul (decisions/these-2.md)
-const MARGE = 0.10;           // marge exigée pour « confirmée »
 const DERNIER_COUPLE = 2025;  // été 2025 / hiver 2025-2026
 
 const INDICATEURS = {
-  I1: { colonne: "rapport_djf_jja", nom: "hiver / été", nbCol: "nb_annees_I1" },
-  I2: { colonne: "rapport_semestres", nom: "semestre d'hiver / semestre d'été", nbCol: "nb_annees_I2" },
-  I3: { colonne: "rapport_mois_max_min", nom: "mois max / mois min", nbCol: "nb_annees_I3" },
-  I4: { colonne: "rapport_pointes", nom: "pointe d'hiver / pointe d'été", nbCol: "nb_annees_I4" },
+  I1: { colonne: "rapport_djf_jja", court: "Hiver / été", nom: "hiver (déc.-fév.) comparé à l'été (juin-août)", nbCol: "nb_annees_I1" },
+  I2: { colonne: "rapport_semestres", court: "6 mois froids / 6 mois chauds", nom: "6 mois froids (oct.-mars) comparés aux 6 mois chauds", nbCol: "nb_annees_I2" },
+  I3: { colonne: "rapport_mois_max_min", court: "Mois max / mois min", nom: "mois le plus consommateur comparé au moins consommateur", nbCol: "nb_annees_I3" },
+  I4: { colonne: "rapport_pointes", court: "Pic d'hiver / pic d'été", nom: "pic de consommation d'hiver comparé à celui d'été", nbCol: "nb_annees_I4" },
 };
 
 export async function initThese2() {
@@ -89,83 +89,75 @@ function figureMois(figure, donnees) {
 }
 
 /* =========================================================================
-   Figure 2.2 — D3 sur mesure : seuil et vues liées
+   Figure 2.2 — D3 sur mesure : « combien de plus en hiver ? » et seuil
+   Les rapports hiver / été sont affichés en « % de plus en hiver »
+   ((rapport − 1) × 100) : 1,45 devient +45 %, plus parlant, et l'axe part de 0.
    ========================================================================= */
+
+const pctDePlus = (rapport) => (rapport - 1) * 100;
 
 function figureSeuil(figure, saisons, sensibilite) {
   const zone = figure.querySelector('[data-role="graphique"]');
-  const zoneSens = figure.querySelector('[data-role="sensibilite"]');
+  const zoneVerdict = figure.querySelector('[data-role="sensibilite"]');
   const curseur = figure.querySelector('[data-role="seuil"]');
   const sortie = figure.querySelector('[data-role="seuil-valeur"]');
   const choixIndic = figure.querySelector('[data-role="indicateur"]');
   const resume = figure.querySelector('[data-role="resume"]');
 
-  const etat = { seuil: SEUIL_PRINCIPAL, indic: "I1" };
+  const SEUIL_PCT = Math.round(pctDePlus(SEUIL_PRINCIPAL)); // 25
+  const etat = { seuil: SEUIL_PCT, indic: "I1" };
 
-  // Domaine vertical commun aux quatre indicateurs (comparables entre eux)
-  const maxRapport = d3.max(saisons, (d) => d3.max(Object.values(INDICATEURS), (i) => d[i.colonne]));
-  const yDomaine = [1, Math.max(2, Math.ceil(maxRapport * 10) / 10)];
+  // Axe vertical commun aux quatre façons de comparer (comparables entre elles), à partir de 0
+  const maxPct = d3.max(saisons, (d) => d3.max(Object.values(INDICATEURS), (i) => pctDePlus(d[i.colonne])));
+  const yMax = Math.ceil(maxPct / 10) * 10;
 
   const C = () => ({
-    ok: couleur("--serie-1"),
-    texte: couleur("--texte"),
-    texte2: couleur("--texte-2"),
-    grille: couleur("--grille"),
-    axe: couleur("--axe"),
-    fond: couleur("--fond-graphique"),
-    zoneSous: couleur("--grille"),
+    serie: couleur("--serie-1"), texte: couleur("--texte"), texte2: couleur("--texte-2"),
+    grille: couleur("--grille"), axe: couleur("--axe"), fond: couleur("--fond-graphique"),
+    ok: couleur("--statut-ok"), nuance: couleur("--statut-nuance"), non: couleur("--statut-non"),
   });
 
   let svg, x, y, H, marge, W;
 
+  /* ---- Graphique de gauche : une barre par année ---- */
   function construire() {
     const c = C();
     W = largeur(zone, 560);
-    H = 360;
-    marge = { haut: 16, droite: 76, bas: 34, gauche: 44 };
+    H = 340;
+    marge = { haut: 20, droite: 84, bas: 30, gauche: 46 };
     zone.innerHTML = "";
     zone.appendChild(legende([
-      { nom: "Au-dessus du seuil : thèse tenue", couleur: c.ok },
-      { nom: "Sous le seuil", couleur: "transparent", contour: c.ok },
+      { nom: "Année au-dessus du seuil", couleur: c.serie },
+      { nom: "Année en dessous", couleur: "transparent", contour: c.serie },
     ]));
-    x = d3.scalePoint().domain(saisons.map((d) => d.couple)).range([marge.gauche + 10, W - marge.droite - 10]);
-    y = d3.scaleLinear().domain(yDomaine).range([H - marge.bas, marge.haut]);
+    x = d3.scaleBand().domain(saisons.map((d) => d.couple)).range([marge.gauche, W - marge.droite]).padding(0.3);
+    y = d3.scaleLinear().domain([0, yMax]).range([H - marge.bas, marge.haut]);
 
     svg = d3.select(zone).append("svg")
       .attr("viewBox", `0 0 ${W} ${H}`).attr("width", W)
       .attr("role", "group").attr("aria-labelledby", "fig-t2-seuil-titre");
-    svg.append("desc").text("Rapport hiver sur été pour chaque année de 2013 à 2025, avec une ligne horizontale au seuil choisi. Chaque point est atteignable avec la touche Tab.");
+    svg.append("desc").text("Pour chaque année de 2013 à 2025, une barre indique de combien de pour cent la consommation d'hiver dépasse celle de l'été. Une ligne horizontale marque le seuil choisi. Chaque barre est atteignable avec la touche Tab.");
 
-    // Zone « sous le seuil »
-    svg.append("rect").attr("class", "zone-sous")
-      .attr("x", marge.gauche).attr("width", W - marge.gauche - marge.droite)
-      .attr("fill", c.zoneSous).attr("opacity", 0.6);
-
-    // Axe Y (commence à 1 : voir la légende de la figure)
     svg.append("g").attr("transform", `translate(${marge.gauche},0)`)
-      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - marge.gauche - marge.droite)).tickFormat(fmt.dec1))
+      .call(d3.axisLeft(y).ticks(5).tickSize(-(W - marge.gauche - marge.droite)).tickFormat((v) => `+${v} %`))
       .call((g) => g.select(".domain").remove())
       .call((g) => g.selectAll(".tick line").attr("stroke", c.grille))
-      .call((g) => g.selectAll("text").attr("fill", c.texte2))
-      .call((g) => g.append("text").attr("x", -marge.gauche).attr("y", marge.haut - 4)
-        .attr("fill", c.texte2).attr("text-anchor", "start").text("rapport"));
-    svg.append("text").attr("x", marge.gauche + 4).attr("y", y(1) - 6)
-      .attr("fill", c.texte2).attr("font-size", 11).text("1 = autant en hiver qu'en été");
+      .call((g) => g.selectAll("text").attr("fill", c.texte2));
+    svg.append("text").attr("x", 0).attr("y", marge.haut - 8)
+      .attr("fill", c.texte2).attr("font-size", 11).text("↑ de plus en hiver qu'en été");
 
-    // Axe X
     svg.append("g").attr("transform", `translate(0,${H - marge.bas})`)
       .call(d3.axisBottom(x).tickFormat((d) => (W < 480 ? `’${String(d).slice(2)}` : d)).tickSizeOuter(0))
       .call((g) => g.select(".domain").attr("stroke", c.axe))
-      .call((g) => g.selectAll("line").attr("stroke", c.axe))
+      .call((g) => g.selectAll("line").remove())
       .call((g) => g.selectAll("text").attr("fill", c.texte2));
 
-    svg.append("path").attr("class", "trace").attr("fill", "none").attr("stroke", c.ok).attr("stroke-width", 2);
+    svg.append("g").attr("class", "barres");
 
     // Ligne de seuil, déplaçable à la souris (le curseur reste la commande clavier)
     const gSeuil = svg.append("g").attr("class", "seuil").style("cursor", "ns-resize");
     gSeuil.append("line").attr("class", "seuil-zone-saisie")
-      .attr("x1", marge.gauche).attr("x2", W - marge.droite)
-      .attr("stroke", "transparent").attr("stroke-width", 16);
+      .attr("x1", marge.gauche).attr("x2", W - marge.droite).attr("stroke", "transparent").attr("stroke-width", 16);
     gSeuil.append("line").attr("class", "seuil-ligne")
       .attr("x1", marge.gauche).attr("x2", W - marge.droite)
       .attr("stroke", c.texte).attr("stroke-width", 2).attr("stroke-dasharray", "6 4");
@@ -173,136 +165,186 @@ function figureSeuil(figure, saisons, sensibilite) {
       .attr("x", W - marge.droite + 6).attr("fill", c.texte).attr("font-size", 12).attr("font-weight", 600)
       .attr("dominant-baseline", "middle");
     gSeuil.call(d3.drag().on("drag", (ev) => {
-      const v = Math.round(Math.min(2, Math.max(1, y.invert(ev.y))) * 100) / 100;
-      changerSeuil(v);
+      changerSeuil(Math.min(100, Math.max(0, y.invert(ev.y))));
     }));
-
-    svg.append("g").attr("class", "points");
   }
 
   function mettreAJour() {
     const c = C();
     const ind = INDICATEURS[etat.indic];
     const s = etat.seuil;
-    const valeur = (d) => d[ind.colonne];
+    const pct = (d) => pctDePlus(d[ind.colonne]);
 
-    sortie.textContent = fmt.dec2(s);
+    sortie.textContent = `+${s} %`;
     curseur.value = s;
-    curseur.setAttribute("aria-valuetext", `${fmt.dec2(s)}, soit ${Math.round((s - 1) * 100)} % de plus en hiver`);
+    curseur.setAttribute("aria-valuetext", `${s} % de plus en hiver qu'en été`);
 
-    svg.select(".zone-sous").attr("y", y(s)).attr("height", Math.max(0, y(1) - y(s)));
     svg.selectAll(".seuil-ligne, .seuil-zone-saisie").attr("y1", y(s)).attr("y2", y(s));
-    svg.select(".seuil-texte").attr("y", y(s)).text(`seuil ${fmt.dec2(s)}`);
+    svg.select(".seuil-texte").attr("y", y(s)).text(`seuil +${s} %`);
 
-    svg.select(".trace").attr("d", d3.line().x((d) => x(d.couple)).y((d) => y(valeur(d)))(saisons));
-
-    const pts = svg.select(".points").selectAll("g").data(saisons, (d) => d.couple).join((entree) => {
+    const barres = svg.select(".barres").selectAll("g").data(saisons, (d) => d.couple).join((entree) => {
       const g = entree.append("g").attr("tabindex", 0).attr("role", "img");
-      g.append("circle").attr("class", "cible").attr("r", 14).attr("fill", "transparent");
-      g.append("circle").attr("class", "marque-cadre").attr("r", 9).attr("fill", "none").attr("stroke", "none");
-      g.append("circle").attr("class", "point").attr("r", 5.5).attr("stroke-width", 2);
+      g.append("rect").attr("class", "cible").attr("fill", "transparent");
+      g.append("rect").attr("class", "barre").attr("stroke-width", 2).attr("rx", 3);
+      g.append("rect").attr("class", "marque-cadre").attr("fill", "none").attr("stroke", "none").attr("rx", 4);
       return g;
     });
-    pts.attr("transform", (d) => `translate(${x(d.couple)},${y(valeur(d))})`)
-      .attr("aria-label", (d) => texteAnnee(d, ind, s));
-    pts.select(".point")
-      .attr("stroke", c.ok)
-      .attr("fill", (d) => (valeur(d) >= s ? c.ok : c.fond));
-    pts
+    barres.attr("aria-label", (d) => texteAnnee(d, ind, s));
+    barres.select(".cible")
+      .attr("x", (d) => x(d.couple) - 4).attr("width", x.bandwidth() + 8)
+      .attr("y", marge.haut).attr("height", H - marge.bas - marge.haut);
+    barres.select(".barre")
+      .attr("x", (d) => x(d.couple) + 1).attr("width", x.bandwidth() - 2)
+      .attr("y", (d) => y(pct(d))).attr("height", (d) => Math.max(0, y(0) - y(pct(d)) - 1))
+      .attr("stroke", c.serie)
+      .attr("fill", (d) => (pct(d) >= s ? c.serie : c.fond));
+    barres.select(".marque-cadre")
+      .attr("x", (d) => x(d.couple) - 3).attr("width", x.bandwidth() + 6)
+      .attr("y", (d) => y(pct(d)) - 3).attr("height", (d) => y(0) - y(pct(d)) + 3);
+    barres
       .on("pointerenter pointermove", (ev, d) => afficherBulle(htmlAnnee(d, ind, s), ev.clientX, ev.clientY))
       .on("pointerleave blur", masquerBulle)
       .on("focus", function (ev, d) { afficherBulleSurElement(htmlAnnee(d, ind, s), this); });
+    svg.select(".seuil").raise();
 
-    // Résumé
-    const nb = saisons.filter((d) => valeur(d) >= s).length;
-    const ligneSens = sensibilite.find((d) => Math.abs(d.seuil - s) < 0.001);
+    const nb = saisons.filter((d) => pct(d) >= s).length;
     let verdict = "";
-    if (etat.indic === "I1" && ligneSens) {
-      verdict = ` Verdict selon la règle fixée avant calcul (marge de ${fmt.dec2(MARGE)} comprise) : ${ligneSens.verdict_I1}.`;
+    if (etat.indic === "I1") {
+      const ligne = sensibilite.find((d) => Math.abs(pctDePlus(d.seuil) - s) < 0.5);
+      if (ligne) verdict = ` Verdict avec notre règle : ${ligne.verdict_I1}.`;
     }
-    resume.textContent = `Au seuil ${fmt.dec2(s)} (« ${Math.round((s - 1) * 100)} % de plus en hiver »), rapport ${ind.nom} : ` +
-      `${nb} année${nb > 1 ? "s" : ""} sur ${saisons.length} au-dessus.${verdict}`;
+    const bilan = nb === saisons.length ? "tient toutes les années"
+      : nb === 0 ? "ne tient aucune année" : `tient ${nb} année${nb > 1 ? "s" : ""} sur ${saisons.length}`;
+    resume.textContent = `Si « nettement plus » veut dire au moins +${s} % : la thèse ${bilan}.${verdict}`;
 
-    dessinerSensibilite();
+    dessinerVerdict(nb);
   }
 
-  function dessinerSensibilite() {
+  /* ---- À droite : compteur + bande « où la thèse tient » (vue liée) ---- */
+  function dessinerVerdict(nb) {
     const c = C();
-    const Wd = largeur(zoneSens, 380);
-    const s = etat.seuil;
     const ind = INDICATEURS[etat.indic];
-    const lignes = sensibilite.map((d) => ({ seuil: d.seuil, nb: d[ind.nbCol] }));
-    const courant = lignes.find((d) => Math.abs(d.seuil - s) < 0.001);
-    zoneSens.innerHTML = "";
-    zoneSens.appendChild(Plot.plot(optionsPlot({
-      width: Wd, height: 360 + 26, marginLeft: 40, marginTop: 40, marginRight: 16,
-      ariaLabel: `Nombre d'années où le rapport ${ind.nom} atteint le seuil, pour des seuils de 1 à 2`,
-      ariaDescription: `Au seuil ${fmt.dec2(s)} : ${courant?.nb ?? "?"} années sur 13.`,
-      x: { label: "Seuil →", domain: [1, 2], tickFormat: fmt.dec1, ticks: 5, labelAnchor: "right" },
-      y: { label: "↑ Années (sur 13)", domain: [0, 13], grid: true, ticks: [0, 3, 6, 9, 13] },
-      marks: [
-        Plot.ruleY([0], { stroke: c.axe }),
-        Plot.line(lignes, { x: "seuil", y: "nb", stroke: c.ok, strokeWidth: 2, curve: "step-after" }),
-        Plot.ruleX([s], { stroke: c.texte, strokeDasharray: "6 4", strokeWidth: 2 }),
-        Plot.dot(courant ? [courant] : [], { x: "seuil", y: "nb", r: 6, fill: c.ok, stroke: c.fond, strokeWidth: 2 }),
-        Plot.text(courant ? [courant] : [], {
-          x: "seuil", y: "nb", text: (d) => `${d.nb}/13`, dx: s > 1.8 ? -10 : 10, dy: -10, fill: c.texte, fontWeight: 600, fontSize: 12,
-          textAnchor: s > 1.8 ? "end" : "start", stroke: c.fond, strokeWidth: 4, paintOrder: "stroke",
-        }),
-        Plot.tip(lignes, Plot.pointerX({
-          x: "seuil", y: "nb",
-          title: (d) => `Seuil ${fmt.dec2(d.seuil)}\n${d.nb} année${d.nb > 1 ? "s" : ""} sur 13 au-dessus`,
-        })),
-      ],
-    })));
+    const s = etat.seuil;
+    const total = saisons.length;
+
+    // Pour chaque seuil de 0 à 100 % : la thèse tient toutes / certaines / aucune année(s)
+    const etats = sensibilite.map((d) => {
+      const n = d[ind.nbCol];
+      return { pct: Math.round(pctDePlus(d.seuil)), cat: n === total ? "toutes" : n === 0 ? "aucune" : "certaines" };
+    });
+    const segments = [];
+    for (const e of etats) {
+      const dernier = segments[segments.length - 1];
+      if (dernier && dernier.cat === e.cat) dernier.fin = e.pct + 1;
+      else segments.push({ cat: e.cat, debut: e.pct, fin: e.pct + 1 });
+    }
+    segments[segments.length - 1].fin = 100;
+    const STYLE = {
+      toutes: { coul: c.ok, texte: "✓ toutes les années" },
+      certaines: { coul: c.nuance, texte: "≈ certaines années" },
+      aucune: { coul: c.non, texte: "✕ aucune année" },
+    };
+
+    zoneVerdict.innerHTML = "";
+    const compteur = document.createElement("p");
+    compteur.className = "compteur";
+    compteur.innerHTML = `<span class="compteur-chiffre">${nb}<span class="compteur-total">/${total}</span></span>` +
+      `<span class="compteur-texte">années où l'hiver dépasse l'été d'au moins +${s} %</span>`;
+    zoneVerdict.appendChild(compteur);
+
+    const titre = document.createElement("p");
+    titre.className = "bande-titre";
+    titre.textContent = "Selon le seuil choisi, la thèse tient…";
+    zoneVerdict.appendChild(titre);
+
+    const Wb = largeur(zoneVerdict, 380);
+    const Hb = 120;
+    const m = { g: 10, d: 10 };
+    const xb = d3.scaleLinear().domain([0, 100]).range([m.g, Wb - m.d]);
+    const sv = d3.select(zoneVerdict).append("svg")
+      .attr("viewBox", `0 0 ${Wb} ${Hb}`).attr("width", Wb)
+      .attr("role", "img")
+      .attr("aria-label", "Bande des seuils de 0 à +100 % : " + segments.map((g) =>
+        `de +${g.debut} à +${Math.min(100, g.fin)} %, la thèse ${g.cat === "toutes" ? "tient toutes les années" : g.cat === "aucune" ? "ne tient aucune année" : "tient certaines années"}`).join(" ; ") + ".");
+
+    const yb = 34, hb = 26;
+    sv.append("g").selectAll("rect").data(segments).join("rect")
+      .attr("x", (g) => xb(g.debut)).attr("width", (g) => Math.max(0, xb(g.fin) - xb(g.debut) - 2))
+      .attr("y", yb).attr("height", hb).attr("rx", 3)
+      .attr("fill", (g) => STYLE[g.cat].coul).attr("opacity", 0.25)
+      .attr("stroke", (g) => STYLE[g.cat].coul).attr("stroke-width", 1.5);
+    // Libellés des zones assez larges
+    sv.append("g").selectAll("text").data(segments.filter((g) => xb(g.fin) - xb(g.debut) > 70)).join("text")
+      .attr("x", (g) => (xb(g.debut) + xb(g.fin)) / 2).attr("y", yb + hb / 2)
+      .attr("text-anchor", "middle").attr("dominant-baseline", "middle")
+      .attr("font-size", 11).attr("font-weight", 600).attr("fill", c.texte)
+      .text((g) => STYLE[g.cat].texte.replace(" les années", "").replace(" années", "").replace(" année", ""));
+    // Axe
+    sv.append("g").attr("transform", `translate(0,${yb + hb + 4})`)
+      .call(d3.axisBottom(xb).tickValues([0, 25, 50, 75, 100]).tickFormat((v) => `+${v} %`).tickSize(4))
+      .call((g) => g.select(".domain").remove())
+      .call((g) => g.selectAll("line").attr("stroke", c.axe))
+      .call((g) => g.selectAll("text").attr("fill", c.texte2));
+    // Repère : seuil choisi
+    sv.append("path").attr("d", d3.symbol(d3.symbolTriangle, 70)())
+      .attr("transform", `translate(${xb(s)},${yb - 9}) rotate(180)`).attr("fill", c.texte);
+    sv.append("line").attr("x1", xb(s)).attr("x2", xb(s)).attr("y1", yb - 4).attr("y2", yb + hb + 2)
+      .attr("stroke", c.texte).attr("stroke-width", 2);
+    sv.append("text").attr("x", xb(s)).attr("y", yb - 18)
+      .attr("text-anchor", s < 15 ? "start" : s > 85 ? "end" : "middle")
+      .attr("font-size", 12).attr("font-weight", 600).attr("fill", c.texte).text(`votre seuil : +${s} %`);
+    // Légende des zones (texte, pas seulement la couleur)
+    const leg = document.createElement("ul");
+    leg.className = "legende";
+    for (const k of ["toutes", "certaines", "aucune"]) {
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="pastille" aria-hidden="true" style="background:${STYLE[k].coul};opacity:.6"></span>${STYLE[k].texte}`;
+      leg.appendChild(li);
+    }
+    zoneVerdict.appendChild(leg);
   }
 
   function changerSeuil(v) {
-    etat.seuil = Math.round(v * 100) / 100;
+    etat.seuil = Math.round(v);
     mettreAJour();
   }
 
   curseur.addEventListener("input", () => changerSeuil(+curseur.value));
-  choixIndic.addEventListener("change", () => { etat.indic = choixIndic.value; mettreAJour(); remplir(); });
-  figure.querySelector('[data-role="reinitialiser"]').addEventListener("click", () => changerSeuil(SEUIL_PRINCIPAL));
+  choixIndic.addEventListener("change", () => { etat.indic = choixIndic.value; mettreAJour(); });
+  figure.querySelector('[data-role="reinitialiser"]').addEventListener("click", () => changerSeuil(SEUIL_PCT));
 
-  function remplir() {
-    remplirTableau(
-      figure.querySelector('[data-role="tableau"]'),
-      saisons,
-      [
-        { titre: "Année", valeur: (d) => d.couple },
-        { titre: "Hiver (GWh/j)", valeur: (d) => fmt.dec1(d.conso_jour_hiver_gwh) },
-        { titre: "Été (GWh/j)", valeur: (d) => fmt.dec1(d.conso_jour_ete_gwh) },
-        { titre: "Hiver / été", valeur: (d) => fmt.dec2(d.rapport_djf_jja) },
-        { titre: "Semestres", valeur: (d) => fmt.dec2(d.rapport_semestres) },
-        { titre: "Mois max / min", valeur: (d) => fmt.dec2(d.rapport_mois_max_min) },
-        { titre: "Pointes", valeur: (d) => fmt.dec2(d.rapport_pointes) },
-      ],
-      "Consommation moyenne par jour (GWh) et rapports hiver / été (sans unité), par année"
-    );
-  }
+  remplirTableau(
+    figure.querySelector('[data-role="tableau"]'),
+    saisons,
+    [
+      { titre: "Année", valeur: (d) => d.couple },
+      { titre: "Hiver (GWh/jour)", valeur: (d) => fmt.dec1(d.conso_jour_hiver_gwh) },
+      { titre: "Été (GWh/jour)", valeur: (d) => fmt.dec1(d.conso_jour_ete_gwh) },
+      ...Object.values(INDICATEURS).map((i) => ({ titre: i.court, valeur: (d) => `+${fmt.entier(pctDePlus(d[i.colonne]))} %` })),
+    ],
+    "Consommation moyenne par jour (GWh) et écart hiver / été (% de plus en hiver), par année"
+  );
 
   construire();
   mettreAJour();
-  remplir();
   surRedimensionnement(zone, () => { construire(); mettreAJour(); });
 }
 
 function texteAnnee(d, ind, s) {
-  const v = d[ind.colonne];
-  return `Été ${d.couple} et hiver ${d.couple}-${d.couple + 1} : rapport ${ind.nom} ${fmt.dec2(v)}, ` +
-    (v >= s ? "au-dessus" : "en dessous") + ` du seuil ${fmt.dec2(s)}.`;
+  const p = pctDePlus(d[ind.colonne]);
+  return `Été ${d.couple} et hiver ${d.couple}-${d.couple + 1} : ${ind.nom}, +${fmt.entier(p)} % en hiver, ` +
+    (p >= s ? "au-dessus" : "en dessous") + ` du seuil de +${s} %.`;
 }
 
 function htmlAnnee(d, ind, s) {
-  const v = d[ind.colonne];
-  return `<strong>Été ${d.couple} / hiver ${d.couple}-${String(d.couple + 1).slice(2)}</strong>
-    <table>
-      <tr><td>Hiver</td><td>${fmt.dec1(d.conso_jour_hiver_gwh)} GWh/j</td></tr>
-      <tr><td>Été</td><td>${fmt.dec1(d.conso_jour_ete_gwh)} GWh/j</td></tr>
-      <tr><td>Rapport ${ind.nom}</td><td><b>${fmt.dec2(v)}</b></td></tr>
-    </table>${v >= s ? "● au-dessus" : "○ en dessous"} du seuil ${fmt.dec2(s)}`;
+  const p = pctDePlus(d[ind.colonne]);
+  const detail = ind === INDICATEURS.I1
+    ? `<tr><td>Hiver ${d.couple}-${String(d.couple + 1).slice(2)}</td><td>${fmt.dec1(d.conso_jour_hiver_gwh)} GWh/jour</td></tr>
+       <tr><td>Été ${d.couple}</td><td>${fmt.dec1(d.conso_jour_ete_gwh)} GWh/jour</td></tr>`
+    : "";
+  return `<strong>${ind.court}, ${d.couple}</strong>
+    <table>${detail}<tr><td>Écart</td><td><b>+${fmt.entier(p)} % en hiver</b></td></tr></table>
+    ${p >= s ? "■ au-dessus" : "□ en dessous"} du seuil de +${s} %`;
 }
 
 /* =========================================================================

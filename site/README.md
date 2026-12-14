@@ -64,11 +64,11 @@ python3 scripts/copier_donnees_site.py
 | 1.2 Soldes réel / sans EnR / sans nucléaire | Observable Plot | survol détaillé |
 | 1.3 Heures d'export (mois × heure) | Observable Plot | choix de l'année et de l'indicateur (même échelle de couleur 0-100 % pour comparer) |
 | 2.1 Saisonnalité mois par mois | Observable Plot | survol détaillé |
-| 2.2 Rapport hiver / été et seuil | **D3 sur mesure** | **curseur de seuil** (clavier ou glisser la ligne), choix de l'indicateur, **vue liée** : courbe de sensibilité |
+| 2.2 Écart hiver / été (en %) et seuil | **D3 sur mesure** | **curseur de seuil** (clavier ou glisser la ligne), choix de la comparaison, **vue liée** : compteur d'années et bande « la thèse tient toutes / certaines / aucune année(s) » selon le seuil |
 | 2.3 Distribution des jours d'hiver et d'été | Observable Plot | survol détaillé |
 
-**Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). Seule exception,
-justifiée sous la figure 2.2 : l'axe du rapport hiver / été commence à 1 (« autant en hiver qu'en été »). Échelle
+**Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). L'écart
+hiver / été de la figure 2.2 est exprimé en « % de plus en hiver », ce qui permet aussi un axe à partir de 0. Échelle
 verticale fixe dans la figure 1.1 quand on retire des filières ; même échelle de couleur pour toutes les années dans
 la figure 1.3 ; même axe horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre
 indicateurs dans la figure 2.2. Chaque figure indique son unité, sa source et sa période.

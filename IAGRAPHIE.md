@@ -160,6 +160,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `site/` (`index.html`, `README.md`, `css/style.css`, `js/main.js`, `js/commun.js`, `js/these1.js`, `js/these2.js`, `data/` (7 CSV copiés), `vendor/` (D3, Plot, licences) ; `site/.gitkeep` supprimé), `scripts/copier_donnees_site.py`, `decisions/DECISIONS.md`, `README.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le choix D3 + Observable Plot (D-03), les textes du récit (titre, chapô, phrases de lecture) et les énoncés des thèses 1 et 2 encore à confirmer.
 
+### 2026-12-14 — Thèse 2 : graphique du seuil rendu plus lisible
+
+- **Demande :** l'utilisateur ne comprenait pas le graphique n° 2 de la thèse 2 (rapport hiver / été et seuil).
+- **Ce que l'IA a fait :** diagnostic des obstacles à la lecture : rapport sans unité (1,45), quatre « indicateurs » au nom technique, courbe de sensibilité en escalier difficile à interpréter. Refonte de la figure 2.2 (toujours en D3, mêmes données) : écart exprimé en **% de plus en hiver** (1,45 → +45 %), ce qui permet un axe à partir de 0 ; une barre par année, pleine si l'année dépasse le seuil, vide sinon ; curseur « “nettement plus” = au moins +X % » ; à la place de la courbe en escalier, un compteur « X / 13 années » et une bande des seuils de 0 à +100 % qui montre où la thèse tient toutes les années, certaines ou aucune, avec un repère sur le seuil choisi ; menu des comparaisons reformulé en langage courant. Titre, sous-titre, phrase de lecture, résumé de la thèse et tableau de données repassés en pourcentages. Vérification dans Chromium (ordinateur et mobile, clavier) : chiffres identiques à ceux du journal de la thèse 2 (8 années sur 13 au seuil +45 %, verdict « nuancée »).
+- **Fichiers modifiés :** `site/index.html`, `site/js/these2.js`, `site/css/style.css`, `site/README.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe ; tester la compréhension du graphique auprès d'une personne extérieure au projet.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
