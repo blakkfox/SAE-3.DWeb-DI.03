@@ -4,6 +4,17 @@ Site statique (HTML, CSS, JavaScript sans compilation) qui présente les cinq th
 
 ## Lancer le site en local
 
+### Avec VS Code (le plus simple)
+
+1. Installer l'extension **Live Server** (Ritwick Dey), une seule fois.
+2. Dans VS Code, ouvrir le dossier du dépôt (*Fichier → Ouvrir le dossier…*).
+3. Dans l'explorateur, faire un clic droit sur `site/index.html` → **Open with Live Server**
+   (ou cliquer sur **Go Live** en bas à droite : la page d'accueil redirige vers `site/`).
+
+Le navigateur s'ouvre sur le site et se recharge à chaque enregistrement d'un fichier.
+
+### En ligne de commande
+
 Les données sont lues avec `fetch` : le site doit être servi par un serveur web, pas ouvert en double-cliquant
 sur `index.html`. Depuis la **racine du dépôt** (le dossier qui contient `README.md` et `site/`) :
 

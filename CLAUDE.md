@@ -4,7 +4,7 @@
 
 Dans le fichier `IAGRAPHIE.md` (l'IAgraphie), tu dois expliquer l'utilisation de l'IA : en gros, ce qu'on te demande de faire, tu en fais un résumé dedans.
 
-Concrètement, à chaque demande traitée dans ce dépôt :
+Concrètement, à chaque demande traitée dans ce dépôt **qui apporte du contenu** (analyse, données, visualisations, rédaction, choix de méthode, code du site…) :
 
 1. Ajoute une entrée datée dans la section « Journal des utilisations » de `IAGRAPHIE.md` avec :
    - **Demande :** résumé de ce que l'utilisateur t'a demandé ;
@@ -15,3 +15,7 @@ Concrètement, à chaque demande traitée dans ce dépôt :
 3. Garde la citation APA de l'outil à jour dans la section « Citations APA ».
 
 Le fichier est rédigé en français, comme le reste du dépôt.
+
+**Ne pas consigner** les demandes purement fonctionnelles, qui n'apportent rien au contenu : fusions de branches,
+renommage ou suppression de branches, correction d'un problème de lancement ou de configuration, maintenance technique.
+Dans le doute, demander à l'utilisateur.
