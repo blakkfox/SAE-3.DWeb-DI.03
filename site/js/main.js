@@ -21,13 +21,85 @@ for (const [id, init] of THESES) {
   });
 }
 
-// Sommaire : indique la section en cours de lecture
+// ---------------------------------------------------------------------------
+// Navigation par onglets : une seule section affichée à la fois.
+// La section affichée suit l'ancre de l'adresse (#these-1, #these-2…), ce qui
+// garde les liens partageables et le bouton « Précédent » du navigateur.
+// Sans JavaScript, toutes les sections restent visibles les unes sous les autres.
+// ---------------------------------------------------------------------------
+const sections = [...document.querySelectorAll("main > section")];
 const liens = [...document.querySelectorAll(".sommaire a")];
-const obs = new IntersectionObserver((entrees) => {
-  for (const e of entrees) {
-    if (e.isIntersecting) {
-      liens.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === `#${e.target.id}` ? "true" : "false"));
+const PAR_DEFAUT = sections[0].id;
+
+function titreCourt(section) {
+  const lien = liens.find((a) => a.getAttribute("href") === `#${section.id}`);
+  return lien?.querySelector(".onglet-texte")?.textContent ?? section.id;
+}
+
+// Boutons « précédent / suivant » en bas de chaque section
+sections.forEach((section, i) => {
+  const nav = document.createElement("nav");
+  nav.className = "suite";
+  nav.setAttribute("aria-label", "Passer à une autre partie");
+  const prec = sections[i - 1];
+  const suiv = sections[i + 1];
+  if (prec) {
+    const a = document.createElement("a");
+    a.href = `#${prec.id}`;
+    a.className = "suite-lien suite-lien--prec";
+    a.innerHTML = `<span class="suite-sens">← Précédent</span><span class="suite-titre"></span>`;
+    a.querySelector(".suite-titre").textContent = titreCourt(prec);
+    nav.appendChild(a);
+  }
+  if (suiv) {
+    const a = document.createElement("a");
+    a.href = `#${suiv.id}`;
+    a.className = "suite-lien suite-lien--suiv";
+    a.innerHTML = `<span class="suite-sens">Suivant →</span><span class="suite-titre"></span>`;
+    a.querySelector(".suite-titre").textContent = titreCourt(suiv);
+    nav.appendChild(a);
+  }
+  section.appendChild(nav);
+});
+
+document.body.classList.add("mode-onglets");
+
+function afficher(id, { defiler = false } = {}) {
+  const cible = sections.find((s) => s.id === id) ?? sections.find((s) => s.id === PAR_DEFAUT);
+  for (const s of sections) s.hidden = s !== cible;
+  for (const a of liens) {
+    if (a.getAttribute("href") === `#${cible.id}`) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  // Rejoue l'animation d'apparition
+  cible.classList.remove("apparition");
+  void cible.offsetWidth;
+  cible.classList.add("apparition");
+  if (defiler) {
+    const sommaire = document.querySelector(".sommaire");
+    const haut = sommaire.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.min(window.scrollY, haut), behavior: "auto" });
+    // Place le focus sur le titre de la section pour les lecteurs d'écran
+    const titre = cible.querySelector("h2");
+    if (titre) {
+      titre.tabIndex = -1;
+      titre.focus({ preventScroll: true });
     }
   }
-}, { rootMargin: "-40% 0px -55% 0px" });
-document.querySelectorAll("main > section").forEach((s) => obs.observe(s));
+}
+
+// Clic sur un onglet ou un lien interne vers une section
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  if (!sections.some((s) => s.id === id)) return;
+  e.preventDefault();
+  if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
+  afficher(id, { defiler: true });
+});
+
+window.addEventListener("popstate", () => afficher(location.hash.slice(1), { defiler: true }));
+window.addEventListener("hashchange", () => afficher(location.hash.slice(1), { defiler: true }));
+
+afficher(location.hash.slice(1));
