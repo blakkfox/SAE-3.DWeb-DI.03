@@ -160,19 +160,12 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `site/` (`index.html`, `README.md`, `css/style.css`, `js/main.js`, `js/commun.js`, `js/these1.js`, `js/these2.js`, `data/` (7 CSV copiés), `vendor/` (D3, Plot, licences) ; `site/.gitkeep` supprimé), `scripts/copier_donnees_site.py`, `decisions/DECISIONS.md`, `README.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le choix D3 + Observable Plot (D-03), les textes du récit (titre, chapô, phrases de lecture) et les énoncés des thèses 1 et 2 encore à confirmer.
 
-### 2026-12-14 — Fusion du site dans `main`
+### 2026-12-14 — Thèse 2 : graphique du seuil rendu plus lisible
 
-- **Demande :** fusionner dans `main` la branche du site.
-- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 2, puis fusion de `claude/upbeat-shannon-i1lfhl` dans `main`, sans conflit, et envoi sur GitHub.
-- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Socle du site et graphiques des thèses 1 et 2 »).
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-14 — Erreur 404 sur le serveur local
-
-- **Demande :** le site renvoie une erreur 404 sur `localhost`.
-- **Ce que l'IA a fait :** reproduction des cas qui donnent un 404 avec la commande documentée (`python3 -m http.server 8000 --directory site`) : commande lancée depuis l'intérieur de `site/` (le serveur cherche `site/site/`), ou adresse `localhost:8000/site/` ouverte alors que `site/` est déjà la racine. Ajout d'un `index.html` à la racine du dépôt qui redirige vers `site/` : la commande devient `python3 -m http.server 8000` sans option, et marche aussi bien depuis la racine que depuis `site/`. Instructions mises à jour (dont `python` au lieu de `python3` sous Windows) avec une rubrique « En cas de page 404 ». Vérifié dans Chromium : redirection et graphiques chargés. Fusion dans `main`.
-- **Fichiers modifiés :** `index.html` (nouveau, racine), `README.md`, `site/README.md`, `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe ; à confirmer sur le poste où le 404 est apparu.
+- **Demande :** l'utilisateur ne comprenait pas le graphique n° 2 de la thèse 2 (rapport hiver / été et seuil).
+- **Ce que l'IA a fait :** diagnostic des obstacles à la lecture : rapport sans unité (1,45), quatre « indicateurs » au nom technique, courbe de sensibilité en escalier difficile à interpréter. Refonte de la figure 2.2 (toujours en D3, mêmes données) : écart exprimé en **% de plus en hiver** (1,45 → +45 %), ce qui permet un axe à partir de 0 ; une barre par année, pleine si l'année dépasse le seuil, vide sinon ; curseur « “nettement plus” = au moins +X % » ; à la place de la courbe en escalier, un compteur « X / 13 années » et une bande des seuils de 0 à +100 % qui montre où la thèse tient toutes les années, certaines ou aucune, avec un repère sur le seuil choisi ; menu des comparaisons reformulé en langage courant. Titre, sous-titre, phrase de lecture, résumé de la thèse et tableau de données repassés en pourcentages. Vérification dans Chromium (ordinateur et mobile, clavier) : chiffres identiques à ceux du journal de la thèse 2 (8 années sur 13 au seuil +45 %, verdict « nuancée »).
+- **Fichiers modifiés :** `site/index.html`, `site/js/these2.js`, `site/css/style.css`, `site/README.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe ; tester la compréhension du graphique auprès d'une personne extérieure au projet.
 
 ## Citations APA
 

@@ -33,4 +33,4 @@ Récit de données interactif : 5 thèses sur un territoire, chacune confirmée,
 ## Liens
 
 - Récit en ligne : _(à venir)_
-- Voir le site en local : depuis la racine du dépôt, `python3 -m http.server 8000`, puis <http://localhost:8000> (redirige vers `site/` ; détails dans [`site/README.md`](site/README.md))
+- Voir le site en local : dans VS Code, clic droit sur `site/index.html` → *Open with Live Server* ; ou, depuis la racine du dépôt, `python3 -m http.server 8000`, puis <http://localhost:8000> (redirige vers `site/` ; détails dans [`site/README.md`](site/README.md))

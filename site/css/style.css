@@ -172,6 +172,15 @@ main:focus { outline: none; }
 .graphiques-lies { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 760px) { .graphiques-lies { grid-template-columns: 1fr; } }
 
+/* Panneau de verdict (figure 2.2) */
+.panneau-verdict { padding-top: 0.25rem; }
+.panneau-verdict svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.compteur { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem; }
+.compteur-chiffre { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.compteur-total { font-size: 1.4rem; color: var(--texte-2); font-weight: 600; }
+.compteur-texte { color: var(--texte-2); font-size: 0.92rem; line-height: 1.35; }
+.bande-titre { font-weight: 600; font-size: 0.92rem; margin: 0; }
+
 /* Marques focalisables des graphiques sur mesure */
 .graphique [tabindex]:focus { outline: none; }
 .graphique [tabindex]:focus-visible .marque-cadre { stroke: var(--focus); stroke-width: 3; }

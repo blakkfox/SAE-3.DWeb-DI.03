@@ -120,12 +120,12 @@
     <section class="these" id="these-2" aria-labelledby="these-2-titre">
       <p class="these-numero">Thèse 2</p>
       <h2 id="these-2-titre">«&nbsp;La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été&nbsp;»</h2>
-      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong> au seuil de 1,25 <span class="a-valider">(énoncé et seuil à valider par l'équipe)</span></p>
+      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong> au seuil de +25&nbsp;% <span class="a-valider">(énoncé et seuil à valider par l'équipe)</span></p>
 
       <p>
         «&nbsp;Plus&nbsp;», c'est facile à vérifier. «&nbsp;Nettement&nbsp;», il faut le chiffrer&nbsp;: nous avons fixé,
-        avant tout calcul, qu'un hiver consommant au moins <strong>un quart de plus</strong> que l'été (rapport ≥ 1,25)
-        compte comme «&nbsp;nettement plus&nbsp;». Ce seuil est une convention&nbsp;: à vous de le déplacer.
+        avant tout calcul, qu'un hiver consommant au moins <strong>un quart de plus</strong> que l'été
+        (au moins +25&nbsp;%) compte comme «&nbsp;nettement plus&nbsp;». Ce seuil est une convention&nbsp;: à vous de le déplacer.
       </p>
 
       <!-- Figure 2.1 : Plot, saisonnalité -->
@@ -142,31 +142,33 @@
 
       <!-- Figure 2.2 : D3 sur mesure, curseur de seuil + vues liées -->
       <figure class="figure" id="fig-t2-seuil">
-        <h3 class="figure-titre" id="fig-t2-seuil-titre">L'hiver consomme-t-il «&nbsp;nettement&nbsp;» plus&nbsp;? Déplacez le seuil</h3>
-        <p class="figure-sous-titre">Rapport entre la consommation d'hiver et celle d'été, par année (sans unité&nbsp;: 1,5 = moitié plus en hiver). À droite, nombre d'années où la thèse tient selon le seuil. Les deux graphiques sont liés au curseur.</p>
+        <h3 class="figure-titre" id="fig-t2-seuil-titre">Combien l'hiver consomme-t-il de plus que l'été&nbsp;? Et à partir de quand est-ce «&nbsp;nettement&nbsp;»&nbsp;?</h3>
+        <p class="figure-sous-titre">Chaque barre&nbsp;: de combien de % la consommation moyenne d'un jour d'hiver dépasse celle d'un jour d'été, année par année. Le curseur fixe ce qu'on appelle «&nbsp;nettement plus&nbsp;».</p>
         <div class="controles controles--ligne">
-          <label>Indicateur
+          <label for="t2-seuil">«&nbsp;Nettement plus&nbsp;» = au moins <output data-role="seuil-valeur" for="t2-seuil">+25&nbsp;%</output></label>
+          <input type="range" id="t2-seuil" data-role="seuil" min="0" max="100" step="1" value="25"
+                 aria-describedby="t2-seuil-aide">
+          <button type="button" data-role="reinitialiser">Revenir à +25&nbsp;% (notre choix)</button>
+          <span class="controles-aide" id="t2-seuil-aide">On peut aussi faire glisser la ligne pointillée. Clavier&nbsp;: flèches ±1&nbsp;%, Page haut/bas ±10&nbsp;%.</span>
+        </div>
+        <div class="controles controles--ligne">
+          <label>Comparer
             <select data-role="indicateur">
-              <option value="I1">Hiver / été (déc.-fév. / juin-août) — principal</option>
-              <option value="I2">Semestres (oct.-mars / avr.-sept.)</option>
-              <option value="I3">Mois le plus / le moins consommateur</option>
-              <option value="I4">Pointe d'hiver / pointe d'été (puissance)</option>
+              <option value="I1">l'hiver (déc.-fév.) et l'été (juin-août) — comparaison principale</option>
+              <option value="I2">les 6 mois froids (oct.-mars) et les 6 mois chauds</option>
+              <option value="I3">le mois le plus et le moins consommateur</option>
+              <option value="I4">le pic de consommation d'hiver et celui d'été</option>
             </select>
           </label>
-          <label for="t2-seuil">Seuil «&nbsp;nettement plus&nbsp;»&nbsp;: <output data-role="seuil-valeur" for="t2-seuil">1,25</output></label>
-          <input type="range" id="t2-seuil" data-role="seuil" min="1" max="2" step="0.01" value="1.25"
-                 aria-describedby="t2-seuil-aide">
-          <button type="button" data-role="reinitialiser">Revenir à 1,25</button>
-          <span class="controles-aide" id="t2-seuil-aide">Flèches du clavier&nbsp;: ±0,01&nbsp;; Page haut/bas&nbsp;: ±0,10.</span>
         </div>
         <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
         <div class="graphiques-lies">
           <div class="graphique" data-role="graphique"></div>
-          <div class="graphique" data-role="sensibilite"></div>
+          <div class="panneau-verdict" data-role="sensibilite"></div>
         </div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: l'hiver consomme 1,41 à 1,60 fois l'électricité de l'été selon les années. La thèse tient toutes les années tant que le seuil reste sous 1,41, et ne tient plus aucune année au-delà de 1,60. Le rapport baisse lentement (environ −0,07 par décennie)&nbsp;: c'est l'hiver qui consomme moins, l'été reste stable.</p>
-          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these2.py</code>). «&nbsp;2013&nbsp;» = été 2013 et hiver 2013-2014. L'axe du rapport commence à 1 et non à 0&nbsp;: 1 signifie «&nbsp;autant en hiver qu'en été&nbsp;», un rapport sous 1 voudrait dire que l'été consomme plus.</p>
+          <p class="lecture">Lecture&nbsp;: selon les années, l'hiver consomme <strong>41&nbsp;% à 60&nbsp;% de plus</strong> que l'été. Avec notre seuil de +25&nbsp;% (fixé avant de calculer), la thèse tient les 13 années. Elle tiendrait encore toutes les années jusqu'à +41&nbsp;%, puis seulement certaines&nbsp;; au-delà de +60&nbsp;%, plus aucune. L'écart diminue lentement&nbsp;: l'hiver consomme un peu moins qu'avant, l'été reste stable.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these2.py</code>). Consommation moyenne par jour, pour comparer des saisons de longueurs différentes. «&nbsp;2013&nbsp;» = été 2013 et hiver 2013-2014. Axe à partir de 0&nbsp;% (autant en hiver qu'en été), le même pour les quatre comparaisons.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
       </figure>
@@ -185,9 +187,9 @@
 
       <p class="conclusion">
         <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années.
-        Le verdict ne change pas si l'on bouge le seuil entre 1,15 et 1,35&nbsp;; il devient défavorable si l'on exige
-        «&nbsp;moitié plus&nbsp;» (1,50). Réserve&nbsp;: avec des semestres (octobre-mars contre avril-septembre), l'écart
-        tombe à 1,24 en 2022.
+        Le verdict ne change pas si l'on place le seuil entre +15&nbsp;% et +35&nbsp;%&nbsp;; il devient défavorable si l'on exige
+        «&nbsp;moitié plus&nbsp;» (+50&nbsp;%). Réserve&nbsp;: en comparant les 6 mois froids aux 6 mois chauds, l'écart
+        tombe à +24&nbsp;% en 2022.
       </p>
     </section>
 
