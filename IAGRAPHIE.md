@@ -14,6 +14,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Contrôle de l'alignement temporel des sources (changements d'heure, période commune, parc moyen) et correction du script de préparation | « Thomas a ajouté un nouveau type de donnée, tu peux les process et vérifie bien la temporalité par rapport aux autres données, fais en sorte que tout soit nickel pour les utiliser plus tard » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse : cadrage et critères de verdict, pronostic, script de calcul (bilans contrefactuels, décomposition, pas de 30 min), verdict proposé dans le journal de décisions | « Ok maintenant les données sont normalement toutes processed. On va commencer à répondre aux thèses proposées. Commençons par la thèse 1 » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse avec seuil de décision : choix et justification du seuil, indicateurs, test de sensibilité du verdict au seuil, verdict proposé | « Peux-tu nous faire la deuxième thèse ? Pense au facteur de seuil pour valider ou non la thèse. Si on bouge un peu ce seuil, est-ce que la thèse est toujours validée ou non ? » | GIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Construction du socle du site (structure HTML, styles, chargement des données, composants communs) et des visualisations des thèses 1 et 2 (deux en D3 sur mesure avec interactions, quatre en Observable Plot), selon les exigences techniques du sujet | « On va commencer à construire le site où on va y mettre les thèses avec les graphiques qui leur correspondent. Déjà construis la base utilisable du site, dans un dossier /site. » puis les exigences techniques (visualisations sur mesure, interaction, honnêteté graphique, accessibilité) | GIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -150,6 +151,20 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Demande :** fusionner dans `main` le travail sur la thèse 2.
 - **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 1 et relance de `scripts/analyser_these2.py` (tables `these2_*.csv` identiques à celles du dépôt), puis fusion de `claude/great-babbage-m8c86v` dans `main`, sans conflit, et envoi sur GitHub.
 - **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 2 : consommation d'hiver et d'été, seuil de décision »).
+- **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-14 — Socle du site et graphiques des thèses 1 et 2
+
+- **Demande :** construire la base utilisable du site qui présentera les thèses et leurs graphiques, dans un dossier `site/`, en respectant les exigences techniques du sujet (au moins deux visualisations sur mesure en D3 / SVG, au moins une interaction qui sert la démonstration, honnêteté graphique, accessibilité : palette lisible par les daltoniens, clavier, alternative textuelle).
+- **Ce que l'IA a fait :** site statique sans compilation : `index.html` (en-tête, sommaire, une section par thèse, méthode et sources, emplacement de l'IAgraphie), `css/style.css` (mise en page, mode clair et sombre, couleurs en variables), `js/commun.js` (formats français, chargement des CSV, infobulle, tableaux de données, légendes), `js/these1.js`, `js/these2.js`, `js/main.js`. Six figures : **1.1 en D3** (production empilée par filière et consommation ; cases à cocher pour retirer des filières et voir si la région exporterait encore, échelle fixe), 1.2 en Plot (soldes réel / sans EnR / sans nucléaire), 1.3 en Plot (carte de chaleur mois × heure avec choix de l'année et de l'indicateur), 2.1 en Plot (saisonnalité), **2.2 en D3** (rapport hiver / été avec curseur de seuil, ligne de seuil déplaçable, choix de l'indicateur et courbe de sensibilité liée ; affiche le verdict de la règle fixée avant calcul), 2.3 en Plot (distribution des jours d'hiver et d'été). Chaque figure a unité, source, période, phrase de lecture, description pour lecteur d'écran et tableau de données ; barres et points D3 atteignables au clavier. Palette des filières passée au validateur de daltonisme (clair et sombre). D3 v7.9.2 et Observable Plot v0.6.19 copiés dans `site/vendor/` ; script `scripts/copier_donnees_site.py` qui recopie les tables utilisées dans `site/data/`. Vérification dans Chromium (ordinateur, mobile, mode sombre) : aucune erreur, chiffres affichés identiques à ceux des journaux de décisions. Thèses 3 à 5 : emplacements prêts, énoncés à venir. Décision D-03 (socle technique) proposée.
+- **Fichiers modifiés :** `site/` (`index.html`, `README.md`, `css/style.css`, `js/main.js`, `js/commun.js`, `js/these1.js`, `js/these2.js`, `data/` (7 CSV copiés), `vendor/` (D3, Plot, licences) ; `site/.gitkeep` supprimé), `scripts/copier_donnees_site.py`, `decisions/DECISIONS.md`, `README.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le choix D3 + Observable Plot (D-03), les textes du récit (titre, chapô, phrases de lecture) et les énoncés des thèses 1 et 2 encore à confirmer.
+
+### 2026-12-14 — Fusion du site dans `main`
+
+- **Demande :** fusionner dans `main` la branche du site.
+- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 2, puis fusion de `claude/upbeat-shannon-i1lfhl` dans `main`, sans conflit, et envoi sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Socle du site et graphiques des thèses 1 et 2 »).
 - **Vérification humaine :** relecture par l'équipe.
 
 ## Citations APA

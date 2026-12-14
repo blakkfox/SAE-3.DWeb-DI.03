@@ -1,0 +1,74 @@
+# Site — récit de données
+
+Site statique (HTML, CSS, JavaScript sans compilation) qui présente les cinq thèses et leurs graphiques.
+
+## Lancer le site en local
+
+Les données sont lues avec `fetch` : le site doit être servi par un serveur web, pas ouvert en double-cliquant
+sur `index.html`. Depuis la racine du dépôt :
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
+Puis ouvrir <http://localhost:8000>.
+
+En ligne, le dossier `site/` peut être publié tel quel (GitHub Pages, Netlify, serveur de l'IUT…).
+
+## Arborescence
+
+```
+site/
+├── index.html          le récit : une <section> par thèse, une <figure> par graphique
+├── css/style.css       mise en page + couleurs (variables CSS, clair et sombre)
+├── js/
+│   ├── main.js         point d'entrée : lance chaque thèse
+│   ├── commun.js       formats français, couleurs, infobulle, tableaux de données, légendes
+│   ├── these1.js       graphiques de la thèse 1
+│   └── these2.js       graphiques de la thèse 2
+├── data/               copie des tables de data/processed/ utilisées par le site
+└── vendor/             D3 v7.9.2 et Observable Plot v0.6.19 (copies locales, licence ISC)
+```
+
+`site/data/` est une **copie** : ne pas modifier ces fichiers à la main. Après avoir relancé les scripts de
+préparation ou d'analyse :
+
+```bash
+python3 scripts/copier_donnees_site.py
+```
+
+## Graphiques et exigences techniques
+
+| Figure | Outil | Interaction qui sert la démonstration |
+|---|---|---|
+| 1.1 Production par filière et consommation | **D3 sur mesure** | retirer des filières (cases à cocher, raccourcis « sans EnR » / « sans nucléaire ») : la région exporterait-elle encore ? ; survol détaillé |
+| 1.2 Soldes réel / sans EnR / sans nucléaire | Observable Plot | survol détaillé |
+| 1.3 Heures d'export (mois × heure) | Observable Plot | choix de l'année et de l'indicateur (même échelle de couleur 0-100 % pour comparer) |
+| 2.1 Saisonnalité mois par mois | Observable Plot | survol détaillé |
+| 2.2 Rapport hiver / été et seuil | **D3 sur mesure** | **curseur de seuil** (clavier ou glisser la ligne), choix de l'indicateur, **vue liée** : courbe de sensibilité |
+| 2.3 Distribution des jours d'hiver et d'été | Observable Plot | survol détaillé |
+
+**Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). Seule exception,
+justifiée sous la figure 2.2 : l'axe du rapport hiver / été commence à 1 (« autant en hiver qu'en été »). Échelle
+verticale fixe dans la figure 1.1 quand on retire des filières ; même échelle de couleur pour toutes les années dans
+la figure 1.3 ; même axe horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre
+indicateurs dans la figure 2.2. Chaque figure indique son unité, sa source et sa période.
+
+**Accessibilité.**
+- Palette des filières validée pour le daltonisme (deutéranopie, protanopie, tritanopie), en clair et en sombre
+  (écart minimal entre couleurs voisines : ΔE 11,8 en clair, 10,1 en sombre). En mode clair, quatre couleurs ont un
+  contraste inférieur à 3:1 avec le fond : légende, infobulles et tableaux compensent. Aucune information ne repose
+  sur la couleur seule (▲ / ▼ + texte pour export / import, points pleins / creux pour le seuil, formes différentes
+  dans la figure 1.2).
+- Clavier : lien d'évitement, sommaire, commandes natives (cases, listes, curseur), et barres / points des
+  graphiques D3 atteignables avec Tab (l'infobulle s'affiche au focus).
+- Alternative textuelle : chaque figure a une phrase « Lecture », un `aria-label` / une description et un tableau de
+  données dépliable. Les résumés qui changent avec les commandes sont annoncés (`aria-live`).
+
+## Ajouter une thèse (3, 4 ou 5)
+
+1. Ajouter ses tables dans la liste de `scripts/copier_donnees_site.py`, puis lancer le script.
+2. Remplacer la section `these--a-venir` correspondante dans `index.html` (copier la structure d'une `<figure>` de
+   la thèse 1 ou 2 : titre, sous-titre avec unité, `data-role="graphique"`, lecture, source, tableau).
+3. Créer `js/theseN.js` avec une fonction `initTheseN()` (s'inspirer de `these2.js`), et l'ajouter dans `js/main.js`.
+4. Utiliser les couleurs de `css/style.css` (`couleur("--serie-1")`…) : ne pas écrire de code couleur dans le JS.
