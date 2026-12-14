@@ -5,13 +5,21 @@ Site statique (HTML, CSS, JavaScript sans compilation) qui présente les cinq th
 ## Lancer le site en local
 
 Les données sont lues avec `fetch` : le site doit être servi par un serveur web, pas ouvert en double-cliquant
-sur `index.html`. Depuis la racine du dépôt :
+sur `index.html`. Depuis la **racine du dépôt** (le dossier qui contient `README.md` et `site/`) :
 
 ```bash
-python3 -m http.server 8000 --directory site
+python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000>.
+Puis ouvrir <http://localhost:8000> : la page d'accueil du dépôt redirige vers <http://localhost:8000/site/>.
+
+Sous Windows, remplacer `python3` par `python` (ou `py`). Si le terminal est déjà dans `site/`, la même commande
+marche aussi : ouvrir alors directement <http://localhost:8000>.
+
+En cas de page 404 :
+- vérifier que le dossier `site/` existe en local (`git pull` sur `main`) ;
+- ne pas ajouter `--directory site` si le terminal est déjà dans `site/` ;
+- avec `--directory site`, ouvrir <http://localhost:8000> et non `/site/`.
 
 En ligne, le dossier `site/` peut être publié tel quel (GitHub Pages, Netlify, serveur de l'IUT…).
 
