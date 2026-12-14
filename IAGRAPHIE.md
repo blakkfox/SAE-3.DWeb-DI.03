@@ -160,6 +160,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `site/` (`index.html`, `README.md`, `css/style.css`, `js/main.js`, `js/commun.js`, `js/these1.js`, `js/these2.js`, `data/` (7 CSV copiés), `vendor/` (D3, Plot, licences) ; `site/.gitkeep` supprimé), `scripts/copier_donnees_site.py`, `decisions/DECISIONS.md`, `README.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le choix D3 + Observable Plot (D-03), les textes du récit (titre, chapô, phrases de lecture) et les énoncés des thèses 1 et 2 encore à confirmer.
 
+### 2026-12-14 — Fusion du site dans `main`
+
+- **Demande :** fusionner dans `main` la branche du site.
+- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 2, puis fusion de `claude/upbeat-shannon-i1lfhl` dans `main`, sans conflit, et envoi sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Socle du site et graphiques des thèses 1 et 2 »).
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
