@@ -152,14 +152,18 @@
           <span class="controles-aide" id="t2-seuil-aide">On peut aussi faire glisser la ligne pointillée. Clavier&nbsp;: flèches ±1&nbsp;%, Page haut/bas ±10&nbsp;%.</span>
         </div>
         <div class="controles controles--ligne">
-          <label>Comparer
-            <select data-role="indicateur">
-              <option value="I1">l'hiver (déc.-fév.) et l'été (juin-août) — comparaison principale</option>
-              <option value="I2">les 6 mois froids (oct.-mars) et les 6 mois chauds</option>
-              <option value="I3">le mois le plus et le moins consommateur</option>
-              <option value="I4">le pic de consommation d'hiver et celui d'été</option>
+          <label>Façon de comparer
+            <select data-role="indicateur" aria-describedby="t2-comparaison-aide">
+              <option value="I1">Hiver (déc.-fév.) contre été (juin-août) — notre comparaison principale</option>
+              <option value="I2">Les 6 mois froids contre les 6 mois chauds</option>
+              <option value="I3">Le mois qui consomme le plus contre celui qui consomme le moins</option>
+              <option value="I4">Le pic de consommation de l'hiver contre celui de l'été</option>
             </select>
           </label>
+        </div>
+        <div class="explication-comparaison">
+          <p class="controles-aide">Pourquoi plusieurs façons&nbsp;? «&nbsp;Hiver&nbsp;» et «&nbsp;été&nbsp;» peuvent se découper de plusieurs manières. On vérifie que la réponse ne dépend pas de notre découpage.</p>
+          <p id="t2-comparaison-aide" data-role="explication" aria-live="polite"></p>
         </div>
         <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
         <div class="graphiques-lies">
@@ -167,7 +171,7 @@
           <div class="panneau-verdict" data-role="sensibilite"></div>
         </div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: selon les années, l'hiver consomme <strong>41&nbsp;% à 60&nbsp;% de plus</strong> que l'été. Avec notre seuil de +25&nbsp;% (fixé avant de calculer), la thèse tient les 13 années. Elle tiendrait encore toutes les années jusqu'à +41&nbsp;%, puis seulement certaines&nbsp;; au-delà de +60&nbsp;%, plus aucune. L'écart diminue lentement&nbsp;: l'hiver consomme un peu moins qu'avant, l'été reste stable.</p>
+          <p class="lecture">Lecture (comparaison principale, hiver contre été)&nbsp;: selon les années, l'hiver consomme <strong>41&nbsp;% à 60&nbsp;% de plus</strong> que l'été. Avec notre seuil de +25&nbsp;% (fixé avant de calculer), la thèse tient les 13 années. Elle tiendrait encore toutes les années jusqu'à +41&nbsp;%, puis seulement certaines&nbsp;; au-delà de +60&nbsp;%, plus aucune. Les trois autres façons de comparer donnent la même réponse au seuil de +25&nbsp;%, sauf les 6 mois froids contre les 6 mois chauds, qui passent juste en dessous en 2022 (+24&nbsp;%). L'écart diminue lentement&nbsp;: l'hiver consomme un peu moins qu'avant, l'été reste stable.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these2.py</code>). Consommation moyenne par jour, pour comparer des saisons de longueurs différentes. «&nbsp;2013&nbsp;» = été 2013 et hiver 2013-2014. Axe à partir de 0&nbsp;% (autant en hiver qu'en été), le même pour les quatre comparaisons.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
