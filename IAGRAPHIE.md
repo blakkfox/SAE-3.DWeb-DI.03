@@ -13,6 +13,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Recherche et remplacement d'une source de données (température régionale → départementale), adaptation des scripts, de la fiche source et des tables préparées | « La source n°2 sur la météo fait une moyenne sur la Nouvelle-Aquitaine entière. Est-ce que tu pourrais me la remplacer par une qui a des moyennes par département ? » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Contrôle de l'alignement temporel des sources (changements d'heure, période commune, parc moyen) et correction du script de préparation | « Thomas a ajouté un nouveau type de donnée, tu peux les process et vérifie bien la temporalité par rapport aux autres données, fais en sorte que tout soit nickel pour les utiliser plus tard » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse : cadrage et critères de verdict, pronostic, script de calcul (bilans contrefactuels, décomposition, pas de 30 min), verdict proposé dans le journal de décisions | « Ok maintenant les données sont normalement toutes processed. On va commencer à répondre aux thèses proposées. Commençons par la thèse 1 » | GIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse avec seuil de décision : choix et justification du seuil, indicateurs, test de sensibilité du verdict au seuil, verdict proposé | « Peux-tu nous faire la deuxième thèse ? Pense au facteur de seuil pour valider ou non la thèse. Si on bouge un peu ce seuil, est-ce que la thèse est toujours validée ou non ? » | GIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -135,6 +136,20 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Demande :** fusionner dans `main` le travail sur la thèse 1.
 - **Ce que l'IA a fait :** fusion de `claude/amazing-maxwell-pyfc2p` dans `main` ; un seul conflit, dans `IAGRAPHIE.md`, résolu en gardant toutes les entrées par ordre chronologique. Relance de `scripts/analyser_these1.py` pour vérifier que les tables `these1_*.csv` fusionnées sont identiques à celles que produit le script.
 - **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 1 : export d'électricité et EnR »).
+- **Vérification humaine :** relecture par l'équipe.
+
+### 2026-12-12 — Thèse 2 : consommation d'hiver et d'été, seuil de décision
+
+- **Demande :** traiter la thèse 2 en pensant au seuil qui permet de valider ou non la thèse, et dire si elle reste validée quand on bouge un peu ce seuil.
+- **Ce que l'IA a fait :** l'énoncé n'étant pas écrit dans le dépôt, formulation proposée d'après `SOURCES.md` : « La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été » (à confirmer). Rédaction dans `decisions/these-2.md`, avant calcul (commit séparé), du cadrage : saisons météorologiques, comparaison de consommations moyennes par jour, seuil principal S = 1,25 pour « nettement », marge de 0,10, quatre indicateurs (saisons, semestres, mois max / min, pointes) et une mesure jour par jour, règle de verdict et pronostic. Écriture de `scripts/analyser_these2.py`, qui produit quatre tables `these2_*.csv`, dont un balayage des seuils de 1,00 à 2,00. Résultat : l'hiver consomme 41 % à 60 % de plus que l'été, 13 années sur 13 ; l'indicateur principal reste validé chaque année jusqu'au seuil 1,41 ; le verdict ne change pas entre 1,15 et 1,35 et devient défavorable vers 1,45-1,50. Réserve : en semestres, le rapport tombe à 1,24 en 2022. Verdict proposé « confirmée », avec la lecture stricte (« nuancée ») signalée (T2-04). Mise à jour du bilan de prédiction et du README des données.
+- **Fichiers modifiés :** `decisions/these-2.md`, `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `data/processed/these2_mois_moyen.csv`, `data/processed/these2_jours.csv`, `data/processed/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier l'énoncé retenu, le choix du seuil 1,25 et le verdict (T2-04).
+
+### 2026-12-14 — Fusion de la thèse 2 dans `main`
+
+- **Demande :** fusionner dans `main` le travail sur la thèse 2.
+- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 1 et relance de `scripts/analyser_these2.py` (tables `these2_*.csv` identiques à celles du dépôt), puis fusion de `claude/great-babbage-m8c86v` dans `main`, sans conflit, et envoi sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 2 : consommation d'hiver et d'été, seuil de décision »).
 - **Vérification humaine :** relecture par l'équipe.
 
 ## Citations APA

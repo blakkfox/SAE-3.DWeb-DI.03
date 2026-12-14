@@ -30,9 +30,15 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 | `these1_decomposition.csv` | 1 ligne / étape | 2013 → 2025 | thèse 1 : cascade de la variation du solde |
 | `these1_pas30_annuel.csv` | 1 ligne / année | 2013 → 2025 | thèse 1 : part du temps en export, part dépendant des EnR |
 | `these1_mois_heure.csv` | année × mois × heure | 2013 → 2025 | thèse 1 : carte de chaleur des heures d'export |
+| `these2_saisons.csv` | 1 ligne / couple été N – hiver N-N+1 | 2013 → 2025-2026 | thèse 2 : consommation par jour hiver / été, rapports I1 à I4, part des jours d'hiver au-dessus du seuil |
+| `these2_sensibilite_seuil.csv` | 1 ligne / seuil (1,00 → 2,00) | — | thèse 2 : nombre d'années validées par indicateur, verdict selon le seuil |
+| `these2_mois_moyen.csv` | année × mois | 2013 → 2025 | thèse 2 : courbe de saisonnalité (consommation moyenne par jour) |
+| `these2_jours.csv` | 1 ligne / jour d'hiver ou d'été | 2013 → 2026 | thèse 2 : histogrammes des jours d'hiver et d'été |
 
 Les tables `these1_*` sont produites par `python3 scripts/analyser_these1.py` (après `preparer_donnees.py`) ;
 définitions dans l'en-tête du script et dans [`decisions/these-1.md`](../../decisions/these-1.md).
+Les tables `these2_*` sont produites par `python3 scripts/analyser_these2.py` (seuil principal 1,25, modifiable en
+argument) ; définitions dans l'en-tête du script et dans [`decisions/these-2.md`](../../decisions/these-2.md).
 
 ## Colonnes principales
 
