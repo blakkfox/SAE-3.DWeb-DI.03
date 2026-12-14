@@ -145,6 +145,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `decisions/these-2.md`, `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `data/processed/these2_mois_moyen.csv`, `data/processed/these2_jours.csv`, `data/processed/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'énoncé retenu, le choix du seuil 1,25 et le verdict (T2-04).
 
+### 2026-12-14 — Fusion de la thèse 2 dans `main`
+
+- **Demande :** fusionner dans `main` le travail sur la thèse 2.
+- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 1 et relance de `scripts/analyser_these2.py` (tables `these2_*.csv` identiques à celles du dépôt), puis fusion de `claude/great-babbage-m8c86v` dans `main`, sans conflit, et envoi sur GitHub.
+- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 2 : consommation d'hiver et d'été, seuil de décision »).
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
