@@ -41,3 +41,20 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
 - **Conséquences acceptées :**
   - La thèse 3 est étudiée sur **2018-2025** (8 ans) au lieu de 2016-2025.
   - La moyenne simple des départements est en moyenne 0,24 °C plus basse que l'ancienne série régionale ; les valeurs de température et de degrés-jours de `data/processed/` changent en conséquence.
+
+### D-03 — 2026-12-14 10:00 — Socle technique du site
+
+- **Décision (proposée, à valider par l'équipe) :** site statique dans `site/`, sans étape de compilation : HTML, CSS et
+  JavaScript (modules ES). Graphiques sur mesure en **D3.js v7** (au moins deux, exigence du sujet : figures 1.1 et
+  2.2), les autres en **Observable Plot** (construit sur D3). Les deux bibliothèques sont copiées dans `site/vendor/`
+  plutôt que chargées depuis un CDN. Les tables utilisées sont recopiées de `data/processed/` dans `site/data/` par
+  `scripts/copier_donnees_site.py`. Couleurs définies une seule fois, en variables CSS (palette validée pour le
+  daltonisme, clair et sombre).
+- **Alternatives écartées :**
+  - *Framework (React, Vue, Svelte) ou générateur (Vite, Observable Framework)* : une étape de compilation en plus,
+    sans besoin réel pour un récit d'une page.
+  - *Bibliothèque de graphiques seule (Chart.js, ECharts)* : ne satisfait pas l'exigence de deux visualisations sur
+    mesure et contrôle moins finement l'accessibilité (focus clavier sur les marques).
+  - *Lire `../data/processed/` directement* : impossible si seul `site/` est publié.
+  - *Charger D3 et Plot depuis un CDN* : le site ne marcherait plus hors ligne (soutenance, réseau de l'IUT).
+- **Raison :** un site qui s'ouvre partout avec un simple serveur statique, et un code lisible par toute l'équipe.

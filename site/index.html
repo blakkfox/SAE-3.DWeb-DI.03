@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L'électricité en Nouvelle-Aquitaine : cinq idées reçues à l'épreuve des données</title>
+  <meta name="description" content="Récit de données : cinq thèses sur l'électricité en Nouvelle-Aquitaine, confirmées, réfutées ou nuancées à partir des données de RTE (éCO2mix) et de Weathernews France.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <p class="surtitre">Récit de données · SAÉ 3.DWeb-DI.03 · BUT2 MMI</p>
+      <h1>L'électricité en Nouvelle-Aquitaine&nbsp;: cinq idées reçues à l'épreuve des données</h1>
+      <p class="chapo">
+        On entend que la région exporte grâce au vent et au soleil, qu'elle consomme surtout l'hiver, que le froid
+        fait grimper la facture… Nous avons confronté cinq affirmations aux mesures de RTE, demi-heure par demi-heure,
+        de 2013 à 2025.
+      </p>
+    </div>
+  </header>
+
+  <nav class="sommaire" aria-label="Sommaire">
+    <div class="conteneur">
+      <ol>
+        <li><a href="#these-1">1. Export et renouvelables</a></li>
+        <li><a href="#these-2">2. Hiver et été</a></li>
+        <li><a href="#these-3">3. Thèse 3</a></li>
+        <li><a href="#these-4">4. Thèse 4</a></li>
+        <li><a href="#these-5">5. Thèse 5</a></li>
+        <li><a href="#methode">Méthode et sources</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="contenu" class="conteneur" tabindex="-1">
+
+    <!-- ===================================================================
+         Thèse 1
+         =================================================================== -->
+    <section class="these" id="these-1" aria-labelledby="these-1-titre">
+      <p class="these-numero">Thèse 1</p>
+      <h2 id="these-1-titre">«&nbsp;La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables&nbsp;»</h2>
+      <p class="verdict verdict--nuancee"><span aria-hidden="true">◐</span> Verdict proposé&nbsp;: <strong>nuancée</strong> <span class="a-valider">(à valider par l'équipe)</span></p>
+
+      <p>
+        La région produit plus qu'elle ne consomme 12 années sur 13&nbsp;: elle exporte. Mais qui fait cet excédent&nbsp;?
+        Un électron exporté n'a pas d'étiquette&nbsp;: on ne peut que raisonner «&nbsp;toutes choses égales par
+        ailleurs&nbsp;», en retirant une filière du bilan et en regardant si l'export survit.
+      </p>
+
+      <!-- Figure 1.1 : D3 sur mesure, interaction « retirer une filière » -->
+      <figure class="figure" id="fig-t1-bilan">
+        <h3 class="figure-titre" id="fig-t1-bilan-titre">Production par filière et consommation, 2013-2025</h3>
+        <p class="figure-sous-titre">Énergie annuelle, en TWh. Décochez une filière pour voir si la région exporterait encore sans elle.</p>
+        <fieldset class="controles" aria-describedby="fig-t1-bilan-aide">
+          <legend>Filières comptées dans la production</legend>
+          <div class="controles-filieres" data-role="filieres"></div>
+          <p class="controles-aide" id="fig-t1-bilan-aide">Raccourcis&nbsp;:
+            <button type="button" data-preset="tout">Toutes</button>
+            <button type="button" data-preset="sans-enr">Sans les renouvelables</button>
+            <button type="button" data-preset="sans-nucleaire">Sans le nucléaire</button>
+          </p>
+        </fieldset>
+        <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture" data-role="lecture"></p>
+          <p class="source">Source&nbsp;: RTE, <em>éCO2mix régional consolidé et définitif</em> (ODRÉ), somme des pas de 30&nbsp;min&nbsp;; calculs de l'équipe. Renouvelables = hydraulique, éolien, solaire, bioénergies. Période&nbsp;: toutes les années complètes disponibles (éCO2mix commence en 2013, 2026 est incomplète).</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 1.2 : Plot, bilans contrefactuels -->
+      <figure class="figure" id="fig-t1-contrefactuel">
+        <h3 class="figure-titre">Solde des échanges, réel et sans une filière</h3>
+        <p class="figure-sous-titre">Production − consommation, en TWh par an. Au-dessus de zéro, la région exporte&nbsp;; en dessous, elle importe.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: sans le nucléaire, la région importerait toutes les années (24 à 37&nbsp;TWh). Sans les renouvelables, elle importerait 8 années sur 13, dont toutes celles de 2020 à 2024. Les deux filières sont nécessaires à l'export&nbsp;; aucune ne suffit seule.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; bilans contrefactuels calculés par l'équipe (<code>scripts/analyser_these1.py</code>). Hypothèse&nbsp;: la consommation ne change pas quand on retire une filière.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 1.3 : Plot, carte de chaleur mois × heure avec choix de l'année -->
+      <figure class="figure" id="fig-t1-heures">
+        <h3 class="figure-titre">À quels moments l'export dépend-il des renouvelables&nbsp;?</h3>
+        <p class="figure-sous-titre">Part des demi-heures, en %, par mois et heure de la journée (heure de Paris).</p>
+        <div class="controles controles--ligne">
+          <label>Année <select data-role="annee"></select></label>
+          <label>Indicateur
+            <select data-role="indicateur">
+              <option value="pct_temps_export_grace_enr">Export qui disparaîtrait sans les renouvelables</option>
+              <option value="pct_temps_export">Export (toutes filières)</option>
+            </select>
+          </label>
+        </div>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture" data-role="lecture"></p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional, pas de 30&nbsp;min recalés en UTC puis en heure de Paris&nbsp;; calculs de l'équipe. Même échelle de couleur (0 à 100&nbsp;%) pour toutes les années, pour pouvoir les comparer.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <p class="conclusion">
+        <strong>En résumé.</strong> La région exporte bien, et la hausse de cet export depuis 2013 vient presque
+        entièrement du solaire et de l'éolien. Mais elle exporte d'abord parce que le nucléaire couvre à lui seul 84 à
+        109&nbsp;% de sa consommation (hors 2022). Les renouvelables font passer le solde au-dessus de zéro&nbsp;; ils ne
+        le font pas seuls.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         Thèse 2
+         =================================================================== -->
+    <section class="these" id="these-2" aria-labelledby="these-2-titre">
+      <p class="these-numero">Thèse 2</p>
+      <h2 id="these-2-titre">«&nbsp;La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été&nbsp;»</h2>
+      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong> au seuil de 1,25 <span class="a-valider">(énoncé et seuil à valider par l'équipe)</span></p>
+
+      <p>
+        «&nbsp;Plus&nbsp;», c'est facile à vérifier. «&nbsp;Nettement&nbsp;», il faut le chiffrer&nbsp;: nous avons fixé,
+        avant tout calcul, qu'un hiver consommant au moins <strong>un quart de plus</strong> que l'été (rapport ≥ 1,25)
+        compte comme «&nbsp;nettement plus&nbsp;». Ce seuil est une convention&nbsp;: à vous de le déplacer.
+      </p>
+
+      <!-- Figure 2.1 : Plot, saisonnalité -->
+      <figure class="figure" id="fig-t2-mois">
+        <h3 class="figure-titre">Consommation moyenne par jour, mois par mois</h3>
+        <p class="figure-sous-titre">En GWh par jour. Une ligne grise par année (2013-2025), la moyenne en couleur.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: la courbe forme un «&nbsp;U&nbsp;»&nbsp;: environ 154&nbsp;GWh par jour en janvier, 97 à 102 de mai à septembre. Toutes les années ont la même forme.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; moyenne par jour pour comparer des mois de longueurs différentes. Axe à partir de zéro.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 2.2 : D3 sur mesure, curseur de seuil + vues liées -->
+      <figure class="figure" id="fig-t2-seuil">
+        <h3 class="figure-titre" id="fig-t2-seuil-titre">L'hiver consomme-t-il «&nbsp;nettement&nbsp;» plus&nbsp;? Déplacez le seuil</h3>
+        <p class="figure-sous-titre">Rapport entre la consommation d'hiver et celle d'été, par année (sans unité&nbsp;: 1,5 = moitié plus en hiver). À droite, nombre d'années où la thèse tient selon le seuil. Les deux graphiques sont liés au curseur.</p>
+        <div class="controles controles--ligne">
+          <label>Indicateur
+            <select data-role="indicateur">
+              <option value="I1">Hiver / été (déc.-fév. / juin-août) — principal</option>
+              <option value="I2">Semestres (oct.-mars / avr.-sept.)</option>
+              <option value="I3">Mois le plus / le moins consommateur</option>
+              <option value="I4">Pointe d'hiver / pointe d'été (puissance)</option>
+            </select>
+          </label>
+          <label for="t2-seuil">Seuil «&nbsp;nettement plus&nbsp;»&nbsp;: <output data-role="seuil-valeur" for="t2-seuil">1,25</output></label>
+          <input type="range" id="t2-seuil" data-role="seuil" min="1" max="2" step="0.01" value="1.25"
+                 aria-describedby="t2-seuil-aide">
+          <button type="button" data-role="reinitialiser">Revenir à 1,25</button>
+          <span class="controles-aide" id="t2-seuil-aide">Flèches du clavier&nbsp;: ±0,01&nbsp;; Page haut/bas&nbsp;: ±0,10.</span>
+        </div>
+        <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
+        <div class="graphiques-lies">
+          <div class="graphique" data-role="graphique"></div>
+          <div class="graphique" data-role="sensibilite"></div>
+        </div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: l'hiver consomme 1,41 à 1,60 fois l'électricité de l'été selon les années. La thèse tient toutes les années tant que le seuil reste sous 1,41, et ne tient plus aucune année au-delà de 1,60. Le rapport baisse lentement (environ −0,07 par décennie)&nbsp;: c'est l'hiver qui consomme moins, l'été reste stable.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these2.py</code>). «&nbsp;2013&nbsp;» = été 2013 et hiver 2013-2014. L'axe du rapport commence à 1 et non à 0&nbsp;: 1 signifie «&nbsp;autant en hiver qu'en été&nbsp;», un rapport sous 1 voudrait dire que l'été consomme plus.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 2.3 : Plot, distribution des jours -->
+      <figure class="figure" id="fig-t2-jours">
+        <h3 class="figure-titre">Les jours d'hiver et les jours d'été se chevauchent-ils&nbsp;?</h3>
+        <p class="figure-sous-titre">Nombre de jours selon leur consommation, en GWh par jour, étés et hivers 2013-2025.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture" data-role="lecture"></p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ), jours complets seulement&nbsp;; calculs de l'équipe. Même axe horizontal pour les deux saisons.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <p class="conclusion">
+        <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années.
+        Le verdict ne change pas si l'on bouge le seuil entre 1,15 et 1,35&nbsp;; il devient défavorable si l'on exige
+        «&nbsp;moitié plus&nbsp;» (1,50). Réserve&nbsp;: avec des semestres (octobre-mars contre avril-septembre), l'écart
+        tombe à 1,24 en 2022.
+      </p>
+    </section>
+
+    <!-- ===================================================================
+         Thèses 3 à 5 : emplacements prêts à remplir
+         =================================================================== -->
+    <section class="these these--a-venir" id="these-3" aria-labelledby="these-3-titre">
+      <p class="these-numero">Thèse 3</p>
+      <h2 id="these-3-titre">Énoncé à venir</h2>
+      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
+      <p>Piste prévue dans les fiches sources&nbsp;: consommation journalière croisée avec la température par département (2018-2025).</p>
+    </section>
+
+    <section class="these these--a-venir" id="these-4" aria-labelledby="these-4-titre">
+      <p class="these-numero">Thèse 4</p>
+      <h2 id="these-4-titre">Énoncé à venir</h2>
+      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
+      <p>Piste prévue&nbsp;: production totale et par filière, 2022 comparée aux autres années.</p>
+    </section>
+
+    <section class="these these--a-venir" id="these-5" aria-labelledby="these-5-titre">
+      <p class="these-numero">Thèse 5</p>
+      <h2 id="these-5-titre">Énoncé à venir</h2>
+      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
+      <p>Piste prévue&nbsp;: production et parc solaires, 2015-2025.</p>
+    </section>
+
+    <!-- ===================================================================
+         Méthode, sources, IAgraphie
+         =================================================================== -->
+    <section class="these" id="methode" aria-labelledby="methode-titre">
+      <h2 id="methode-titre">Méthode et sources</h2>
+      <ul>
+        <li><strong>Électricité&nbsp;:</strong> RTE, <em>Données éCO2mix régionales consolidées et définitives</em>, Nouvelle-Aquitaine, pas de 30&nbsp;minutes, 2013-2025 (<a href="https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/">ODRÉ</a>).</li>
+        <li><strong>Température&nbsp;:</strong> Weathernews France, <em>Température quotidienne départementale</em>, 12 départements, 2018-2025 (<a href="https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-departementale/">ODRÉ</a>).</li>
+        <li><strong>Parc installé&nbsp;:</strong> RTE, <em>Parc régional annuel de production par filière</em> (<a href="https://odre.opendatasoft.com/explore/dataset/parc-region-annuel-production-filiere/">ODRÉ</a>).</li>
+      </ul>
+      <p>
+        Les fichiers bruts ne sont jamais modifiés à la main&nbsp;; tous les chiffres du récit sont produits par des
+        scripts reproductibles. Fiches sources, journaux de décisions et scripts&nbsp;: voir le dépôt du projet.
+      </p>
+      <h3>Accessibilité</h3>
+      <p>
+        Les couleurs des filières ont été choisies et vérifiées pour rester distinctes pour les personnes daltoniennes&nbsp;;
+        aucune information ne repose sur la couleur seule (légendes, formes, libellés). Chaque graphique a une phrase de
+        lecture et un tableau de données. Les commandes se manipulent au clavier, et les barres et points des graphiques
+        sur mesure sont atteignables avec la touche Tab.
+      </p>
+      <h3>IAgraphie</h3>
+      <p>
+        <em>Section à reprendre de <code>IAGRAPHIE.md</code> en fin de projet</em> (outils, nature de l'apport, prompts,
+        degré d'usage, citation APA).
+      </p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>SAÉ 3.DWeb-DI.03 · BUT2 MMI, parcours DWDI · 2026-2027. Graphiques réalisés avec <a href="https://d3js.org">D3.js</a> et <a href="https://observablehq.com/plot/">Observable Plot</a>.</p>
+    </div>
+  </footer>
+
+  <div class="infobulle" aria-hidden="true" hidden></div>
+
+  <script src="vendor/d3.v7.9.2.min.js"></script>
+  <script src="vendor/plot.v0.6.19.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

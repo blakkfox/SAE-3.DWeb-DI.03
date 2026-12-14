@@ -27,9 +27,10 @@ Récit de données interactif : 5 thèses sur un territoire, chacune confirmée,
 │   ├── extraits/         une version lisible par source (liée depuis SOURCES.md)
 │   └── processed/        données utilisées par les visualisations
 ├── scripts/              scripts de préparation (reproductibles)
-└── site/                 récit de données (hébergement statique)
+└── site/                 récit de données (site statique, voir site/README.md)
 ```
 
 ## Liens
 
 - Récit en ligne : _(à venir)_
+- Voir le site en local : `python3 -m http.server 8000 --directory site`, puis <http://localhost:8000> (détails dans [`site/README.md`](site/README.md))

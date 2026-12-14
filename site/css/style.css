@@ -1,0 +1,244 @@
+/* =========================================================================
+   Récit de données — feuille de style commune
+   Les couleurs des séries sont définies ici et lues par le JavaScript
+   (js/commun.js) : pour changer une couleur, ne modifier que ce fichier.
+   Palette catégorielle : ordre validé pour le daltonisme (deutéranopie,
+   protanopie, tritanopie) sur les paires voisines, en clair et en sombre.
+   ========================================================================= */
+
+:root {
+  color-scheme: light;
+  --fond-page: #f9f9f9;
+  --fond-graphique: #ffffff;
+  --texte: #191919;
+  --texte-2: #666666;
+  --grille: #e7e7e7;
+  --axe: #c2c2c2;
+  --bordure: rgba(11, 11, 11, 0.10);
+  --accent: #1b64be;
+  --focus: #1b64be;
+
+  /* Séries catégorielles (ordre fixe, jamais recyclé) */
+  --serie-1: #257de0; /* bleu    — nucléaire        */
+  --serie-2: #f47230; /* orange  — thermique fossile */
+  --serie-3: #00b894; /* aqua    — hydraulique      */
+  --serie-4: #f2a600; /* jaune   — solaire          */
+  --serie-5: #ee7fac; /* magenta — éolien           */
+  --serie-6: #008a17; /* vert    — bioénergies      */
+
+  /* Rampe séquentielle (bleu, du clair au foncé) */
+  --seq-0: #f3f8fe;
+  --seq-1: #0e3d7e;
+
+  /* Statut des verdicts (toujours avec icône + libellé) */
+  --statut-ok: #006c10;
+  --statut-nuance: #9a5a00;
+  --statut-non: #b42324;
+  --gris-neutre: #b5b5b5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --fond-page: #0b0b0b;
+    --fond-graphique: #191919;
+    --texte: #efefef;
+    --texte-2: #9c9c9c;
+    --grille: #303030;
+    --axe: #474747;
+    --bordure: rgba(255, 255, 255, 0.10);
+    --accent: #6aabf1;
+    --focus: #84b9f3;
+
+    --serie-1: #338ced;
+    --serie-2: #e76624;
+    --serie-3: #00a888;
+    --serie-4: #d28e05;
+    --serie-5: #e24d8b;
+    --serie-6: #0aac23;
+
+    --seq-0: #1f2733;
+    --seq-1: #9dc8f7;
+
+    --statut-ok: #53c556;
+    --statut-nuance: #f2b24a;
+    --statut-non: #eb6263;
+    --gris-neutre: #5a5a5a;
+  }
+}
+
+/* ---------- Base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--fond-page);
+  color: var(--texte);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.conteneur { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+
+a { color: var(--accent); }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+code { font-size: 0.9em; }
+
+.lien-evitement {
+  position: absolute; left: 1rem; top: -3rem;
+  background: var(--fond-graphique); color: var(--texte);
+  padding: 0.5rem 1rem; z-index: 10; border: 2px solid var(--focus);
+}
+.lien-evitement:focus { top: 1rem; }
+
+/* ---------- En-tête et sommaire ---------- */
+
+.entete { padding: 3rem 0 2rem; }
+.surtitre { color: var(--texte-2); font-size: 0.9rem; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 1rem; }
+.chapo { font-size: 1.2rem; color: var(--texte-2); max-width: 45rem; margin: 0; }
+
+.sommaire {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--fond-page);
+  border-bottom: 1px solid var(--bordure);
+}
+.sommaire ol {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem;
+  list-style: none; margin: 0; padding: 0.6rem 0;
+  font-size: 0.95rem;
+}
+.sommaire a { text-decoration: none; color: var(--texte); }
+.sommaire a:hover, .sommaire a[aria-current="true"] { color: var(--accent); text-decoration: underline; }
+
+/* ---------- Sections des thèses ---------- */
+
+main { padding-bottom: 3rem; }
+main:focus { outline: none; }
+
+.these { padding: 3rem 0 1rem; border-top: 1px solid var(--bordure); scroll-margin-top: 3rem; }
+.these:first-child { border-top: none; }
+.these-numero { color: var(--texte-2); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; margin: 0; }
+.these h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.25; margin: 0.25rem 0 0.75rem; }
+.these--a-venir h2 { color: var(--texte-2); }
+
+.verdict {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  border: 2px solid currentColor; font-size: 0.95rem;
+}
+.verdict--confirmee { color: var(--statut-ok); }
+.verdict--nuancee { color: var(--statut-nuance); }
+.verdict--refutee { color: var(--statut-non); }
+.verdict--a-venir { color: var(--texte-2); border-style: dashed; }
+.a-valider { color: var(--texte-2); font-size: 0.85rem; }
+
+.conclusion {
+  background: var(--fond-graphique);
+  border-left: 4px solid var(--accent);
+  padding: 1rem 1.25rem; margin: 2rem 0;
+}
+
+/* ---------- Figures ---------- */
+
+.figure {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: var(--fond-graphique);
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+}
+.figure-titre { font-size: 1.15rem; margin: 0; }
+.figure-sous-titre { color: var(--texte-2); margin: 0.25rem 0 1rem; font-size: 0.95rem; }
+.figure-bilan { font-weight: 600; margin: 0.5rem 0; min-height: 1.6em; }
+.figure figcaption { font-size: 0.92rem; margin-top: 0.75rem; }
+.lecture { margin: 0.5rem 0; }
+.source { color: var(--texte-2); font-size: 0.85rem; margin: 0.5rem 0; }
+
+.graphique { width: 100%; overflow-x: auto; }
+.graphique svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.graphiques-lies { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .graphiques-lies { grid-template-columns: 1fr; } }
+
+/* Marques focalisables des graphiques sur mesure */
+.graphique [tabindex]:focus { outline: none; }
+.graphique [tabindex]:focus-visible .marque-cadre { stroke: var(--focus); stroke-width: 3; }
+
+/* ---------- Légende ---------- */
+
+.legende { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.85rem; color: var(--texte-2); margin: 0 0 0.5rem; padding: 0; list-style: none; }
+.legende li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.pastille { width: 0.8rem; height: 0.8rem; border-radius: 2px; display: inline-block; flex: none; }
+
+/* ---------- Contrôles ---------- */
+
+.controles { border: none; margin: 0 0 0.75rem; padding: 0; font-size: 0.92rem; }
+.controles legend { font-weight: 600; padding: 0; margin-bottom: 0.35rem; }
+.controles--ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
+.controles-filieres { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.controles-filieres label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.controles-filieres input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+.controles-aide { color: var(--texte-2); font-size: 0.85rem; margin: 0.4rem 0 0; }
+
+button, select {
+  font: inherit; font-size: 0.88rem;
+  color: var(--texte); background: var(--fond-page);
+  border: 1px solid var(--axe); border-radius: 6px;
+  padding: 0.2rem 0.6rem; cursor: pointer;
+}
+button:hover, select:hover { border-color: var(--texte-2); }
+input[type="range"] { width: min(18rem, 100%); accent-color: var(--accent); }
+output { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- Tableaux de données (alternative textuelle) ---------- */
+
+.donnees summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+.donnees .tableau-defilant { max-height: 22rem; overflow: auto; margin-top: 0.5rem; }
+.donnees table { border-collapse: collapse; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.donnees caption { text-align: left; color: var(--texte-2); padding-bottom: 0.25rem; }
+.donnees th, .donnees td { padding: 0.25rem 0.6rem; border-bottom: 1px solid var(--grille); text-align: right; white-space: nowrap; }
+.donnees th:first-child, .donnees td:first-child { text-align: left; }
+.donnees thead th { position: sticky; top: 0; background: var(--fond-graphique); }
+
+/* ---------- Infobulle ---------- */
+
+.infobulle {
+  position: fixed; z-index: 20; pointer-events: none;
+  max-width: 18rem;
+  background: var(--fond-graphique); color: var(--texte);
+  border: 1px solid var(--axe); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  padding: 0.5rem 0.7rem; font-size: 0.85rem; line-height: 1.4;
+}
+.infobulle strong { display: block; margin-bottom: 0.15rem; }
+.infobulle table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.infobulle td { padding: 0 0.3rem; }
+.infobulle td:last-child { text-align: right; }
+
+/* ---------- Pied de page ---------- */
+
+.pied { border-top: 1px solid var(--bordure); color: var(--texte-2); font-size: 0.9rem; padding: 1.5rem 0; }
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Mode contraste forcé (Windows) : laisser le système gérer les couleurs */
+@media (forced-colors: active) {
+  .verdict { border-color: CanvasText; }
+  .pastille { forced-color-adjust: none; border: 1px solid CanvasText; }
+}
