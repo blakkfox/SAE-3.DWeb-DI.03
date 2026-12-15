@@ -2,11 +2,13 @@
 // l'une n'empêche pas les autres de s'afficher.
 import { initThese1 } from "./these1.js";
 import { initThese2 } from "./these2.js";
+import { initThese3 } from "./these3.js";
 
 const THESES = [
   ["these-1", initThese1],
   ["these-2", initThese2],
-  // ["these-3", initThese3], …  à ajouter quand les analyses seront prêtes
+  ["these-3", initThese3],
+  // ["these-4", initThese4], …  à ajouter quand les analyses seront prêtes
 ];
 
 for (const [id, init] of THESES) {

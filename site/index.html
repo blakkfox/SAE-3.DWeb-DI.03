@@ -33,7 +33,7 @@
       <ol>
         <li><a href="#these-1"><span class="onglet-num">1</span><span class="onglet-texte">Export et renouvelables</span></a></li>
         <li><a href="#these-2"><span class="onglet-num">2</span><span class="onglet-texte">Hiver et été</span></a></li>
-        <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Thèse 3</span></a></li>
+        <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Froid et consommation</span></a></li>
         <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">Thèse 4</span></a></li>
         <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Thèse 5</span></a></li>
         <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode et sources</span></a></li>
@@ -200,15 +200,85 @@
     </section>
 
     <!-- ===================================================================
-         Thèses 3 à 5 : emplacements prêts à remplir
+         Thèse 3
          =================================================================== -->
-    <section class="these these--a-venir" id="these-3" aria-labelledby="these-3-titre">
+    <section class="these" id="these-3" aria-labelledby="these-3-titre">
       <p class="these-numero">Thèse 3</p>
-      <h2 id="these-3-titre">Énoncé à venir</h2>
-      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
-      <p>Piste prévue dans les fiches sources&nbsp;: consommation journalière croisée avec la température par département (2018-2025).</p>
+      <h2 id="these-3-titre">«&nbsp;Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité&nbsp;»</h2>
+      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong> sous 15,5&nbsp;°C, avec une réserve pour l'été <span class="a-valider">(énoncé et verdict à valider par l'équipe)</span></p>
+
+      <p>
+        La thèse 2 a montré que l'hiver consomme plus que l'été. Celle-ci va plus loin&nbsp;: elle affirme que la
+        consommation <strong>suit la température</strong>, jour après jour. Nous avons mis face à face, pour chacun des
+        2&nbsp;922 jours de 2018 à 2025, la température moyenne des 12 départements et l'électricité consommée dans la
+        région. Le chauffage ne s'allume pas à toutes les températures&nbsp;: nous avons donc laissé les données dire
+        <strong>sous quelle température</strong> le froid se met à compter.
+      </p>
+
+      <!-- Figure 3.1 : D3 sur mesure, nuage de points + curseur de bascule -->
+      <figure class="figure" id="fig-t3-nuage">
+        <h3 class="figure-titre" id="fig-t3-nuage-titre">Chaque jour, la température et la consommation&nbsp;: à partir de quelle température le froid fait-il consommer&nbsp;?</h3>
+        <p class="figure-sous-titre">Un point par jour, 2018-2025. Consommation en GWh par jour, ramenée à un jour de semaine ordinaire (sans l'effet des week-ends et des jours fériés). La ligne est le modèle&nbsp;: une pente sous la température de bascule, presque plate au-dessus.</p>
+        <div class="controles controles--ligne">
+          <label for="t3-bascule">Température de bascule&nbsp;: <output data-role="bascule-valeur" for="t3-bascule">15,5&nbsp;°C</output></label>
+          <input type="range" id="t3-bascule" data-role="bascule" min="10" max="20" step="0.5" value="15.5"
+                 aria-describedby="t3-bascule-aide">
+          <button type="button" data-role="reinitialiser">Revenir à 15,5&nbsp;°C (le meilleur ajustement)</button>
+          <span class="controles-aide" id="t3-bascule-aide">On peut aussi faire glisser la ligne verticale. Clavier&nbsp;: flèches ±0,5&nbsp;°C.</span>
+        </div>
+        <div class="controles controles--ligne">
+          <label>Mettre en avant
+            <select data-role="annee"></select>
+          </label>
+        </div>
+        <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
+        <div class="graphiques-lies">
+          <div class="graphique" data-role="graphique"></div>
+          <div class="panneau-verdict" data-role="panneau"></div>
+        </div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: sous 15,5&nbsp;°C, les points forment une pente nette&nbsp;: <strong>chaque degré en moins ajoute environ 5,7&nbsp;GWh</strong> à la consommation de la journée, soit 5&nbsp;% d'une journée moyenne. Entre un jour à 12&nbsp;°C et un jour à 2&nbsp;°C, la région consomme environ 57&nbsp;GWh de plus. Au-dessus de 20,5&nbsp;°C, la consommation remonte un peu avec la chaleur (climatisation). Le curseur montre que la bascule la mieux ajustée est 15,5&nbsp;°C&nbsp;; entre 14 et 16,5&nbsp;°C, le verdict ne change pas.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional&nbsp;; Weathernews France, température quotidienne départementale (ODRÉ), moyenne simple des 12 départements&nbsp;; calculs de l'équipe (<code>scripts/analyser_these3.py</code>). Les jours de 2026 (janvier-août) n'ont pas servi à ajuster le modèle&nbsp;: ils servent de contrôle. Axe vertical à partir de zéro.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 3.2 : Plot, pente à l'intérieur de chaque mois -->
+      <figure class="figure" id="fig-t3-mois">
+        <h3 class="figure-titre">Est-ce le froid, ou seulement l'hiver&nbsp;?</h3>
+        <p class="figure-sous-titre">Pour chaque mois, on compare les jours plus froids et les jours plus doux <strong>de ce même mois</strong> (même durée du jour, même calendrier)&nbsp;: de combien de GWh la consommation augmente-t-elle par degré en moins&nbsp;? Moyenne 2018-2025.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: de novembre à mars, même à l'intérieur du mois, un jour plus froid consomme 4 à 5&nbsp;GWh de plus par degré&nbsp;: c'est bien le froid qui fait consommer, pas seulement la saison. Chaque hiver de 2018-2019 à 2024-2025 le confirme (3,6 à 5,3&nbsp;GWh par degré). En juin, juillet et août, l'effet s'inverse&nbsp;: un jour plus <em>chaud</em> consomme plus.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional&nbsp;; Weathernews France (ODRÉ)&nbsp;; calculs de l'équipe. Pente des moindres carrés après avoir retiré la moyenne de chaque mois de chaque année. La ligne pointillée rappelle la pente sur l'année entière sous 15,5&nbsp;°C (5,7&nbsp;GWh par degré).</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 3.3 : Plot, stabilité année par année -->
+      <figure class="figure" id="fig-t3-annees">
+        <h3 class="figure-titre">La relation tient-elle chaque année&nbsp;? Et l'été, que se passe-t-il&nbsp;?</h3>
+        <p class="figure-sous-titre">GWh de plus par jour, par degré. En bleu&nbsp;: par degré <strong>en moins</strong> sous 15,5&nbsp;°C (chauffage). En orange&nbsp;: par degré <strong>en plus</strong> au-dessus de 20,5&nbsp;°C (climatisation).</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: l'effet du froid est très stable, de 5,3 à 6,0&nbsp;GWh par degré selon l'année, et baisse légèrement depuis 2023. L'effet de la chaleur est trois fois plus faible, mais il grandit&nbsp;: en 2024 et 2025, il dépasse le tiers de l'effet du froid, la limite que nous avions fixée avant calcul.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional&nbsp;; Weathernews France (ODRÉ)&nbsp;; calculs de l'équipe, mêmes températures de bascule (15,5 et 20,5&nbsp;°C) pour toutes les années. Barres&nbsp;: intervalle à 95&nbsp;%, trop étroit car les jours voisins se ressemblent (vagues de froid)&nbsp;: à lire comme un ordre de grandeur. Axe à partir de zéro.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <p class="conclusion">
+        <strong>En résumé.</strong> Sous 15,5&nbsp;°C, c'est-à-dire un peu plus de la moitié de l'année (58&nbsp;% des
+        jours), chaque degré en moins ajoute environ 5&nbsp;% à la consommation de la journée, chaque année et même à
+        l'intérieur d'un même mois. Le froid explique à lui seul 15 à 19&nbsp;% de l'électricité consommée dans l'année.
+        Réserve&nbsp;: au-dessus de 20,5&nbsp;°C, c'est la chaleur qui fait monter la consommation, un peu, et de plus en
+        plus.
+      </p>
     </section>
 
+    <!-- ===================================================================
+         Thèses 4 et 5 : emplacements prêts à remplir
+         =================================================================== -->
     <section class="these these--a-venir" id="these-4" aria-labelledby="these-4-titre">
       <p class="these-numero">Thèse 4</p>
       <h2 id="these-4-titre">Énoncé à venir</h2>
@@ -242,7 +312,8 @@
         Les couleurs des filières ont été choisies et vérifiées pour rester distinctes pour les personnes daltoniennes&nbsp;;
         aucune information ne repose sur la couleur seule (légendes, formes, libellés). Chaque graphique a une phrase de
         lecture et un tableau de données. Les commandes se manipulent au clavier, et les barres et points des graphiques
-        sur mesure sont atteignables avec la touche Tab.
+        sur mesure sont atteignables avec la touche Tab (pour le nuage de la thèse 3, trop dense, ce sont des tranches
+        de 2&nbsp;°C qui résument les jours).
       </p>
       <h3>IAgraphie</h3>
       <p>

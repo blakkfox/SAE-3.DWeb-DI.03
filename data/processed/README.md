@@ -34,11 +34,18 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 | `these2_sensibilite_seuil.csv` | 1 ligne / seuil (1,00 → 2,00) | — | thèse 2 : nombre d'années validées par indicateur, verdict selon le seuil |
 | `these2_mois_moyen.csv` | année × mois | 2013 → 2025 | thèse 2 : courbe de saisonnalité (consommation moyenne par jour) |
 | `these2_jours.csv` | 1 ligne / jour d'hiver ou d'été | 2013 → 2026 | thèse 2 : histogrammes des jours d'hiver et d'été |
+| `these3_jours.csv` | 1 ligne / jour | 2018-01-01 → 2026-08-31 | thèse 3 : nuage température × consommation (brute, corrigée du jour de la semaine et des fériés, modèle) ; 2026 = contrôle |
+| `these3_bascules.csv` | 1 ligne / température de bascule (10 → 20 °C) | 2018 → 2025 | thèse 3 : coefficients du modèle en coude, R², corrélation, part des jours sous la bascule, verdict |
+| `these3_annees.csv` | 1 ligne / année | 2018 → 2025 | thèse 3 : effet du froid et de la chaleur par année, part de la consommation due au froid |
+| `these3_mois.csv` | 1 ligne / mois (puis / hiver) | 2018 → 2025 | thèse 3 : pente consommation / température à l'intérieur de chaque mois |
+| `these3_sensibilite_seuils.csv` | seuil de corrélation × seuil d'étendue | — | thèse 3 : verdict selon les seuils de décision |
 
 Les tables `these1_*` sont produites par `python3 scripts/analyser_these1.py` (après `preparer_donnees.py`) ;
 définitions dans l'en-tête du script et dans [`decisions/these-1.md`](../../decisions/these-1.md).
 Les tables `these2_*` sont produites par `python3 scripts/analyser_these2.py` (seuil principal 1,25, modifiable en
 argument) ; définitions dans l'en-tête du script et dans [`decisions/these-2.md`](../../decisions/these-2.md).
+Les tables `these3_*` sont produites par `python3 scripts/analyser_these3.py` ; définitions dans l'en-tête du script et
+dans [`decisions/these-3.md`](../../decisions/these-3.md).
 
 ## Colonnes principales
 

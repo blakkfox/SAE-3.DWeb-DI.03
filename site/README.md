@@ -44,7 +44,8 @@ site/
 │   ├── main.js         point d'entrée : lance chaque thèse
 │   ├── commun.js       formats français, couleurs, infobulle, tableaux de données, légendes
 │   ├── these1.js       graphiques de la thèse 1
-│   └── these2.js       graphiques de la thèse 2
+│   ├── these2.js       graphiques de la thèse 2
+│   └── these3.js       graphiques de la thèse 3
 ├── data/               copie des tables de data/processed/ utilisées par le site
 └── vendor/             D3 v7.9.2 et Observable Plot v0.6.19 (copies locales, licence ISC)
 ```
@@ -66,12 +67,15 @@ python3 scripts/copier_donnees_site.py
 | 2.1 Saisonnalité mois par mois | Observable Plot | survol détaillé |
 | 2.2 Écart hiver / été (en %) et seuil | **D3 sur mesure** | **curseur de seuil** (clavier ou glisser la ligne), choix de la comparaison, **vue liée** : compteur d'années et bande « la thèse tient toutes / certaines / aucune année(s) » selon le seuil |
 | 2.3 Distribution des jours d'hiver et d'été | Observable Plot | survol détaillé |
+| 3.1 Température × consommation, un point par jour | **D3 sur mesure** | **curseur de la température de bascule** (clavier ou glisser la ligne) : le modèle, la couleur des points et la **vue liée** (part des jours concernés, pente, qualité de l'ajustement, bande des verdicts selon la bascule) suivent ; choix d'une année à mettre en avant, ou des jours de contrôle 2026 ; bandes de 2 °C atteignables au clavier |
+| 3.2 Pente à l'intérieur de chaque mois | Observable Plot | survol détaillé |
+| 3.3 Effet du froid et de la chaleur, année par année | Observable Plot | survol détaillé |
 
 **Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). L'écart
 hiver / été de la figure 2.2 est exprimé en « % de plus en hiver », ce qui permet aussi un axe à partir de 0. Échelle
 verticale fixe dans la figure 1.1 quand on retire des filières ; même échelle de couleur pour toutes les années dans
 la figure 1.3 ; même axe horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre
-indicateurs dans la figure 2.2. Chaque figure indique son unité, sa source et sa période.
+indicateurs dans la figure 2.2 ; axes fixes (−4 à 32 °C, 0 à 230 GWh) dans la figure 3.1 quel que soit le réglage. Chaque figure indique son unité, sa source et sa période.
 
 **Accessibilité.**
 - Palette des filières validée pour le daltonisme (deutéranopie, protanopie, tritanopie), en clair et en sombre
