@@ -34,7 +34,7 @@
         <li><a href="#these-1"><span class="onglet-num">1</span><span class="onglet-texte">Export et renouvelables</span></a></li>
         <li><a href="#these-2"><span class="onglet-num">2</span><span class="onglet-texte">Hiver et été</span></a></li>
         <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Froid et consommation</span></a></li>
-        <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">Thèse 4</span></a></li>
+        <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">En 2022</span></a></li>
         <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Thèse 5</span></a></li>
         <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode</span></a></li>
       </ol>
@@ -260,13 +260,76 @@
     </section>
 
     <!-- ===================================================================
-         Thèses 4 et 5 : emplacements prêts à remplir
+         Thèse 4
          =================================================================== -->
-    <section class="these these--a-venir" id="these-4" aria-labelledby="these-4-titre">
+    <section class="these" id="these-4" aria-labelledby="these-4-titre">
       <p class="these-numero">Thèse 4</p>
-      <h2 id="these-4-titre">Énoncé à venir</h2>
-      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
-      <p>Piste prévue&nbsp;: production totale et par filière, 2022 comparée aux autres années.</p>
+      <h2 id="these-4-titre">«&nbsp;En 2022, la Nouvelle-Aquitaine a dû importer de l'électricité à cause de la chute de son nucléaire&nbsp;»</h2>
+      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong>, la crise débordant un peu de l'année 2022 <span class="a-valider">(énoncé et verdict à valider par l'équipe)</span></p>
+
+      <p>
+        La thèse 1 l'a montré&nbsp;: sur 13 ans, la région n'a importé qu'<strong>une seule année</strong>, 2022, et
+        elle a même importé 6,3&nbsp;TWh, 15&nbsp;% de ce qu'elle a consommé. Cette année-là, ses centrales nucléaires
+        (Blayais et Civaux) n'ont produit que 21,9&nbsp;TWh, contre 41,7&nbsp;TWh une année ordinaire, alors
+        qu'<strong>aucun réacteur n'a fermé</strong>&nbsp;: le parc est resté à 6&nbsp;630&nbsp;MW. Mais 2022 est aussi
+        l'année d'une grande sécheresse et d'une baisse de la consommation. Est-ce vraiment le nucléaire qui a fait
+        basculer la région&nbsp;? Nous avons comparé 2022 à une année «&nbsp;normale&nbsp;», filière par filière.
+      </p>
+
+      <!-- Figure 4.1 : D3 sur mesure, cascade du solde -->
+      <figure class="figure" id="fig-t4-cascade">
+        <h3 class="figure-titre" id="fig-t4-cascade-titre">D'une année normale à 2022&nbsp;: qu'est-ce qui a fait passer la région de l'export à l'import&nbsp;?</h3>
+        <p class="figure-sous-titre">Solde de la région en TWh (production − consommation&nbsp;: au-dessus de zéro, elle exporte&nbsp;; en dessous, elle importe). À gauche, le solde d'une année normale&nbsp;; chaque marche montre ce que la filière (ou la consommation) a changé en 2022&nbsp;; à droite, le solde réel de 2022.</p>
+        <div class="controles controles--ligne">
+          <label>Année «&nbsp;normale&nbsp;» prise comme point de départ
+            <select data-role="reference"></select>
+          </label>
+          <button type="button" data-role="contrefactuel" aria-pressed="false">Et si le nucléaire avait produit normalement&nbsp;?</button>
+        </div>
+        <p class="controles-aide" data-role="reference-aide"></p>
+        <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
+        <div class="graphiques-lies">
+          <div class="graphique" data-role="graphique"></div>
+          <div class="panneau-verdict" data-role="panneau"></div>
+        </div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: une année normale (médiane des 12 autres années), la région exporte 9,8&nbsp;TWh. En 2022, le nucléaire produit <strong>19,8&nbsp;TWh de moins</strong>&nbsp;: à lui seul, il ferait plonger le solde à −10,0&nbsp;TWh. Les autres changements de 2022 rattrapent 3,8&nbsp;TWh&nbsp;: la sécheresse coûte 0,8&nbsp;TWh d'hydraulique, mais le solaire (+1,6), l'éolien (+1,1) et une consommation plus basse (+1,8) compensent largement. Le nucléaire explique donc <strong>plus que la totalité</strong> (123&nbsp;%) de la bascule. Quelle que soit l'année prise comme «&nbsp;normale&nbsp;», sa part reste au-dessus de 80&nbsp;%, et avec un nucléaire normal la région aurait exporté.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ), sommes des demi-heures&nbsp;; calculs de l'équipe (<code>scripts/analyser_these4.py</code>). «&nbsp;Et si&nbsp;» = on remet la production nucléaire de l'année normale sans rien changer d'autre&nbsp;: c'est un ordre de grandeur, pas une simulation du réseau. Même échelle pour toutes les années de départ.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 4.2 : Plot, nucléaire mois par mois -->
+      <figure class="figure" id="fig-t4-nucleaire">
+        <h3 class="figure-titre">Un accident de quelques semaines, ou une année entière&nbsp;?</h3>
+        <p class="figure-sous-titre">Production nucléaire de la région, en TWh par mois. La bande grise couvre les autres années (de la plus faible à la plus forte, 2022 exclue)&nbsp;; le pointillé est leur médiane.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: en 2022, le nucléaire produit moins qu'une année normale <strong>chaque mois</strong>, et moins que la plus faible des autres années 9 mois sur 12&nbsp;; au plus bas, en août, il ne produit que 0,8&nbsp;TWh, le quart d'un mois d'août ordinaire. La chute commence dès novembre 2021 et dure jusqu'en mars 2023.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe. Les données ne disent pas pourquoi les réacteurs ont moins produit (arrêts pour maintenance ou contrôles)&nbsp;; elles montrent seulement que le parc installé n'a pas changé. Axe à partir de zéro.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 4.3 : Plot, solde mensuel 2020-2024 -->
+      <figure class="figure" id="fig-t4-solde">
+        <h3 class="figure-titre">Quand la région a-t-elle importé&nbsp;?</h3>
+        <p class="figure-sous-titre">Solde de chaque mois, en TWh, de 2020 à 2024&nbsp;: barre vers le haut, la région exporte&nbsp;; vers le bas, elle importe.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: de novembre 2021 à mars 2023, la région importe <strong>16 mois sur 17</strong>, exactement pendant la chute du nucléaire&nbsp;; dès que les réacteurs reviennent, au printemps 2023, elle exporte de nouveau. Sur les 13 années, plus le nucléaire d'un mois s'écarte de la normale, plus le solde s'en écarte aussi (corrélation de 0,83).</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe. Solde = production totale − consommation du mois. Le seul mois d'export de cette période (mai 2022, +0,1&nbsp;TWh) est presque à l'équilibre.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <p class="conclusion">
+        <strong>En résumé.</strong> En 2022, la région a bien importé (6,3&nbsp;TWh, 15&nbsp;% de sa consommation), et
+        c'est bien son nucléaire qui l'y a conduite&nbsp;: il a produit presque deux fois moins qu'une année normale,
+        sans qu'aucun réacteur ne ferme. Sans cette chute, la région aurait exporté, sécheresse comprise&nbsp;; et les
+        autres changements de 2022 (plus de soleil et de vent, une consommation en baisse) ont même <em>limité</em>
+        l'import. Seule précision&nbsp;: la crise ne suit pas le calendrier, elle va de novembre 2021 à mars 2023.
+      </p>
     </section>
 
     <section class="these these--a-venir" id="these-5" aria-labelledby="these-5-titre">

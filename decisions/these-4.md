@@ -1,6 +1,6 @@
 # Thèse 4 — En 2022, la Nouvelle-Aquitaine a dû importer de l'électricité à cause de la chute de son nucléaire
 
-Statut : en revue (cadrage et pronostic écrits avant calcul ; à valider par l'équipe)
+Statut : en revue (verdict proposé : confirmée, la crise débordant de l'année civile ; à valider par l'équipe)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -135,9 +135,89 @@ renverra.
 
 ## 6. Après exécution : pronostic vs résultats
 
-_(à remplir après le calcul)_
+Calculs : `python3 scripts/analyser_these4.py` → `data/processed/these4_*.csv`. 13 années complètes (2013-2025),
+2022 comparée aux 12 autres.
+
+**I1-I2 — le fait et l'anomalie** (`these4_annees.csv`) :
+
+| | 2022 | Autres années |
+|---|---|---|
+| Solde (production − consommation) | **−6,3 TWh** (import de **15 %** de la consommation) | +5,2 à +17,7 TWh (export chaque année) |
+| Part du temps en import (pas de 30 min) | **78 %** | 4 à 34 % |
+| Production nucléaire | **21,9 TWh** | 36,7 (2021) à 47,3 TWh (2019), médiane 41,7 |
+| Écart à la médiane | **−47,5 %** | −12 % à +14 % |
+| Facteur de charge du nucléaire | **37,6 %** | 63 à 81 % |
+| Parc nucléaire installé | 6 630 MW | 6 630 MW chaque année |
+
+**I3-I4 — décomposition et contrefactuels** (`these4_contrefactuels.csv`, TWh ; « part » = effet du nucléaire ÷ écart
+de solde) :
+
+| Référence | Solde de départ | Écart en 2022 | dont nucléaire | Part du nucléaire | 2022 avec nucléaire normal | Départ avec le nucléaire de 2022 | Pire autre cause seule |
+|---|---|---|---|---|---|---|---|
+| **Médiane des 12 autres années** | +9,8 | −16,0 | −19,8 | **123 %** | **+13,5** | −10,0 | hydraulique : +8,9 |
+| 2021 | +6,6 | −12,8 | −14,8 | 116 % | +8,5 | −8,3 | hydraulique : +4,9 |
+| 2019 | +14,9 | −21,2 | −25,4 | 120 % | +19,2 | −10,5 | hydraulique : +14,8 |
+| Moyenne 2013-2021 | +8,9 | −15,1 | −20,4 | 135 % | +14,1 | −11,5 | hydraulique : +8,2 |
+| Moyenne 2023-2025 | +14,8 | −21,1 | −17,2 | **82 %** | +10,9 | −2,4 | solaire : +13,2 |
+| Chaque grandeur à son plus bas | +1,9 | −8,2 | −14,8 | 181 % | +8,5 | −12,9 | consommation : +1,3 |
+| *Année fictive la plus défavorable (T4-04)* | +15,9 | −22,2 | −14,8 | *67 %* | +8,5 | *+1,1* | solaire : +13,1 |
+
+Cascade de la référence principale (médiane) : départ +9,8 ; nucléaire **−19,8** ; thermique +0,2 ; hydraulique
+**−0,8** (sécheresse) ; éolien +1,1 ; solaire +1,6 ; bioénergies +0,0 ; consommation plus basse +1,8 ; arrivée −6,3.
+Par rapport à 2021, la sécheresse pèse davantage (hydraulique −1,6) mais la baisse de la consommation (+2,4) la
+compense.
+
+**I5 — calendrier** (`these4_mois.csv`) : en 2022, le nucléaire est sous la médiane des autres années **chaque mois**,
+et sous la plus faible d'entre elles **9 mois sur 12** (au plus bas en août : 0,76 TWh, le quart d'un mois d'août
+normal). La région importe **11 mois sur 12** en 2022 (seul mai est à l'équilibre, +0,1 TWh), mais aussi en
+**novembre-décembre 2021** et de **janvier à mars 2023** : de novembre 2021 à mars 2023, 16 mois d'import sur 17,
+exactement pendant la chute du nucléaire. Sur les 156 mois, l'écart du nucléaire à la normale du mois et l'écart du
+solde à la normale du mois sont corrélés à **0,83**. Ailleurs, les mois d'import sont rares et isolés (quatre mois de
+l'été 2020, une dizaine de mois épars de 2013 à 2017).
+
+- **C1 — import : vrai.** −6,3 TWh, 15 % de la consommation (seuil : 1 %) ; seule année d'import sur 13.
+- **C2 — chute exceptionnelle : vrai.** −47,5 % par rapport à la médiane (seuil : −25 %), et 15 TWh sous la plus
+  faible des autres années ; aucun réacteur n'a fermé (parc constant) : c'est une **indisponibilité**.
+- **C3 — nécessité : vrai.** Avec le nucléaire médian, la région aurait **exporté 13,5 TWh** en 2022 ; avec le plus
+  faible nucléaire des autres années (2021), encore **8,5 TWh**.
+- **C4 — cause principale : vrai pour les six références prévues** (82 % à 181 %, seuil 2/3). Pour cinq d'entre elles,
+  la part dépasse 100 % : les autres changements de 2022 ont **amorti** la chute. Seule la moyenne 2023-2025 donne
+  82 %, parce que le solaire et l'éolien y sont plus forts qu'en 2022 (croissance du parc, pas une cause de l'import).
+- **C5 — pas d'autre cause suffisante : vrai.** Prise seule, aucune autre variation de 2022 n'aurait fait importer la
+  région ; la plus forte, la sécheresse (hydraulique), laisse un export de 8,9 TWh avec la référence médiane.
+- **Contexte :** la chute du nucléaire **suffit** aussi à elle seule à faire importer une année normale (−10,0 TWh avec
+  la médiane), pour toutes les références réelles.
+
+### Sensibilité aux seuils (`these4_sensibilite.csv`)
+
+- **Seuil de chute :** le verdict reste « confirmée » de **10 % à 45 %** (observé : 47,5 %) ; il devient « nuancée »
+  si l'on exige une chute d'au moins 50 %.
+- **Seuil de part du nucléaire :** « confirmée » de **50 % à 80 %** (la part la plus faible des références prévues est
+  82 %) ; « nuancée » au-delà. Si l'on ajoute l'année fictive la plus défavorable (T4-04), la limite descend à
+  **65 %** : avec elle, la part est de 67 %, juste au-dessus du seuil de 2/3.
+
+**Lecture :** en 2022, la région a importé 6,3 TWh alors qu'elle exporte toutes les autres années. Son nucléaire a
+produit presque moitié moins qu'une année normale, sans qu'un réacteur ferme. Cette chute explique **plus que toute**
+la bascule : sans elle, la région aurait exporté, sécheresse comprise ; les autres changements de 2022 (solaire,
+éolien, consommation en baisse) ont même limité l'import.
+
+**Verdict proposé : confirmée**, avec une précision de calendrier : la période d'import (novembre 2021 – mars 2023)
+déborde de l'année civile 2022, comme la chute du nucléaire. **À valider par l'équipe** (T4-05).
+
+**Pronostic vs résultat :** pronostic « confirmée » (85 %), part du nucléaire > 100 %, hydraulique ≈ −1 TWh, export
+d'environ +8 à +15 TWh avec un nucléaire normal, crise débordant de 2022 : **conforme** sur tous ces points (123 %,
+−0,8 à −1,6 TWh, +8,5 à +19,2 TWh, novembre 2021 – mars 2023). **Pas anticipé :** avec la référence « après »
+(2023-2025), la part tombe à 82 % : la croissance du solaire et de l'éolien rend 2022 « en retard » sur les années
+suivantes, ce qui n'a rien à voir avec l'import ; et la réserve la plus sévère (année fictive) passe le seuil de très
+peu (67 %).
 
 ## Modifications du plan
+
+- **T4-04** : la référence « la plus défavorable » écrite en T4-01 (chaque grandeur à son plus bas des autres années)
+  avait d'abord été codée autrement (nucléaire au plus bas, autres filières au plus haut) ; elle a été remise
+  conforme au plan. La variante plus sévère est **gardée en plus**, comme test extrême affiché sur le site, mais
+  **hors règle de verdict**, puisqu'elle a été ajoutée après avoir vu les résultats. Elle ne change pas le verdict au
+  seuil de 2/3.
 
 ## Entrées
 
@@ -168,3 +248,33 @@ _(à remplir après le calcul)_
   était déjà connu (thèse 1).
 - **Alternatives écartées :** aucune.
 - **Raison :** consigne du journal : le pronostic est écrit avant l'exécution pour pouvoir le comparer au résultat.
+
+### T4-03 — 2026-12-16 15:00 — Exécution des calculs
+
+- **Décision :** script `scripts/analyser_these4.py` qui lit `bilan_annuel.csv`, `eco2mix_mensuel.csv` et
+  `these1_pas30_annuel.csv` (part du temps en export au pas de 30 min, déjà calculée pour la thèse 1) et écrit
+  `these4_annees.csv`, `these4_references.csv` (cascades), `these4_contrefactuels.csv`, `these4_mois.csv` et
+  `these4_sensibilite.csv`. Un contrôle vérifie que chaque cascade redonne exactement l'écart de solde.
+- **Alternatives écartées :** *recalculer le pas de 30 min dans ce script* : écartée, la même grandeur existe déjà
+  (thèse 1) ; la relire évite deux calculs qui pourraient diverger.
+- **Raison :** reproductibilité ; le site lit directement les cascades de chaque référence.
+
+### T4-04 — 2026-12-16 15:10 — Référence « la plus défavorable » : conforme au plan, variante sévère hors verdict
+
+- **Décision :** appliquer la référence prévue en T4-01 (chaque grandeur à son plus bas des 12 autres années) dans la
+  règle de verdict ; garder la variante plus sévère (nucléaire au plus bas, autres filières au plus haut,
+  consommation au plus bas) comme test extrême, montré dans la figure 4.1 et dans la sensibilité, sans qu'elle entre
+  dans la règle.
+- **Alternatives écartées :** *remplacer la référence prévue par la variante sévère* : écartée, ce serait changer la
+  règle après calcul ; *supprimer la variante* : écartée, elle montre honnêtement où le verdict est le plus fragile.
+- **Raison :** suivre la règle écrite avant calcul, tout en rendant visible le test le plus dur.
+
+### T4-05 — 2026-12-16 15:20 — Verdict proposé : confirmée, crise débordant de 2022
+
+- **Décision :** proposer « confirmée » : C1 à C5 sont vrais (import de 15 %, nucléaire −47,5 %, export de +13,5 TWh
+  avec un nucléaire normal, part du nucléaire de 82 % à 181 % selon la référence, aucune autre cause suffisante).
+  Signaler que la crise va de novembre 2021 à mars 2023, que la part la plus faible (82 %) vient de la référence
+  2023-2025, et que le test extrême donne 67 %. **À valider par l'équipe.**
+- **Alternatives écartées :** *nuancée, parce que la crise ne suit pas l'année civile* : écartée, la thèse porte sur
+  l'année 2022 et elle y est vraie 11 mois sur 12 ; le débordement est une précision du récit.
+- **Raison :** suivre la règle écrite en T4-01.

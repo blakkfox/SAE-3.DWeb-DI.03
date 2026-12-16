@@ -1,0 +1,64 @@
+reference,libelle,ordre,etape,nom,variation_gwh,cumul_gwh
+mediane,Médiane des 12 autres années,0,reference,Solde de référence,9768.1,9768.1
+mediane,Médiane des 12 autres années,1,nucleaire,Nucléaire,-19795.1,-10026.9
+mediane,Médiane des 12 autres années,2,thermique,Thermique fossile,150,-9876.9
+mediane,Médiane des 12 autres années,3,hydraulique,Hydraulique,-836.2,-10713.1
+mediane,Médiane des 12 autres années,4,eolien,Éolien,1105.8,-9607.3
+mediane,Médiane des 12 autres années,5,solaire,Solaire,1551.6,-8055.7
+mediane,Médiane des 12 autres années,6,bioenergies,Bioénergies,21.2,-8034.5
+mediane,Médiane des 12 autres années,7,consommation,Consommation,1765.3,-6269.2
+mediane,Médiane des 12 autres années,8,solde_2022,Solde 2022,-6269.2,-6269.2
+2021,2021 (l'année d'avant),0,reference,Solde de référence,6550.4,6550.4
+2021,2021 (l'année d'avant),1,nucleaire,Nucléaire,-14810,-8259.6
+2021,2021 (l'année d'avant),2,thermique,Thermique fossile,111.9,-8147.7
+2021,2021 (l'année d'avant),3,hydraulique,Hydraulique,-1606.5,-9754.2
+2021,2021 (l'année d'avant),4,eolien,Éolien,175.6,-9578.6
+2021,2021 (l'année d'avant),5,solaire,Solaire,907.2,-8671.4
+2021,2021 (l'année d'avant),6,bioenergies,Bioénergies,12,-8659.3
+2021,2021 (l'année d'avant),7,consommation,Consommation,2390.2,-6269.1
+2021,2021 (l'année d'avant),8,solde_2022,Solde 2022,-6269.2,-6269.2
+2019,2019 (avant le covid),0,reference,Solde de référence,14946.9,14946.9
+2019,2019 (avant le covid),1,nucleaire,Nucléaire,-25435.3,-10488.4
+2019,2019 (avant le covid),2,thermique,Thermique fossile,45,-10443.4
+2019,2019 (avant le covid),3,hydraulique,Hydraulique,-111.1,-10554.5
+2019,2019 (avant le covid),4,eolien,Éolien,1012.3,-9542.1
+2019,2019 (avant le covid),5,solaire,Solaire,1390.9,-8151.3
+2019,2019 (avant le covid),6,bioenergies,Bioénergies,-26.7,-8177.9
+2019,2019 (avant le covid),7,consommation,Consommation,1908.8,-6269.1
+2019,2019 (avant le covid),8,solde_2022,Solde 2022,-6269.2,-6269.2
+avant,Moyenne 2013-2021,0,reference,Solde de référence,8866.6,8866.6
+avant,Moyenne 2013-2021,1,nucleaire,Nucléaire,-20366.8,-11500.3
+avant,Moyenne 2013-2021,2,thermique,Thermique fossile,140.3,-11360
+avant,Moyenne 2013-2021,3,hydraulique,Hydraulique,-668.2,-12028.2
+avant,Moyenne 2013-2021,4,eolien,Éolien,1442.9,-10585.2
+avant,Moyenne 2013-2021,5,solaire,Solaire,2235.4,-8349.9
+avant,Moyenne 2013-2021,6,bioenergies,Bioénergies,119.7,-8230.2
+avant,Moyenne 2013-2021,7,consommation,Consommation,1961,-6269.2
+avant,Moyenne 2013-2021,8,solde_2022,Solde 2022,-6269.2,-6269.2
+apres,Moyenne 2023-2025,0,reference,Solde de référence,14814.8,14814.8
+apres,Moyenne 2023-2025,1,nucleaire,Nucléaire,-17200.6,-2385.9
+apres,Moyenne 2023-2025,2,thermique,Thermique fossile,374.3,-2011.5
+apres,Moyenne 2023-2025,3,hydraulique,Hydraulique,-1546.7,-3558.2
+apres,Moyenne 2023-2025,4,eolien,Éolien,-729.8,-4288.1
+apres,Moyenne 2023-2025,5,solaire,Solaire,-1569.7,-5857.7
+apres,Moyenne 2023-2025,6,bioenergies,Bioénergies,16.6,-5841.1
+apres,Moyenne 2023-2025,7,consommation,Consommation,-428.1,-6269.2
+apres,Moyenne 2023-2025,8,solde_2022,Solde 2022,-6269.2,-6269.2
+minimums,Chaque grandeur à son plus bas,0,reference,Solde de référence,1917.4,1917.4
+minimums,Chaque grandeur à son plus bas,1,nucleaire,Nucléaire,-14810,-12892.6
+minimums,Chaque grandeur à son plus bas,2,thermique,Thermique fossile,483.5,-12409.1
+minimums,Chaque grandeur à son plus bas,3,hydraulique,Hydraulique,263.3,-12145.8
+minimums,Chaque grandeur à son plus bas,4,eolien,Éolien,2230.2,-9915.6
+minimums,Chaque grandeur à son plus bas,5,solaire,Solaire,3876.6,-6039
+minimums,Chaque grandeur à son plus bas,6,bioenergies,Bioénergies,422.1,-5616.9
+minimums,Chaque grandeur à son plus bas,7,consommation,Consommation,-652.2,-6269.2
+minimums,Chaque grandeur à son plus bas,8,solde_2022,Solde 2022,-6269.2,-6269.2
+pire,Année fictive la plus défavorable,0,reference,Solde de référence,15883.1,15883.1
+pire,Année fictive la plus défavorable,1,nucleaire,Nucléaire,-14810,1073.1
+pire,Année fictive la plus défavorable,2,thermique,Thermique fossile,-132.6,940.5
+pire,Année fictive la plus défavorable,3,hydraulique,Hydraulique,-2545.5,-1605
+pire,Année fictive la plus défavorable,4,eolien,Éolien,-1179.2,-2784.2
+pire,Année fictive la plus défavorable,5,solaire,Solaire,-2780.6,-5564.8
+pire,Année fictive la plus défavorable,6,bioenergies,Bioénergies,-52.2,-5616.9
+pire,Année fictive la plus défavorable,7,consommation,Consommation,-652.2,-6269.2
+pire,Année fictive la plus défavorable,8,solde_2022,Solde 2022,-6269.2,-6269.2
