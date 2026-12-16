@@ -190,6 +190,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `site/index.html`, `site/js/these1.js`, `site/css/style.css`, `site/README.md`, `site/data/these1_mois_heure.csv` (supprimé), `scripts/copier_donnees_site.py`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-16 — Thèse 2 : titre du 3e graphique reformulé
+
+- **Demande :** reformuler le 3e graphique de la thèse 2, dont le titre (« Les jours d'hiver et les jours d'été se chevauchent-ils ? ») n'était pas compris.
+- **Ce que l'IA a fait :** nouveau titre sous forme de question simple (« Un jour d'hiver consomme-t-il presque toujours plus qu'un jour d'été ? ») ; sous-titre qui explique comment lire les barres (tranches de 5 GWh, gauche = peu, droite = beaucoup, hiver en haut, été en bas) ; phrase de lecture sans le mot « distribution », qui renvoie à la ligne pointillée ; annotation « record de l'été : 120,6 GWh ». Données et graphique inchangés.
+- **Fichiers modifiés :** `site/index.html`, `site/js/these2.js`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
