@@ -212,6 +212,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `decisions/these-4.md`, `scripts/analyser_these4.py`, `scripts/copier_donnees_site.py`, `data/processed/these4_annees.csv`, `data/processed/these4_references.csv`, `data/processed/these4_contrefactuels.csv`, `data/processed/these4_mois.csv`, `data/processed/these4_sensibilite.csv`, `data/processed/README.md`, `site/index.html`, `site/js/these4.js`, `site/js/main.js`, `site/css/style.css`, `site/data/` (3 CSV copiés), `site/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'énoncé retenu, le choix de la médiane comme « année normale », le verdict (T4-05) et la compréhension de la cascade (figure 4.1) par une personne extérieure au projet. Le contexte des arrêts de réacteurs (corrosion sous contrainte) n'est pas affirmé dans le récit : à sourcer (ASN, EDF) si l'équipe veut l'ajouter.
 
+### 2026-12-16 — Thèse 2 : copie du 3e graphique avec les axes inversés
+
+- **Demande :** « prends le dernier graphe [de la thèse 2] et copie-colle-le en dessous, cependant inverse la consommation du jour et le nombre de jours ».
+- **Ce que l'IA a fait :** ajout d'une figure 2.4 sous la figure 2.3, avec les mêmes données : consommation du jour en vertical (0-200 GWh), nombre de jours en horizontal, hiver à gauche et été à droite (même axe vertical), ligne pointillée du record de l'été, phrase de lecture, source et tableau adaptés. La figure 2.3 d'origine est conservée. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `site/index.html`, `site/js/these2.js`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe (choisir laquelle des deux orientations garder).
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
