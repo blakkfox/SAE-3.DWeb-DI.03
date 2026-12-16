@@ -19,3 +19,8 @@ Le fichier est rédigé en français, comme le reste du dépôt.
 **Ne pas consigner** les demandes purement fonctionnelles, qui n'apportent rien au contenu : fusions de branches,
 renommage ou suppression de branches, correction d'un problème de lancement ou de configuration, maintenance technique.
 Dans le doute, demander à l'utilisateur.
+
+## Branches
+
+Ne pas créer de nouvelle branche à chaque nouveau prompt : continuer à travailler sur la branche courante,
+sauf si l'utilisateur demande explicitement d'en créer une.
