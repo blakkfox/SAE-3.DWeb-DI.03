@@ -361,9 +361,11 @@ function figureJours(figure, jours) {
   const maxEte = d3.max(donnees.filter((d) => d.saison === "ete"), (d) => d.consommation_gwh);
   const hiver = donnees.filter((d) => d.saison === "hiver");
   const sousMaxEte = hiver.filter((d) => d.consommation_gwh < maxEte).length;
-  lecture.textContent = `Lecture : les deux distributions se chevauchent peu. Le jour d'été le plus chargé consomme ` +
-    `${fmt.dec1(maxEte)} GWh ; seuls ${fmt.pct0((100 * sousMaxEte) / hiver.length)} des jours d'hiver ` +
-    `(${sousMaxEte} sur ${hiver.length}) consomment moins que lui.`;
+  const pctSous = (100 * sousMaxEte) / hiver.length;
+  lecture.textContent = `Lecture : les jours d'hiver sont presque tous plus à droite que les jours d'été. ` +
+    `Le jour d'été qui a le plus consommé (${fmt.dec1(maxEte)} GWh, ligne pointillée) consomme moins que ` +
+    `${fmt.pct0(100 - pctSous)} des jours d'hiver : seuls ${sousMaxEte} jours d'hiver sur ${fmt.entier(hiver.length)} ` +
+    `consomment moins que lui.`;
 
   function dessiner() {
     const W = largeur(zone);
@@ -371,7 +373,7 @@ function figureJours(figure, jours) {
     zone.appendChild(legende(Object.entries(coul).map(([nom, c]) => ({ nom, couleur: c }))));
     zone.appendChild(Plot.plot(optionsPlot({
       width: W, height: 380, marginLeft: 48, marginRight: 110,
-      ariaLabel: "Histogrammes de la consommation journalière, jours d'hiver et jours d'été, 2013-2025",
+      ariaLabel: "Nombre de jours par tranche de consommation, jours d'hiver et jours d'été, 2013-2025",
       ariaDescription: lecture.textContent,
       x: { label: "Consommation du jour (GWh) →", domain: [0, 200], grid: false, labelAnchor: "right" },
       y: { label: "↑ Nombre de jours", grid: true },
@@ -385,7 +387,7 @@ function figureJours(figure, jours) {
         Plot.ruleY([0], { stroke: couleur("--axe") }),
         Plot.ruleX([maxEte], { stroke: couleur("--texte"), strokeDasharray: "4 3" }),
         Plot.text([maxEte], {
-          x: (d) => d, frameAnchor: "top", fy: [SAISONS.ete], text: () => "jour d'été le plus chargé",
+          x: (d) => d, frameAnchor: "top", fy: [SAISONS.ete], text: () => `record de l'été : ${fmt.dec1(maxEte)} GWh`,
           dx: 6, dy: 4, textAnchor: "start", fill: couleur("--texte"), fontSize: 11,
         }),
       ],
