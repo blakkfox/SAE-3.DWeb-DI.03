@@ -7,7 +7,7 @@ Récit de données interactif : 5 thèses sur un territoire, chacune confirmée,
 ## Équipe
 
 - Matthias Accini
-- _(binôme)_
+- Thomas Bellevert
 
 **Paquet de thèses :** _(Eau et climat / Énergie / Mobilités et territoire)_
 
