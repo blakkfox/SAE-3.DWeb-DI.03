@@ -36,7 +36,7 @@
         <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Froid et consommation</span></a></li>
         <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">Thèse 4</span></a></li>
         <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Thèse 5</span></a></li>
-        <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode et sources</span></a></li>
+        <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode</span></a></li>
       </ol>
     </div>
   </nav>
@@ -87,27 +87,6 @@
         <figcaption>
           <p class="lecture">Lecture&nbsp;: sans le nucléaire, la région importerait toutes les années (24 à 37&nbsp;TWh). Sans les renouvelables, elle importerait 8 années sur 13, dont toutes celles de 2020 à 2024. Les deux filières sont nécessaires à l'export&nbsp;; aucune ne suffit seule.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; bilans contrefactuels calculés par l'équipe (<code>scripts/analyser_these1.py</code>). Hypothèse&nbsp;: la consommation ne change pas quand on retire une filière.</p>
-          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
-        </figcaption>
-      </figure>
-
-      <!-- Figure 1.3 : Plot, carte de chaleur mois × heure avec choix de l'année -->
-      <figure class="figure" id="fig-t1-heures">
-        <h3 class="figure-titre">À quels moments l'export dépend-il des renouvelables&nbsp;?</h3>
-        <p class="figure-sous-titre">Part des demi-heures, en %, par mois et heure de la journée (heure de Paris).</p>
-        <div class="controles controles--ligne">
-          <label>Année <select data-role="annee"></select></label>
-          <label>Indicateur
-            <select data-role="indicateur">
-              <option value="pct_temps_export_grace_enr">Export qui disparaîtrait sans les renouvelables</option>
-              <option value="pct_temps_export">Export (toutes filières)</option>
-            </select>
-          </label>
-        </div>
-        <div class="graphique" data-role="graphique"></div>
-        <figcaption>
-          <p class="lecture" data-role="lecture"></p>
-          <p class="source">Source&nbsp;: RTE, éCO2mix régional, pas de 30&nbsp;min recalés en UTC puis en heure de Paris&nbsp;; calculs de l'équipe. Même échelle de couleur (0 à 100&nbsp;%) pour toutes les années, pour pouvoir les comparer.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
       </figure>

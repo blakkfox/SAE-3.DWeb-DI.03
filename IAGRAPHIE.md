@@ -183,6 +183,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `decisions/these-3.md`, `scripts/analyser_these3.py`, `scripts/copier_donnees_site.py`, `data/processed/these3_jours.csv`, `data/processed/these3_bascules.csv`, `data/processed/these3_annees.csv`, `data/processed/these3_mois.csv`, `data/processed/these3_sensibilite_seuils.csv`, `data/processed/README.md`, `site/index.html`, `site/js/these3.js`, `site/js/main.js`, `site/data/` (4 CSV copiés), `site/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'énoncé retenu, les seuils de décision (T3-01), le verdict (T3-04) et la compréhension de la figure 3.1 par une personne extérieure au projet.
 
+### 2026-12-16 — Thèse 1 : retrait de la carte de chaleur ; menu avec la thèse 3
+
+- **Demande :** retirer le 3e graphique de la thèse 1 (carte de chaleur mois × heure), qui ne plaît pas à l'équipe, et ne garder que les deux premiers ; la thèse 3 est désormais en ligne.
+- **Ce que l'IA a fait :** suppression de la figure 1.3 du site (HTML, code JavaScript, copie de `these1_mois_heure.csv` dans `site/data/`) et des mentions correspondantes dans `site/README.md` ; la table reste dans `data/processed/` car elle sert au critère C6 du journal de décisions. Vérification que la thèse 3 s'affiche bien dans le système d'onglets ; menu raccourci (« Méthode ») pour que les six onglets tiennent sur une ligne, avec défilement horizontal sur petit écran.
+- **Fichiers modifiés :** `site/index.html`, `site/js/these1.js`, `site/css/style.css`, `site/README.md`, `site/data/these1_mois_heure.csv` (supprimé), `scripts/copier_donnees_site.py`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
