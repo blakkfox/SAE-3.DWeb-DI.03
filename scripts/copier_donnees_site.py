@@ -17,7 +17,7 @@ RACINE = Path(__file__).resolve().parent.parent
 SOURCE = RACINE / "data" / "processed"
 CIBLE = RACINE / "site" / "data"
 
-# Une ligne par fichier utilisé par le site ; ajouter ici les tables des thèses 3 à 5.
+# Une ligne par fichier utilisé par le site ; ajouter ici les tables des thèses 4 et 5.
 FICHIERS = [
     # Thèse 1
     "eco2mix_annuel.csv",
@@ -28,6 +28,11 @@ FICHIERS = [
     "these2_saisons.csv",
     "these2_sensibilite_seuil.csv",
     "these2_jours.csv",
+    # Thèse 3
+    "these3_jours.csv",
+    "these3_bascules.csv",
+    "these3_annees.csv",
+    "these3_mois.csv",
 ]
 
 

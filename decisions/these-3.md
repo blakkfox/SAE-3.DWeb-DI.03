@@ -1,27 +1,270 @@
-# Thèse 3 — _(énoncé)_
+# Thèse 3 — Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité
 
-Statut : _(à traiter / en revue / feu vert / terminée / écartée)_
+Statut : en revue (verdict proposé : confirmée sous 15,5 °C, soit 58 % des jours, avec une réserve sur l'été ; à valider
+par l'équipe)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
 ## 1. Cadrage (espace, temps, critères pour trancher)
 
+- **Énoncé retenu :** « Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité ». L'énoncé exact n'est
+  écrit nulle part dans le dépôt ; cette formulation reprend ce que `SOURCES.md` prévoit pour la thèse 3
+  (consommation journalière croisée avec la température) et le chapô du site (« le froid fait grimper la facture »).
+  **À confirmer par l'équipe** (T3-01).
+- **Différence avec la thèse 2 :** la thèse 2 compare deux saisons ; la thèse 3 affirme une **relation** entre deux
+  grandeurs mesurées chaque jour : quand la température baisse, la consommation monte. Or l'hiver diffère de l'été par
+  bien d'autres choses que la température (durée du jour, vacances, activité). Il faut donc montrer que c'est bien le
+  **froid** qui compte, pas seulement la saison.
+- **Espace :** région Nouvelle-Aquitaine (code 75). Consommation régionale (éCO2mix) ; température « région » = moyenne
+  simple des 12 départements (D-02).
+- **Temps :** pas **journalier**, du 01/01/2018 au 31/12/2025 (8 années complètes, période commune aux deux sources,
+  D-02). Les jours de 2026 (jusqu'au 31/08) servent seulement de contrôle hors échantillon.
+- **Ce que la thèse affirme, et ce qu'elle n'affirme pas :** « plus… plus » demande que la consommation **augmente
+  quand la température baisse**, et pas seulement qu'elle soit plus forte en hiver. Elle ne dit rien d'un seuil ; mais
+  physiquement, le chauffage ne s'allume que sous une certaine température. On s'attend donc à une relation **en
+  coude** : forte sous une **température de bascule T\***, plate (voire inversée, climatisation) au-dessus. Le verdict
+  dépend alors de la **part de l'année** où la relation tient.
+- **Modèle :** consommation du jour = niveau de base + **g × max(T\* − T, 0)** (chauffage) + **c × max(T − T\_clim, 0)**
+  (climatisation) + effet du jour de la semaine + effet des jours fériés, estimé par moindres carrés.
+  - **g** = thermosensibilité au froid, en GWh par jour et par degré en moins (et en % de la consommation moyenne) ;
+  - **T\*** = température de bascule, cherchée de 10 à 20 °C au pas de 0,5 °C (celle qui explique le mieux les
+    données) ; **T\_clim** cherchée de 18 à 26 °C de la même façon ;
+  - jours de la semaine et fériés en variables d'ajustement : un dimanche froid consomme moins qu'un lundi doux, il ne
+    faut pas que cela brouille la relation.
+- **Indicateurs :**
+  - **I1 — force du lien :** corrélation de rang (Spearman) entre température et consommation **corrigée du jour de la
+    semaine et des fériés**, sur les jours où T < T\*, puis sur tous les jours.
+  - **I2 — pente sous la bascule :** g (GWh/jour/°C et %/°C), et T\*.
+  - **I3 — stabilité :** g et T\* estimés **année par année** (2018 à 2025).
+  - **I4 — le froid ou la saison ?** pente consommation / température **à l'intérieur d'un même mois** (décembre,
+    janvier, février, puis tous les mois sous T\*) : à durée du jour et calendrier presque constants, un jour plus froid
+    consomme-t-il plus qu'un jour plus doux du même mois ?
+  - **I5 — étendue :** part des jours de l'année sous T\* (là où la thèse s'applique), et pente au-dessus de T\_clim
+    (l'été, la chaleur fait-elle remonter la consommation ?).
+  - **Contexte :** part de la consommation annuelle due au froid (g × Σ max(T\* − T, 0)) ; effet de la température de la
+    veille (inertie des bâtiments) ; contrôle sur 2026.
+- **Seuils de décision (fixés avant calcul) :**
+  - **lien « fort » : |ρ| ≥ 0,70** (I1, sous T\*). Testé de 0,50 à 0,95.
+  - **pente « nette » : g ≥ 1 % de la consommation moyenne par °C** (un écart de 10 °C changerait la consommation d'au
+    moins 10 %).
+  - **étendue : au moins 50 % des jours de l'année sous T\*** (la relation doit décrire l'année « ordinaire », pas
+    seulement quelques vagues de froid). Testé de 30 % à 90 %.
+  - **pas de retournement marqué l'été : pente de chaleur ≤ 1/3 de g** en valeur absolue.
+- **Critères pour trancher :**
+  - **C1 — lien :** I1 ≤ −0,70 sous T\* ?
+  - **C2 — pente :** g ≥ 1 %/°C ?
+  - **C3 — stabilité :** g > 0 et ≥ 1 %/°C **chaque année** 2018-2025 ?
+  - **C4 — effet propre du froid :** pente intra-mois positive (plus froid → plus de consommation) en décembre, janvier et
+    février, sur l'ensemble des années **et** pour chaque hiver ?
+  - **C5 — étendue :** ≥ 50 % des jours sous T\*, et pente de chaleur ≤ g / 3 ?
+- **Règle de verdict :**
+  - *Confirmée* si C1 à C5 sont vrais.
+  - *Réfutée* si le lien est faible ou de mauvais sens : I1 > −0,30 sous T\*, ou g ≤ 0.
+  - *Nuancée* entre les deux : lien réel mais limité à une partie de l'année, instable d'une année sur l'autre, ou qui
+    disparaît à saison égale (C4).
+
 ## 2. Sélection des données
+
+- **Source :** `data/processed/eco2mix_journalier.csv` (consommation journalière recalée sur le jour calendaire de Paris,
+  `tmoy` = moyenne des 12 départements, jointure faite par `scripts/preparer_donnees.py`). Jours complets seulement
+  (`jour_complet`), 2018-2025 : 2 922 jours attendus.
+- **Température :** `tmoy` (moyenne de `tmin` et `tmax` des départements). `tmin` et la température de la veille sont
+  testées comme variantes.
+- **Jours fériés :** calculés dans le script (fêtes fixes et mobiles, Pâques par `dateutil.easter`), pas de source
+  supplémentaire. Les vacances scolaires ne sont pas modélisées (limite signalée).
+- **Consommation brute, non corrigée du climat :** c'est précisément ce que l'on veut expliquer.
+- **Hors champ :** le détail par département de la consommation (absent d'éCO2mix) ; la thèse est testée à l'échelle
+  régionale.
 
 ## 3. Choix des visualisations
 
+1. **Nuage de points température × consommation** (2 922 jours, un point par jour, couleur par saison) avec la courbe
+   du modèle en coude et la bascule T\* marquée. C'est la figure de la thèse : on voit la pente sous T\* et le plateau
+   au-dessus. **Interaction (D3 sur mesure) :** un curseur déplace la température de bascule ; la droite se recalcule,
+   la part des jours concernés et la qualité de l'ajustement s'affichent ; un choix d'année isole un hiver.
+2. **Pente à saison égale** (petits multiples ou barres) : pente consommation / température à l'intérieur de chaque
+   mois. Répond à l'objection « c'est juste l'hiver ».
+3. **Thermosensibilité année par année** (points avec barre d'incertitude) : g et T\* de 2018 à 2025.
+4. **Calendrier ou double courbe** consommation et température jour par jour sur un hiver (contexte, vagues de froid).
+
 ## 4. Pronostic (verdict pressenti, confiance, ce qui ferait changer d'avis)
+
+- **Verdict pressenti : confirmée, avec la limite de l'été.** Le chauffage électrique est répandu dans la région ;
+  on s'attend à une relation nette sous une bascule d'environ **15 °C**, avec une pente de l'ordre de **4 à 5 GWh par
+  jour et par degré** (environ **3 %** de la consommation moyenne par °C), une corrélation sous la bascule autour de
+  **−0,85**, et un peu plus de la moitié des jours de l'année (≈ 55 %) sous la bascule. Au-dessus, une consommation
+  presque plate, avec une légère remontée lors des canicules (pente de chaleur ≈ 1 GWh/°C, bien sous g / 3).
+- **Confiance :** moyenne (environ 65 %). Le pronostic n'est pas aveugle : le tri rapide du 2026-12-10 avait calculé une
+  corrélation consommation / température journalière (forte, négative). Ce qui n'est pas connu : la bascule, la pente,
+  sa stabilité, et surtout ce qui reste du lien **à saison égale**.
+- **Ce qui ferait changer d'avis :**
+  - vers *nuancée* : une bascule basse (≈ 12 °C ou moins), donc moins de la moitié des jours concernés ; une pente
+    intra-mois faible ou nulle (la saison expliquerait l'essentiel) ; une remontée estivale marquée ;
+  - vers *réfutée* : une pente nulle à saison égale et une corrélation faible sous la bascule (très improbable).
 
 ## 5. Choix techniques (stack, librairies)
 
+- **Calculs :** Python 3 + pandas + numpy (moindres carrés par `numpy.linalg.lstsq`, pas de bibliothèque de
+  statistiques supplémentaire), script reproductible `scripts/analyser_these3.py` qui lit `data/processed/` et écrit des
+  tables `these3_*.csv`. Seuils de décision en constantes en tête du script.
+- **Visualisations :** socle du site (D-03) : la figure 3.1 en **D3** sur mesure (curseur de bascule), les autres en
+  **Observable Plot**.
+
 ## 6. Après exécution : pronostic vs résultats
+
+Calculs : `python3 scripts/analyser_these3.py` → `data/processed/these3_*.csv`. 2 922 jours (2018-2025), température
+moyenne des 12 départements. Consommation moyenne : 115,4 GWh/jour.
+
+**Modèle retenu (meilleur ajustement sur la grille) :** bascule **T\* = 15,5 °C**, seuil de climatisation
+**T\_clim = 20,5 °C**. Il explique **89 %** des variations de la consommation jour par jour (R² = 0,888 ; erreur type
+8,1 GWh/jour, 7 %).
+
+| | Valeur | Seuil | Critère |
+|---|---|---|---|
+| Pente au froid g (sous 15,5 °C) | **+5,7 GWh/jour par degré en moins** (≈ **5,0 %/°C**) | ≥ 1 %/°C | C2 ✔ |
+| Corrélation de rang sous T\* (conso corrigée) | **−0,89** | ≤ −0,70 | C1 ✔ |
+| g année par année | 5,3 à 6,0 GWh/j/°C (4,7 à 5,2 %/°C) | ≥ 1 %/°C chaque année | C3 ✔ |
+| Pente à l'intérieur d'un même mois (déc., janv., févr.) | +4,1 à +4,8 GWh/j/°C ; chaque hiver de 2018-2019 à 2024-2025 : +3,6 à +5,3 | > 0 | C4 ✔ |
+| Jours sous T\* | **58 %** de l'année | ≥ 50 % | C5 ✔ |
+| Pente de chaleur c (au-dessus de 20,5 °C) | +1,7 GWh/j/°C, soit **0,29 × g** | ≤ g / 3 | C5 ✔ (de justesse) |
+
+Pour comparaison : corrélation sur **tous** les jours −0,79 (corrigée) et −0,77 (brute) ; effet des jours : samedi
+−8 GWh, dimanche −12 GWh, férié −11 GWh par rapport à un lundi.
+
+**Année par année** (`these3_annees.csv`, T\* et T\_clim communs) :
+
+| Année | T moy. (°C) | g (GWh/j/°C) | g (%/°C) | c (GWh/j/°C) | c / g | Jours sous T\* | T\* propre à l'année | Conso due au froid |
+|---|---|---|---|---|---|---|---|---|
+| 2018 | 14,0 | 5,73 | 4,8 | 1,60 | 0,28 | 56 % | 16,5 | 16,8 % |
+| 2019 | 13,9 | 6,01 | 5,1 | 1,71 | 0,28 | 61 % | 16,0 | 17,4 % |
+| 2020 | 14,3 | 5,78 | 5,1 | 1,45 | 0,25 | 58 % | 16,0 | 15,1 % |
+| 2021 | 13,1 | 5,99 | 5,0 | 1,67 | 0,28 | 62 % | 15,0 | **19,2 %** |
+| 2022 | 14,8 | 5,88 | 5,2 | 1,70 | 0,29 | 55 % | 16,0 | 16,3 % |
+| 2023 | 14,6 | **5,30** | 4,7 | 1,34 | 0,25 | 55 % | 15,0 | 15,2 % |
+| 2024 | 14,0 | 5,33 | 4,8 | **2,13** | **0,40** | 59 % | 15,5 | **14,6 %** |
+| 2025 | 14,4 | 5,55 | 4,9 | 2,04 | **0,37** | 60 % | 16,0 | 15,4 % |
+
+**Pente à l'intérieur de chaque mois** (`these3_mois.csv`, GWh de plus par degré en moins, moyenne 2018-2025) :
+janvier 4,8 · février 4,5 · mars 4,1 · avril 2,8 · mai 1,2 · **juin −0,9 · juillet −1,4 · août −1,2** · septembre −0,1 ·
+octobre 1,8 · novembre 4,0 · décembre 4,1.
+
+- **C1 — lien : vrai.** Sous 15,5 °C, la consommation suit la température presque jour pour jour (ρ = −0,89).
+- **C2 — pente : vrai, largement.** Chaque degré en moins sous 15,5 °C ajoute environ **5,7 GWh** par jour, soit 5 % de
+  la consommation moyenne : entre un jour à 12 °C et un jour à 2 °C, la région consomme environ **57 GWh de plus**,
+  la moitié d'une journée moyenne.
+- **C3 — stabilité : vrai.** g varie peu (5,3 à 6,0) ; la bascule propre à chaque année reste entre 15 et 16,5 °C.
+  La pente baisse un peu depuis 2023 (5,3-5,5 contre 5,7-6,0 avant), comme la consommation d'hiver dans la thèse 2.
+- **C4 — le froid, pas seulement la saison : vrai.** À l'intérieur d'un même mois d'hiver, un jour plus froid consomme
+  plus qu'un jour plus doux, chaque hiver sans exception. La pente à mois égal (4,2 GWh/°C sous T\*) est un peu plus
+  faible que g (5,7) : environ **un quart** de la pente apparente vient de ce qui accompagne le froid au fil des saisons
+  (nuits plus longues, éclairage, calendrier), le reste est l'effet du froid lui-même.
+- **C5 — étendue : vrai, mais de justesse sur l'été.** La relation décrit **58 %** des jours (de mi-octobre à mi-mai
+  environ). L'été, elle s'**inverse** : au-dessus de 20,5 °C (18 % des jours), la chaleur fait remonter la consommation
+  de 1,7 GWh par degré (climatisation), soit 0,29 × g, sous la limite de 1/3 mais proche. **En 2024 et 2025, ce rapport
+  dépasse 1/3 (0,40 et 0,37)** : la remontée estivale grandit.
+- **Contexte :** la part de la consommation annuelle due au froid va de **15 % à 19 %** (2021, année la plus froide) ;
+  la température **lissée sur deux jours** (jour + veille) explique encore mieux la consommation (R² = 0,913 contre
+  0,888) : les bâtiments réagissent avec un peu de retard. Avec `tmin` au lieu de `tmoy`, la relation est moins nette
+  (R² = 0,75). **Contrôle 2026** (janvier-août, jours non utilisés pour l'ajustement) : le modèle se trompe de 5,7 GWh
+  par jour en moyenne (5 %), sans biais (−0,1 GWh/j).
+
+### Sensibilité aux seuils : la thèse tient-elle si on les bouge ?
+
+**Bascule T\*** (`these3_bascules.csv`, si l'on imposait T\* au lieu de la laisser aux données) :
+
+| T\* imposée | g (%/°C) | R² | ρ sous T\* | Jours sous T\* | c / g | Verdict |
+|---|---|---|---|---|---|---|
+| 12,0 °C | 6,6 | 0,81 | −0,81 | 39 % | 0,09 | nuancée (étendue) |
+| 13,0 °C | 6,1 | 0,85 | −0,84 | 45 % | 0,26 | nuancée (étendue) |
+| **14,0 à 16,5 °C** | 4,7 à 5,6 | 0,87 à 0,89 | −0,86 à −0,90 | 50 à 63 % | 0,25 à 0,29 | **confirmée** |
+| 17,0 °C | 4,6 | 0,88 | −0,91 | 65 % | 0,34 | nuancée (été) |
+| 18,0 °C (base des DJU) | 4,3 | 0,87 | −0,92 | 70 % | 0,49 | nuancée (été) |
+| 20,0 °C | 3,7 | 0,84 | −0,91 | 80 % | 0,93 | nuancée (été) |
+
+- La bascule la mieux ajustée (15,5 °C) est au milieu de la plage « confirmée » (14 à 16,5 °C), où l'ajustement est
+  presque aussi bon (R² ≥ 0,87). En dessous de 14 °C, la relation couvre moins de la moitié des jours ; au-dessus de
+  16,5 °C, on range dans le « froid » des jours où la climatisation joue déjà.
+- La base conventionnelle des degrés-jours (18 °C) est **trop haute** pour la région : avec elle, le modèle s'ajuste
+  moins bien.
+
+**Seuils de décision** (`these3_sensibilite_seuils.csv`) : le verdict reste « confirmée » pour un seuil de corrélation
+de **0,50 à 0,85** (observé : 0,89) et un seuil d'étendue de **30 % à 55 %** (observé : 58 %). Il devient « nuancée »
+si l'on exige une corrélation d'au moins 0,90 ou que la relation couvre au moins 60 % des jours.
+
+**Lecture :** sous 15,5 °C, c'est-à-dire un peu plus de la moitié de l'année, **chaque degré en moins ajoute environ
+5 % à la consommation de la journée**, chaque année, et même à l'intérieur d'un même mois : c'est bien le froid qui fait
+consommer, pas seulement l'hiver. Au-dessus de 20,5 °C, la relation s'inverse légèrement (climatisation), et cette
+remontée grandit en 2024-2025.
+
+**Verdict proposé : confirmée**, avec une réserve : la thèse décrit la moitié froide de l'année ; l'été, plus il fait
+chaud, plus la région consomme, et cette remontée approche le seuil fixé (dépassé en 2024 et 2025). **À valider par
+l'équipe** (T3-04).
+
+**Pronostic vs résultat :** pronostic « confirmée, avec la limite de l'été » (65 %), bascule vers 15 °C, pente de 4 à
+5 GWh/j/°C (≈ 3 %/°C), environ 55 % des jours sous la bascule : **conforme sur le verdict, la bascule (15,5 °C) et
+l'étendue (58 %)**. **Sous-estimé :** la pente (5,7 GWh/j/°C, 5 %/°C, au lieu de 3 %/°C) et la remontée estivale
+(0,29 × g au lieu d'environ 0,2, et plus de 1/3 en 2024-2025). Pas anticipé : un quart de la pente apparente relève de
+la saison plutôt que du froid lui-même.
 
 ## Modifications du plan
 
+- **T3-04** : aucun changement de règle. Le critère C5 a été appliqué, comme prévu, au modèle des huit années
+  ensemble ; le fait qu'il soit dépassé en 2024 et 2025 prises seules n'était pas prévu par la règle : il est signalé
+  comme réserve plutôt que de changer le verdict après coup.
+
 ## Entrées
 
-### T3-01 — AAAA-MM-JJ HH:MM — _(titre)_
+### T3-01 — 2026-12-15 10:30 — Énoncé, modèle en coude et seuils
 
-- **Décision :**
+- **Décision :** retenir l'énoncé « Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité » (à
+  confirmer par l'équipe), le tester au pas journalier sur 2018-2025 avec un modèle en coude (bascule T\* cherchée dans
+  les données), corrigé du jour de la semaine et des fériés, et trancher avec les seuils de la section 1 (|ρ| ≥ 0,70,
+  g ≥ 1 %/°C, ≥ 50 % des jours sous T\*, pente de chaleur ≤ g / 3), chacun testé sur une plage.
 - **Alternatives écartées :**
-- **Raison :**
+  - *Corrélation simple sur tous les jours* : écartée comme critère principal ; elle mélange la partie « chauffage »
+    et la partie « été » d'une relation qui n'est pas une droite, et elle confond l'effet du froid avec celui de la
+    saison (durée du jour, vacances).
+  - *Comparer des moyennes mensuelles* (12 × 8 points) : écartée, trop peu de points et la saison y est entièrement
+    confondue avec la température ; gardée en illustration.
+  - *Degrés-jours base 18 °C (DJU) déjà calculés* : écartée comme modèle unique, la base 18 °C est une convention du
+    bâtiment ; chercher T\* dans les données permet de vérifier si elle convient à la région (la valeur trouvée sera
+    comparée à 18 °C).
+  - *Fixer T\* à la main* : écartée, ce serait choisir le seuil ; il est estimé, puis le verdict est testé pour toutes
+    les bascules de 10 à 20 °C.
+- **Raison :** « plus… plus » est une affirmation sur une pente ; il faut la mesurer là où elle existe, dire sur quelle
+  part de l'année, et vérifier qu'elle tient à saison égale.
+
+### T3-02 — 2026-12-15 10:30 — Pronostic
+
+- **Décision :** pronostic « confirmée, avec la limite de l'été », confiance environ 65 %, bascule attendue vers 15 °C,
+  pente de 4 à 5 GWh/jour/°C (≈ 3 %/°C), environ 55 % des jours sous la bascule (détails en section 4), consigné avant
+  le calcul.
+- **Alternatives écartées :** aucune.
+- **Raison :** consigne du journal : le pronostic est écrit avant l'exécution pour pouvoir le comparer au résultat.
+
+### T3-03 — 2026-12-15 11:00 — Exécution des calculs
+
+- **Décision :** script `scripts/analyser_these3.py` qui lit `eco2mix_journalier.csv` (jours complets 2018-2025, et
+  2026 pour le contrôle), ajuste le modèle en coude (jours de la semaine et fériés en variables d'ajustement) et écrit
+  `these3_jours.csv` (nuage de points, consommation corrigée, valeur du modèle), `these3_bascules.csv` (tout le modèle
+  pour chaque T\* de 10 à 20 °C), `these3_annees.csv`, `these3_mois.csv` et `these3_sensibilite_seuils.csv`.
+- **Alternatives écartées :** *bibliothèque statistique (statsmodels, scipy)* : écartée, `numpy.linalg.lstsq` suffit
+  et évite une dépendance ; *intervalles de confiance « robustes »* : non calculés ; les intervalles à 95 % de
+  `these3_annees.csv` supposent des erreurs indépendantes d'un jour à l'autre, ce qui est faux (vagues de froid) : ils
+  sont **trop étroits** et servent seulement d'ordre de grandeur.
+- **Raison :** reproductibilité ; le site lit directement les coefficients de chaque bascule, sans refaire de
+  régression dans le navigateur.
+
+### T3-04 — 2026-12-15 11:15 — Verdict proposé : confirmée, avec la réserve de l'été
+
+- **Décision :** proposer « confirmée » : les cinq critères sont vrais (ρ = −0,89, g = 5,0 %/°C, g ≥ 4,7 %/°C chaque
+  année, pente positive à mois égal chaque hiver, 58 % des jours sous T\*, chaleur = 0,29 × g). Signaler que le verdict
+  tient pour une bascule de 14 à 16,5 °C et pour un seuil d'étendue jusqu'à 55 %, et que la remontée estivale dépasse
+  g / 3 en 2024 et 2025. **À valider par l'équipe.**
+- **Alternatives écartées :**
+  - *Nuancée*, parce que la relation s'inverse l'été : écartée comme verdict principal, la règle fixée avant calcul
+    acceptait une remontée estivale jusqu'à g / 3, et la thèse parle du froid ; gardée comme lecture possible dans le
+    récit (« plus il fait chaud, plus on consomme aussi, un peu »).
+  - *Appliquer C5 année par année* : écartée, ce serait changer la règle après avoir vu les résultats ; montré à côté.
+- **Raison :** suivre la règle écrite en T3-01 et rendre visibles les deux points où le verdict est le plus fragile
+  (étendue de 58 % pour un seuil de 50 %, rapport chaleur / froid de 0,29 pour une limite de 0,33).
