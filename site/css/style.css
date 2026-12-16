@@ -168,15 +168,19 @@ h1 {
   border-bottom: 1px solid var(--bordure);
 }
 .sommaire ol {
-  display: flex; gap: 0.35rem;
+  display: flex; gap: 0.2rem;
   list-style: none; margin: 0; padding: 0.6rem 0;
   font-size: 0.92rem;
-  overflow-x: auto; scrollbar-width: thin;
+  flex-wrap: wrap;
+}
+/* Sur petit écran : une seule ligne qui défile horizontalement */
+@media (max-width: 1000px) {
+  .sommaire ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
 }
 .sommaire li { flex: none; }
 .sommaire a {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.4rem;
   border-radius: 999px;
   text-decoration: none; color: var(--texte-2); font-weight: 500;
   transition: background-color 0.15s, color 0.15s;

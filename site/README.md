@@ -63,7 +63,6 @@ python3 scripts/copier_donnees_site.py
 |---|---|---|
 | 1.1 Production par filière et consommation | **D3 sur mesure** | retirer des filières (cases à cocher, raccourcis « sans EnR » / « sans nucléaire ») : la région exporterait-elle encore ? ; survol détaillé |
 | 1.2 Soldes réel / sans EnR / sans nucléaire | Observable Plot | survol détaillé |
-| 1.3 Heures d'export (mois × heure) | Observable Plot | choix de l'année et de l'indicateur (même échelle de couleur 0-100 % pour comparer) |
 | 2.1 Saisonnalité mois par mois | Observable Plot | survol détaillé |
 | 2.2 Écart hiver / été (en %) et seuil | **D3 sur mesure** | **curseur de seuil** (clavier ou glisser la ligne), choix de la comparaison, **vue liée** : compteur d'années et bande « la thèse tient toutes / certaines / aucune année(s) » selon le seuil |
 | 2.3 Distribution des jours d'hiver et d'été | Observable Plot | survol détaillé |
@@ -73,9 +72,8 @@ python3 scripts/copier_donnees_site.py
 
 **Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). L'écart
 hiver / été de la figure 2.2 est exprimé en « % de plus en hiver », ce qui permet aussi un axe à partir de 0. Échelle
-verticale fixe dans la figure 1.1 quand on retire des filières ; même échelle de couleur pour toutes les années dans
-la figure 1.3 ; même axe horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre
-indicateurs dans la figure 2.2 ; axes fixes (−4 à 32 °C, 0 à 230 GWh) dans la figure 3.1 quel que soit le réglage. Chaque figure indique son unité, sa source et sa période.
+verticale fixe dans la figure 1.1 quand on retire des filières ; même axe
+horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre indicateurs dans la figure 2.2 ; axes fixes (−4 à 32 °C, 0 à 230 GWh) dans la figure 3.1 quel que soit le réglage. Chaque figure indique son unité, sa source et sa période.
 
 **Accessibilité.**
 - Palette des filières validée pour le daltonisme (deutéranopie, protanopie, tritanopie), en clair et en sombre

@@ -3,11 +3,10 @@
 // Figure 1.1 (D3 sur mesure) : production empilée par filière et consommation ;
 //   interaction : retirer des filières pour tester l'export « sans » elles.
 // Figure 1.2 (Observable Plot) : soldes réel / sans EnR / sans nucléaire.
-// Figure 1.3 (Observable Plot) : carte de chaleur mois × heure, choix de l'année.
 
 import {
   chargerCSV, fmt, FILIERES, couleur, legende, remplirTableau, largeur, surRedimensionnement,
-  afficherBulle, afficherBulleSurElement, masquerBulle, optionsPlot, MOIS_COURTS, MOIS_LONGS,
+  afficherBulle, afficherBulleSurElement, masquerBulle, optionsPlot,
 } from "./commun.js";
 
 const d3 = window.d3;
@@ -16,16 +15,14 @@ const Plot = window.Plot;
 const DERNIERE_ANNEE = 2025; // 2026 incomplète (voir SOURCES.md)
 
 export async function initThese1() {
-  const [annuel, bilans, moisHeure] = await Promise.all([
+  const [annuel, bilans] = await Promise.all([
     chargerCSV("eco2mix_annuel.csv"),
     chargerCSV("these1_bilans_annuels.csv"),
-    chargerCSV("these1_mois_heure.csv"),
   ]);
   const annees = annuel.filter((d) => d.annee_complete && d.annee <= DERNIERE_ANNEE);
 
   figureBilan(document.getElementById("fig-t1-bilan"), annees);
   figureContrefactuel(document.getElementById("fig-t1-contrefactuel"), bilans);
-  figureHeures(document.getElementById("fig-t1-heures"), moisHeure);
 }
 
 /* =========================================================================
@@ -325,76 +322,4 @@ function figureContrefactuel(figure, bilans) {
     ],
     "Solde production − consommation, en TWh (positif = export), et couverture de la consommation"
   );
-}
-
-/* =========================================================================
-   Figure 1.3 — Observable Plot : carte de chaleur mois × heure
-   ========================================================================= */
-
-function figureHeures(figure, donnees) {
-  const zone = figure.querySelector('[data-role="graphique"]');
-  const choixAnnee = figure.querySelector('[data-role="annee"]');
-  const choixIndic = figure.querySelector('[data-role="indicateur"]');
-  const lecture = figure.querySelector('[data-role="lecture"]');
-
-  const annees = [...new Set(donnees.map((d) => d.annee))].sort();
-  for (const a of annees) choixAnnee.add(new Option(a, a, false, a === DERNIERE_ANNEE));
-  const libelles = {
-    pct_temps_export_grace_enr: "Temps où l'export n'existe que grâce aux renouvelables",
-    pct_temps_export: "Temps où la région exporte",
-  };
-
-  function dessiner() {
-    const annee = +choixAnnee.value;
-    const indic = choixIndic.value;
-    const lignes = donnees.filter((d) => d.annee === annee);
-    const W = largeur(zone);
-    const moyenne = d3.sum(lignes, (d) => d[indic] * d.nb_pas) / d3.sum(lignes, (d) => d.nb_pas);
-    const max = d3.greatest(lignes, (d) => d[indic]);
-
-    zone.innerHTML = "";
-    const graphique = Plot.plot(optionsPlot({
-      width: W, height: 380, marginLeft: 52, marginBottom: 40,
-      ariaLabel: `${libelles[indic]}, en ${annee}, par mois et heure`,
-      ariaDescription: `Moyenne sur l'année : ${fmt.pct0(moyenne)}. Maximum : ${fmt.pct0(max[indic])} en ${MOIS_LONGS[max.mois - 1]} vers ${max.heure} h.`,
-      padding: 0.04,
-      x: { label: "Heure de la journée (heure de Paris) →", tickFormat: (h) => `${h} h`, ticks: 8, labelAnchor: "right" },
-      y: { label: null, tickFormat: (m) => MOIS_COURTS[m - 1], domain: d3.range(1, 13) },
-      color: {
-        type: "linear", domain: [0, 100], range: [couleur("--seq-0"), couleur("--seq-1")], interpolate: "hcl",
-        legend: true, label: `${libelles[indic]} (%)`, tickFormat: (v) => `${v}`, width: Math.min(360, W - 20),
-      },
-      marks: [
-        Plot.cell(lignes, {
-          x: "heure", y: "mois", fill: indic, inset: 0.5,
-          tip: true,
-          title: (d) => `${MOIS_LONGS[d.mois - 1]} ${annee}, ${d.heure} h – ${d.heure + 1} h\n` +
-            `Région en export : ${fmt.pct0(d.pct_temps_export)} du temps\n` +
-            `Export grâce aux renouvelables : ${fmt.pct0(d.pct_temps_export_grace_enr)} du temps`,
-        }),
-      ],
-    }));
-    zone.appendChild(graphique);
-
-    lecture.textContent = `Lecture : en ${annee}, ${indic === "pct_temps_export"
-      ? `la région exporte ${fmt.pct0(moyenne)} du temps`
-      : `l'export n'existe que grâce aux renouvelables ${fmt.pct0(moyenne)} du temps`} ; ` +
-      `au plus haut, ${fmt.pct0(max[indic])} en ${MOIS_LONGS[max.mois - 1]} entre ${max.heure} h et ${max.heure + 1} h.` +
-      (indic === "pct_temps_export_grace_enr" ? " Les cases foncées en milieu de journée, au printemps et en été, sont la marque du solaire." : "");
-
-    remplirTableau(
-      figure.querySelector('[data-role="tableau"]'),
-      d3.range(1, 13).map((m) => ({ mois: m, valeurs: lignes.filter((d) => d.mois === m).sort((a, b) => a.heure - b.heure) })),
-      [
-        { titre: "Mois", valeur: (d) => MOIS_LONGS[d.mois - 1] },
-        ...d3.range(24).map((h) => ({ titre: `${h} h`, valeur: (d) => fmt.entier(d.valeurs[h]?.[indic] ?? NaN) })),
-      ],
-      `${libelles[indic]}, en % des demi-heures, ${annee}`
-    );
-  }
-
-  choixAnnee.addEventListener("change", dessiner);
-  choixIndic.addEventListener("change", dessiner);
-  dessiner();
-  surRedimensionnement(zone, dessiner);
 }

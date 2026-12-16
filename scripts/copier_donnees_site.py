@@ -22,7 +22,6 @@ FICHIERS = [
     # Thèse 1
     "eco2mix_annuel.csv",
     "these1_bilans_annuels.csv",
-    "these1_mois_heure.csv",
     # Thèse 2
     "these2_mois_moyen.csv",
     "these2_saisons.csv",
