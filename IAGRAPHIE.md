@@ -176,6 +176,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `site/index.html`, `site/js/main.js`, `site/css/style.css`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
+### 2026-12-14 — Thèse 2 : explication des façons de comparer
+
+- **Demande :** l'utilisateur ne comprenait pas les « comparaisons » proposées dans le graphique du seuil de la thèse 2.
+- **Ce que l'IA a fait :** explication des quatre comparaisons (hiver contre été, 6 mois froids contre 6 mois chauds, mois le plus contre le moins consommateur, pic d'hiver contre pic d'été) et de leur raison d'être (vérifier que le verdict ne dépend pas du découpage de l'année). Dans la figure 2.2 : menu renommé « Façon de comparer » avec des libellés en langage courant, phrase « Pourquoi plusieurs façons ? », et texte qui explique la comparaison choisie avec son résultat de 2013 à 2025 (calculé à partir des données) ; phrase de lecture précisée.
+- **Fichiers modifiés :** `site/index.html`, `site/js/these2.js`, `site/css/style.css`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe.
+
 ### 2026-12-15 — Thèse 3 : froid et consommation d'électricité
 
 - **Demande :** « fait la thèse 3 ».

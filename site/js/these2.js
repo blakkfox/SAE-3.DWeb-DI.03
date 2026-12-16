@@ -18,10 +18,32 @@ const SEUIL_PRINCIPAL = 1.25; // fixé avant calcul (decisions/these-2.md)
 const DERNIER_COUPLE = 2025;  // été 2025 / hiver 2025-2026
 
 const INDICATEURS = {
-  I1: { colonne: "rapport_djf_jja", court: "Hiver / été", nom: "hiver (déc.-fév.) comparé à l'été (juin-août)", nbCol: "nb_annees_I1" },
-  I2: { colonne: "rapport_semestres", court: "6 mois froids / 6 mois chauds", nom: "6 mois froids (oct.-mars) comparés aux 6 mois chauds", nbCol: "nb_annees_I2" },
-  I3: { colonne: "rapport_mois_max_min", court: "Mois max / mois min", nom: "mois le plus consommateur comparé au moins consommateur", nbCol: "nb_annees_I3" },
-  I4: { colonne: "rapport_pointes", court: "Pic d'hiver / pic d'été", nom: "pic de consommation d'hiver comparé à celui d'été", nbCol: "nb_annees_I4" },
+  I1: {
+    colonne: "rapport_djf_jja", court: "Hiver / été", nbCol: "nb_annees_I1",
+    nom: "hiver (déc.-fév.) comparé à l'été (juin-août)",
+    explication: "On compare la consommation moyenne d'un jour de décembre, janvier ou février à celle d'un jour de " +
+      "juin, juillet ou août : les trois mois les plus froids contre les trois plus chauds. C'est la comparaison " +
+      "choisie avant les calculs pour trancher la thèse.",
+  },
+  I2: {
+    colonne: "rapport_semestres", court: "6 mois froids / 6 mois chauds", nbCol: "nb_annees_I2",
+    nom: "6 mois froids (oct.-mars) comparés aux 6 mois chauds",
+    explication: "On coupe l'année en deux moitiés : d'octobre à mars contre d'avril à septembre. Chaque moitié " +
+      "contient des mois de transition (mars, octobre, avril, septembre), où l'on ne consomme ni beaucoup ni peu : " +
+      "l'écart est donc plus petit. C'est le découpage le moins favorable à la thèse.",
+  },
+  I3: {
+    colonne: "rapport_mois_max_min", court: "Mois max / mois min", nbCol: "nb_annees_I3",
+    nom: "mois le plus consommateur comparé au moins consommateur",
+    explication: "Dans chaque année, on prend le mois qui consomme le plus (toujours décembre, janvier ou février) et " +
+      "celui qui consomme le moins (entre mai et octobre). On compare les deux extrêmes : l'écart est donc le plus grand.",
+  },
+  I4: {
+    colonne: "rapport_pointes", court: "Pic d'hiver / pic d'été", nbCol: "nb_annees_I4",
+    nom: "pic de consommation d'hiver comparé à celui d'été",
+    explication: "On ne compare plus l'énergie consommée sur toute la saison, mais le moment le plus chargé : la " +
+      "demi-heure où la région a demandé le plus de puissance en hiver, contre la plus chargée de l'été. C'est ce que le réseau électrique doit pouvoir fournir.",
+  },
 };
 
 export async function initThese2() {
@@ -103,6 +125,7 @@ function figureSeuil(figure, saisons, sensibilite) {
   const sortie = figure.querySelector('[data-role="seuil-valeur"]');
   const choixIndic = figure.querySelector('[data-role="indicateur"]');
   const resume = figure.querySelector('[data-role="resume"]');
+  const explication = figure.querySelector('[data-role="explication"]');
 
   const SEUIL_PCT = Math.round(pctDePlus(SEUIL_PRINCIPAL)); // 25
   const etat = { seuil: SEUIL_PCT, indic: "I1" };
@@ -174,6 +197,10 @@ function figureSeuil(figure, saisons, sensibilite) {
     const ind = INDICATEURS[etat.indic];
     const s = etat.seuil;
     const pct = (d) => pctDePlus(d[ind.colonne]);
+
+    const [mini, maxi] = d3.extent(saisons, pct);
+    explication.textContent = `${ind.explication} Résultat de 2013 à 2025 : de +${fmt.entier(mini)} % ` +
+      `à +${fmt.entier(maxi)} % en hiver selon les années.`;
 
     sortie.textContent = `+${s} %`;
     curseur.value = s;

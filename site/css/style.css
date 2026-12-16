@@ -317,6 +317,10 @@ main:focus { outline: none; }
 .graphiques-lies { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 760px) { .graphiques-lies { grid-template-columns: 1fr; } }
 
+/* Explication de la comparaison choisie (figure 2.2) */
+.explication-comparaison { border-left: 3px solid var(--grille); padding-left: 0.75rem; margin: 0 0 0.75rem; font-size: 0.92rem; }
+.explication-comparaison p { margin: 0.25rem 0; }
+
 /* Panneau de verdict (figure 2.2) */
 .panneau-verdict { padding-top: 0.25rem; }
 .panneau-verdict svg { display: block; max-width: 100%; height: auto; overflow: visible; }
