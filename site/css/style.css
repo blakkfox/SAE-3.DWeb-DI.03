@@ -327,6 +327,8 @@ main:focus { outline: none; }
 .compteur { display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.25rem; }
 .compteur-chiffre { white-space: nowrap; font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .compteur-total { font-size: 1.4rem; color: var(--texte-2); font-weight: 600; }
+.criteres { list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: 0.88rem; line-height: 1.45; }
+.criteres li { margin: 0 0 0.25rem; }
 .compteur-texte { color: var(--texte-2); font-size: 0.92rem; line-height: 1.35; }
 .bande-titre { font-weight: 600; font-size: 0.92rem; margin: 0; }
 

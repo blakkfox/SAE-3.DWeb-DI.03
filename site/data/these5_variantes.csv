@@ -1,0 +1,6 @@
+variante,libelle,debut,fin,production_debut_gwh,production_fin_gwh,parc_debut_mw,parc_fin_mw,fc_debut_pct,fc_fin_pct,rapport_production,rapport_parc,rapport_heures,rapport_fc,croissance_annuelle_pct,part_parc_pct,part_fc_pct,part_heures_pct,variation_fc_pct,production_fin_fc_debut_gwh,production_fin_parc_debut_gwh,rapport_production_fc_debut,C1,C2,C3,C4
+2015-2025,2015 → 2025,2015,2025,1816.8,7482.59,1366.5,6196,15.177,13.786,4.119,4.534,1,0.908,15.206,106.793,-6.793,0,-9.167,8237.75,1650.25,4.534,True,True,True,True
+moy,Moyennes 2015-2016 → 2024-2025,2015-2016,2024-2025,2064.82,6640.69,1516.5,5637,15.522,13.43,3.216,3.717,1,0.865,13.86,112.393,-12.393,0,-13.478,7675.15,1786.52,3.717,True,True,True,True
+2016-2024,2016 → 2024,2016,2024,2312.83,5798.78,1666.5,5078,15.8,13,2.507,3.047,1,0.823,12.176,121.216,-21.216,0,-17.718,7047.44,1903.05,3.047,True,True,True,True
+2015-2024,2015 → 2024,2015,2024,1816.8,5798.78,1366.5,5078,15.177,13,3.192,3.716,1.003,0.857,13.764,113.105,-13.341,0.236,-14.344,6769.84,1560.46,3.726,True,True,True,True
+2013-2025,2013 → 2025 (toute la série),2013,2025,825.43,7482.59,723,6196,13.033,13.786,9.065,8.57,1,1.058,20.166,97.452,2.548,0,5.779,7073.81,873.13,8.57,True,True,True,True
