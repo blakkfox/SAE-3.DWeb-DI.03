@@ -245,7 +245,6 @@ main:focus { outline: none; }
 .verdict--nuancee { color: var(--statut-nuance); }
 .verdict--refutee { color: var(--statut-non); }
 .verdict--a-venir { color: var(--texte-2); border-style: dashed; }
-.a-valider { color: var(--texte-2); font-size: 0.85rem; }
 
 .conclusion {
   position: relative;

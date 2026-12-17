@@ -9,7 +9,7 @@ Récit de données interactif : 5 thèses sur un territoire, chacune confirmée,
 - Matthias Accini
 - Thomas Bellevert
 
-**Paquet de thèses :** _(Eau et climat / Énergie / Mobilités et territoire)_
+**Paquet de thèses :** Énergie (électricité en Nouvelle-Aquitaine)
 
 ## Arborescence
 

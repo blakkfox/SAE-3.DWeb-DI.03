@@ -1,6 +1,6 @@
 # Thèse 1 — La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables
 
-Statut : en revue (verdict proposé : nuancée, à valider par l'équipe)
+Statut : validée par l'équipe (verdict : nuancée ; énoncé, seuils et verdict validés en D-04)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -75,7 +75,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
   `data/processed/` (via les fonctions de `scripts/preparer_donnees.py`) et écrit des tables `these1_*.csv` dans
   `data/processed/`. Aucune valeur saisie à la main.
 - **Visualisations :** site statique ; proposition : D3.js v7 ou Observable Plot (construit sur D3), qui lit directement
-  les CSV de `data/processed/`. **À valider par l'équipe** (choix commun aux cinq thèses).
+  les CSV de `data/processed/`. *Choix commun aux cinq thèses, fixé en D-03 (validé en D-04).*
 
 ## 6. Après exécution : pronostic vs résultats
 
@@ -125,7 +125,7 @@ les EnR ne **suffisent jamais**, mais elles sont **nécessaires la plupart des a
 font toute la croissance de l'export depuis 2013. Le nucléaire couvre à peu près la consommation régionale ; les EnR
 produisent l'excédent qui part vers les voisins.
 
-**Verdict proposé : nuancée.** « La Nouvelle-Aquitaine exporte grâce à son nucléaire *et* à ses renouvelables : le
+**Verdict : nuancée** (validé par l'équipe, D-04). « La Nouvelle-Aquitaine exporte grâce à son nucléaire *et* à ses renouvelables : le
 nucléaire couvre ses propres besoins, les EnR font l'excédent. » L'énoncé est faux s'il veut dire que les EnR suffiraient
 à rendre la région exportatrice ; il est juste s'il veut dire que, sans elles, l'export disparaîtrait la plupart des
 années.
@@ -162,6 +162,12 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
   nucléaire », il faudrait multiplier la production EnR de l'année **au moins par 2,4** (2025), bien plus encore les
   années précédentes. Les deux filières sont nécessaires dans le bilan, mais pas au même degré : dire « grâce aux EnR »
   sans nuance tromperait le lecteur.
+- **Bornes de cet argument (T1-09).** Le niveau de 2019 est un **plafond observé**, rarement atteint : le nucléaire
+  n'arrive à 95 % de ce niveau que **3 années sur 12** (hors 2022). La marge dit donc que les EnR ne sont pas
+  nécessaires *à coup sûr*, pas qu'elles sont inutiles : c'est précisément le cas « nuancée », ni « confirmée » (EnR
+  nécessaires) ni « réfutée » (export assuré sans elles). **2022 est hors champ** : l'argument suppose des réacteurs
+  disponibles, ce qu'ils n'étaient pas (thèse 4). Appliqué quand même, son manque (18,6 TWh) tiendrait dans la marge
+  (73 %) : c'est pourquoi on ne peut pas en tirer « la région exporterait toujours sans EnR ».
 - **Cause de la chute du nucléaire en 2022 (« corrosion sous contrainte »)** : ce n'est pas un résultat de nos
   données, qui ne donnent que la production. La mention est retirée de la phrase de lecture de la figure 1.1 ; elle ne
   pourra revenir qu'avec une source officielle (ASN, EDF), comme le prévoit le journal de la thèse 4.
@@ -258,3 +264,16 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
   marge est un ordre de grandeur, pas une prévision. La conclusion n'en dépend pas : même la marge la plus serrée
   (2021, 59 %) laisse de la place.
 - **Raison :** justifier le verdict par des grandeurs calculées sur nos données.
+
+### T1-09 — 2026-12-17 20:00 — Bornes de l'argument de la marge du nucléaire
+
+- **Décision :** à la suite du second audit, borner l'argument de T1-08, qui, appliqué sans limite, couvrait aussi 2022
+  (manque de 18,6 TWh pour une marge de 25,4 TWh, 73 %) et aurait conduit à « la région exporterait toujours sans
+  EnR », c'est-à-dire vers « réfutée ». Deux repères ajoutés (`scripts/justifier_seuils.py`) : 2022 calculée mais
+  déclarée hors champ (réacteurs indisponibles, thèse 4) ; nombre d'années où le nucléaire atteint 95 % du niveau de
+  2019 : 3 sur 12. Le site dit désormais que ce niveau est un plafond rarement atteint.
+- **Alternatives écartées :** *retirer l'argument* : écarté, il reste le meilleur repère mesuré de l'asymétrie entre
+  les deux filières ; *choisir un plafond plus bas (médiane)* : écarté, la médiane (41,7 TWh) serait un nouveau seuil
+  choisi après calcul ; on montre plutôt à quelle fréquence le plafond observé est atteint.
+- **Raison :** un argument qui justifie « nuancée » ne doit pas, poussé au bout, conduire à un autre verdict sans
+  que ses limites soient écrites.

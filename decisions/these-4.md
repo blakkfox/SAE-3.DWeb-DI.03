@@ -1,6 +1,7 @@
 # Thèse 4 — En 2022, la Nouvelle-Aquitaine a dû importer de l'électricité à cause de la chute de son nucléaire
 
-Statut : en revue (verdict proposé : confirmée, la crise débordant de l'année civile ; à valider par l'équipe)
+Statut : validée par l'équipe (verdict : confirmée, la crise débordant de l'année civile ; énoncé, seuils et verdict
+validés en D-04)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -9,7 +10,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 - **Énoncé retenu :** « En 2022, la Nouvelle-Aquitaine a dû importer de l'électricité à cause de la chute de sa
   production nucléaire ». L'énoncé exact n'est écrit nulle part dans le dépôt ; cette formulation reprend ce que
   `SOURCES.md` prévoit pour la thèse 4 (production totale et par filière, 2022 comparée à 2013-2025 ; parc nucléaire
-  constant à mettre en regard de la production de 2022). **À confirmer par l'équipe** (T4-01).
+  constant à mettre en regard de la production de 2022). *Confirmé par l'équipe (D-04).*
 - **Ce que la thèse affirme :** trois choses, qu'il faut vérifier séparément :
   1. **un fait :** en 2022, la région a importé (consommé plus qu'elle n'a produit) ;
   2. **une anomalie :** sa production nucléaire a chuté cette année-là, nettement plus que les variations habituelles ;
@@ -201,8 +202,8 @@ produit presque moitié moins qu'une année normale, sans qu'un réacteur ferme.
 la bascule : sans elle, la région aurait exporté, sécheresse comprise ; les autres changements de 2022 (solaire,
 éolien, consommation en baisse) ont même limité l'import.
 
-**Verdict proposé : confirmée**, avec une précision de calendrier : la période d'import (novembre 2021 – mars 2023)
-déborde de l'année civile 2022, comme la chute du nucléaire. **À valider par l'équipe** (T4-05).
+**Verdict : confirmée**, avec une précision de calendrier : la période d'import (novembre 2021 – mars 2023)
+déborde de l'année civile 2022, comme la chute du nucléaire. **Validé par l'équipe** (T4-05, D-04).
 
 **Pronostic vs résultat :** pronostic « confirmée » (85 %), part du nucléaire > 100 %, hydraulique ≈ −1 TWh, export
 d'environ +8 à +15 TWh avec un nucléaire normal, crise débordant de 2022 : **conforme** sur tous ces points (123 %,
