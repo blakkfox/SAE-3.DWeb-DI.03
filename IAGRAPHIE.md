@@ -262,6 +262,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `decisions/these-3.md`, `site/index.html`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** décision prise par l'équipe.
 
+### 2026-12-17 — Thèse 2 : corrections après l'audit
+
+- **Demande :** « corrige la thèse 2 aussi ».
+- **Ce que l'IA a fait :** retour à la règle de verdict écrite avant calcul, par cohérence avec le choix de l'équipe pour la thèse 3 : le découpage en semestres passe sous le seuil en 2022 (1,238 pour 1,25), donc C3 contredit C2 et le verdict proposé devient « nuancée », de très peu (la lecture « confirmée » avec le seul indicateur principal reste affichée) ; annulation de T2-04. Rapport mois max / min (I3) recalculé sur les douze mois de juin à mai, pour correspondre au couple été / hiver (1,54 à 1,79, toujours au-dessus du seuil). Intervalle à 95 % de la tendance (loi de Student) : −0,07 par décennie [−0,18 ; +0,03], la baisse de l'écart n'est pas établie ; le site ne l'affirme plus. Entrée T2-06, tableau et lecture du journal, verdict, texte, conclusion et résumé interactif de la figure 2.2 sur le site, bilan de prédiction. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `site/data/these2_saisons.csv`, `site/data/these2_sensibilite_seuil.csv`, `site/index.html`, `site/js/these2.js`, `decisions/these-2.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le passage du verdict de « confirmée » à « nuancée ».
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

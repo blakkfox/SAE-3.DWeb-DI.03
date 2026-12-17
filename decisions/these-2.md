@@ -1,6 +1,7 @@
 # Thèse 2 — La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été
 
-Statut : en revue (verdict proposé : confirmée au seuil 1,25, avec une réserve sur le découpage en semestres ; à valider par l'équipe)
+Statut : en revue (verdict proposé : nuancée au seuil 1,25, de très peu, selon la règle écrite avant calcul ; « confirmée »
+avec le seul indicateur principal ; T2-06 ; à valider par l'équipe)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -28,7 +29,8 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
   - **I1 (principal) :** rapport consommation moyenne par jour hiver (DJF) / été (JJA), par couple d'années.
   - **I2 :** même rapport avec des semestres (octobre → mars contre avril → septembre), pour voir si le choix des
     mois change la réponse.
-  - **I3 :** rapport mois le plus consommateur / mois le moins consommateur de l'année calendaire.
+  - **I3 :** rapport mois le plus consommateur / mois le moins consommateur de l'année calendaire. *Corrigé en
+    T2-06 : sur les douze mois de juin N à mai N+1, pour correspondre au couple été N / hiver N-N+1.*
   - **I4 :** rapport de la **pointe** d'hiver (puissance maximale, MW) à la pointe d'été : la question « nettement
     plus » peut porter sur l'énergie ou sur les besoins du réseau au pire moment.
   - **I5 (pas journalier) :** part des jours d'hiver dont la consommation dépasse S × la moyenne de l'été précédent,
@@ -101,19 +103,19 @@ et hiver 2013-2014.
 
 | Couple | Hiver (GWh/j) | Été (GWh/j) | I1 hiver / été | I2 semestres | I3 mois max / min | I4 pointes | Jours d'hiver ≥ 1,25 × été |
 |---|---|---|---|---|---|---|---|
-| 2013 | 148,6 | 99,9 | 1,49 | 1,30 | 1,65 | 1,49 | 99 % |
-| 2014 | 155,5 | 97,1 | **1,60** | 1,37 | 1,60 | 1,63 | 100 % |
-| 2015 | 141,5 | 99,7 | 1,42 | 1,33 | 1,71 | 1,43 | 86 % |
-| 2016 | 155,2 | 100,0 | 1,55 | 1,35 | 1,53 | 1,65 | 98 % |
-| 2017 | 156,1 | 99,8 | 1,56 | 1,40 | 1,76 | 1,68 | 98 % |
-| 2018 | 149,3 | 100,7 | 1,48 | 1,33 | 1,74 | 1,57 | 89 % |
-| 2019 | 141,3 | 100,1 | **1,41** | 1,28 | 1,72 | **1,40** | 90 % |
-| 2020 | 151,8 | 98,4 | 1,54 | 1,42 | 1,64 | 1,68 | 94 % |
-| 2021 | 151,8 | 97,6 | 1,56 | 1,36 | 1,77 | 1,66 | 94 % |
-| 2022 | 139,9 | 98,8 | 1,42 | **1,24** | 1,80 | 1,50 | **71 %** |
-| 2023 | 138,4 | 97,2 | 1,42 | 1,28 | 1,58 | 1,47 | 86 % |
-| 2024 | 143,0 | 96,4 | 1,48 | 1,31 | 1,62 | 1,59 | 92 % |
-| 2025 | 142,0 | 100,0 | 1,42 | 1,30 | 1,69 | 1,62 | 86 % |
+| 2013 | 148,6 | 99,9 | 1,49 | 1,30 | 1,56 | 1,49 | 99 % |
+| 2014 | 155,5 | 97,1 | **1,60** | 1,37 | 1,73 | 1,63 | 100 % |
+| 2015 | 141,5 | 99,7 | 1,42 | 1,33 | 1,54 | 1,43 | 86 % |
+| 2016 | 155,2 | 100,0 | 1,55 | 1,35 | 1,79 | 1,65 | 98 % |
+| 2017 | 156,1 | 99,8 | 1,56 | 1,40 | 1,71 | 1,68 | 98 % |
+| 2018 | 149,3 | 100,7 | 1,48 | 1,33 | 1,71 | 1,57 | 89 % |
+| 2019 | 141,3 | 100,1 | **1,41** | 1,28 | 1,64 | **1,40** | 90 % |
+| 2020 | 151,8 | 98,4 | 1,54 | 1,42 | 1,78 | 1,68 | 94 % |
+| 2021 | 151,8 | 97,6 | 1,56 | 1,36 | 1,72 | 1,66 | 94 % |
+| 2022 | 139,9 | 98,8 | 1,42 | **1,24** | 1,61 | 1,50 | **71 %** |
+| 2023 | 138,4 | 97,2 | 1,42 | 1,28 | 1,57 | 1,47 | 86 % |
+| 2024 | 143,0 | 96,4 | 1,48 | 1,31 | 1,69 | 1,59 | 92 % |
+| 2025 | 142,0 | 100,0 | 1,42 | 1,30 | 1,63 | 1,62 | 86 % |
 
 - **C1 — sens : vrai.** L'hiver consomme plus que l'été tous les ans, sans exception, et sur les quatre indicateurs.
   Mois par mois (moyenne 2013-2025), la courbe a une forme en « U » : 154 GWh/jour en janvier, 97 à 102 GWh/jour de mai
@@ -124,13 +126,14 @@ et hiver 2013-2014.
   jours d'hiver dépassent 1,25 fois la moyenne de l'été ; les deux saisons ne se chevauchent presque pas (au plus 16 %
   des jours d'hiver, en 2022, consomment moins que le jour d'été le plus chargé).
 - **C3 — robustesse au découpage : vrai, sauf une année en semestres.** La pointe (I4 : 1,40 à 1,68) et le rapport mois
-  max / mois min (I3 : 1,53 à 1,80) dépassent 1,25 tous les ans. Le découpage en semestres (I2 : 1,24 à 1,42) donne des
+  max / mois min (I3 : 1,54 à 1,79 ; douze mois de juin à mai, T2-06) dépassent 1,25 tous les ans. Le découpage en semestres (I2 : 1,24 à 1,42) donne des
   rapports plus faibles, car il mêle à l'« hiver » octobre et mars, et à l'« été » avril et septembre : il passe
   **sous 1,25 une seule fois, en 2022 (1,238)**, de 0,012.
 - **C4 — robustesse au seuil :** voir le paragraphe suivant. Marge de l'indicateur principal : S\* − S = 1,41 − 1,25 =
   **0,16**, au-dessus des 0,10 exigés.
-- **C5 — tendance : l'écart se réduit lentement.** I1 perd environ 0,07 par décennie (de 1,5-1,6 vers 1,4-1,5). Ce
-  n'est pas l'été qui monte (96 à 101 GWh/jour, presque constant) mais l'hiver qui baisse et varie (138 à 156 GWh/jour) :
+- **C5 — tendance : baisse possible, non établie.** I1 perd environ 0,07 par décennie, mais l'intervalle à 95 % va
+  de −0,18 à +0,03 (13 années, T2-06) : il contient zéro, on ne peut donc pas affirmer que l'écart se réduit. Si
+  baisse il y a, ce n'est pas l'été qui monte (96 à 101 GWh/jour, presque constant) mais l'hiver qui baisse et varie (138 à 156 GWh/jour) :
   le rapport suit surtout la consommation d'hiver (corrélation 0,92) et la douceur de l'hiver (−0,59 avec la température
   moyenne de l'hiver, 2018-2025, 8 points seulement). L'hiver 2022-2023, le plus bas, est aussi celui de la crise de
   l'énergie (prix élevés, plan de sobriété) ; ce lien est une hypothèse, la source ne permet pas de le prouver.
@@ -168,13 +171,15 @@ indicateur dépasse seuil + 0,10 toutes les années).
   rapport mois max / min (I3) jusqu'à 1,53.
 
 **Lecture :** l'hiver consomme environ **une fois et demie** l'électricité de l'été (41 % à 60 % de plus selon
-l'année), tous les ans depuis 2013, en énergie comme en pointe. Le résultat est solide pour tout seuil raisonnable de
-« nettement » (jusqu'à +30 % environ) ; il ne le serait plus si « nettement » voulait dire « moitié plus », et l'écart
-se resserre lentement avec des hivers plus doux et moins consommateurs.
+l'année), tous les ans depuis 2013, en énergie comme en pointe. Sur l'indicateur principal, le résultat est solide pour
+tout seuil raisonnable de « nettement » (jusqu'à +30 % environ) ; il ne le serait plus si « nettement » voulait dire
+« moitié plus ». Le découpage en semestres le fragilise une année (2022). L'écart semble se resserrer, mais sur 13
+années cette baisse n'est pas établie (T2-06).
 
-**Verdict proposé : confirmée** (au seuil 1,25 retenu avant calcul), avec une réserve : avec des semestres au lieu des
-saisons météorologiques, l'écart passe juste sous le seuil en 2022 (1,24). Appliquée à la lettre aux quatre indicateurs,
-la règle de la section 1 donnerait « nuancée » (voir T2-04).
+**Verdict proposé : nuancée** (règle de la section 1 appliquée telle qu'écrite, T2-06) : C1 et C2 sont vrais tous les
+ans, mais C3 ne l'est pas : avec des semestres, l'écart passe juste sous le seuil en 2022 (1,238 pour 1,25). C'est
+« nuancée » de très peu ; avec le seul indicateur principal (I1), le verdict serait « confirmée » jusqu'à un seuil de
+1,31. **À valider par l'équipe.**
 
 **Pronostic vs résultat :** pronostic « confirmée » (85 %), rapport attendu entre 1,4 et 1,6, thèse valide chaque année
 jusqu'à 1,4 environ : **conforme** pour l'indicateur principal (1,41 à 1,60, valide chaque année jusqu'à 1,41). Pas
@@ -183,9 +188,11 @@ l'hiver, l'été restant stable à ± 2 %.
 
 ## Modifications du plan
 
-- **T2-04** : la règle de la section 1 demandait que I2, I3 et I4 « ne contredisent pas » C2, sans dire si un écart d'un
+- **T2-04** *(annulée en T2-06)* : la règle de la section 1 demandait que I2, I3 et I4 « ne contredisent pas » C2, sans dire si un écart d'un
   indicateur une seule année suffit à contredire. Le verdict proposé est « confirmée » en s'appuyant sur l'indicateur
   principal ; la lecture stricte (« nuancée ») est donnée à côté, pour que l'équipe tranche.
+- **T2-06** : le verdict proposé revient à la règle telle qu'écrite (« nuancée ») ; I3 est recalculé sur les douze mois
+  de juin à mai, pour correspondre au couple été / hiver ; la tendance (C5) reçoit un intervalle à 95 %.
 
 ## Justification des seuils par nos données (ajoutée après calcul)
 
@@ -244,7 +251,7 @@ seuil n'est changé.**
   journalière d'`eco2mix_journalier.csv` en est déjà le maximum.
 - **Raison :** reproductibilité ; tester d'autres seuils sans réécrire le calcul.
 
-### T2-04 — 2026-12-12 22:50 — Verdict proposé : confirmée, avec réserve
+### T2-04 — 2026-12-12 22:50 — Verdict proposé : confirmée, avec réserve *(annulée en T2-06)*
 
 - **Décision :** proposer « confirmée » au seuil 1,25 : l'indicateur principal dépasse le seuil 13 années sur 13, avec
   une marge de 0,16 (valide chaque année jusqu'à 1,41), et la pointe comme le rapport mois max / min confirment. Signaler
@@ -267,3 +274,27 @@ seuil n'est changé.**
 - **Alternatives écartées :** *déduire le seuil d'un test statistique* : déjà écarté en T2-01 ; *changer S après coup* :
   écarté.
 - **Raison :** remplacer un argument de perception par un repère mesuré, et aligner le texte du site sur la règle.
+
+### T2-06 — 2026-12-17 19:00 — Retour à la règle écrite ; I3 aligné sur les couples ; incertitude de la tendance
+
+- **Décision :** à la suite de l'audit des thèses, et par cohérence avec le choix de l'équipe pour la thèse 3 (T3-08 :
+  suivre la règle fixée avant calcul) :
+  1. **verdict proposé : nuancée.** La règle de T2-01 demande que C3 (I2, I3 et I4 ≥ S tous les ans) « ne contredise
+     pas » C2. C3 est faux (I2 = 1,238 en 2022) : lu tel qu'il est écrit, il contredit C2. T2-04 avait choisi
+     « confirmée » en donnant après coup moins de poids à I2 ; ce choix est annulé. La lecture « confirmée » (I1 seul)
+     reste montrée sur le site ;
+  2. **I3 sur les douze mois de juin N à mai N+1** au lieu de l'année civile : l'année civile N mêlait l'hiver N-1-N et
+     l'hiver N-N+1, et ne correspondait pas au couple comparé par les autres indicateurs. Résultat : 1,54 à 1,79 (au
+     lieu de 1,53 à 1,80), toujours au-dessus de 1,25 ; verdict inchangé par ce point ;
+  3. **intervalle à 95 % de la tendance** (droite des moindres carrés, loi de Student à 11 degrés de liberté) : I1
+     −0,074 par décennie [−0,178 ; +0,030] ; consommation d'hiver −9,2 GWh/j par décennie [−18,4 ; +0,1] ; d'été −1,3
+     [−3,5 ; +1,0]. La baisse de l'écart n'est **pas établie** : le site ne dit plus que « l'écart diminue ».
+- **Alternatives écartées :**
+  - *Garder « confirmée »* : écarté, cela revient à juger après calcul qu'un indicateur prévu compte moins.
+  - *Retirer I2 des indicateurs* : écarté, même raison.
+  - *Tendance par bootstrap* : écarté, 13 points ne suffisent pas à un tirage fiable ; l'intervalle de Student est
+    donné comme ordre de grandeur (il suppose des années indépendantes).
+- **Conséquences :** verdict affiché « nuancée » sur le site, avec la lecture « confirmée » (I1 seul) dans le texte et
+  dans le résumé interactif de la figure 2.2 ; explication de I3 et conclusion mises à jour.
+- **Raison :** même principe que pour la thèse 3 : la règle écrite avant calcul tranche, et ce qui n'est pas mesuré
+  avec assez de précision n'est pas affirmé.

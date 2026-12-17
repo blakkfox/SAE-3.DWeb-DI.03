@@ -58,6 +58,8 @@ def jours() -> pd.DataFrame:
     j["couple"] = j["date"].dt.year - j["mois"].isin((1, 2)).astype(int)
     # même logique pour les semestres : oct.-déc. N et jan.-mars N+1 → couple N
     j["couple_sem"] = j["date"].dt.year - j["mois"].isin((1, 2, 3)).astype(int)
+    # douze mois de juin N à mai N+1 → couple N (contient l'été N et l'hiver N-N+1), pour I3 (T2-06)
+    j["couple_12m"] = j["date"].dt.year - (j["mois"] < 6).astype(int)
     return j
 
 
@@ -92,8 +94,9 @@ def saisons(j: pd.DataFrame, seuil: float) -> pd.DataFrame:
     s["rapport_semestres"] = s["conso_jour_sem_hiver_gwh"] / s["conso_jour_sem_ete_gwh"]
     s["rapport_pointes"] = s["pointe_hiver_mw"] / s["pointe_ete_mw"]
 
-    # I3 : mois le plus fort / le plus faible de l'année calendaire (moyenne par jour)
-    m = j.groupby([j["date"].dt.year.rename("annee"), "mois"])["consommation_gwh"].mean().unstack()
+    # I3 : mois le plus fort / le plus faible des douze mois de juin N à mai N+1 (moyenne par jour).
+    # Avant T2-06 : année calendaire, qui ne correspondait pas au couple été N / hiver N-N+1.
+    m = j.groupby([j["couple_12m"].rename("couple"), "mois"])["consommation_gwh"].mean().unstack()
     m = m[m.notna().all(axis=1)]
     s["mois_max"] = m.idxmax(axis=1)
     s["mois_min"] = m.idxmin(axis=1)
@@ -156,9 +159,19 @@ def mois_moyen(j: pd.DataFrame) -> pd.DataFrame:
     return m.join(moy, on="mois")
 
 
-def tendance(s: pd.DataFrame, col: str) -> float:
-    """Pente de la droite des moindres carrés, par décennie."""
-    return float(np.polyfit(s["couple"], s[col], 1)[0] * 10)
+T_STUDENT_975_11 = 2.201       # quantile 97,5 % de Student à 11 degrés de liberté (13 années − 2)
+
+
+def tendance(s: pd.DataFrame, col: str) -> tuple[float, float, float]:
+    """Pente de la droite des moindres carrés, par décennie, et intervalle à 95 % (T2-06).
+
+    13 points seulement : l'intervalle suppose des écarts indépendants d'une année à l'autre.
+    """
+    x, y = s["couple"].to_numpy(float), s[col].to_numpy(float)
+    pente, orig = np.polyfit(x, y, 1)
+    res = y - (pente * x + orig)
+    se = np.sqrt(res @ res / (len(x) - 2) / ((x - x.mean()) @ (x - x.mean())))
+    return 10 * pente, 10 * (pente - T_STUDENT_975_11 * se), 10 * (pente + T_STUDENT_975_11 * se)
 
 
 def main() -> None:
@@ -187,7 +200,10 @@ def main() -> None:
     for k, c in INDICATEURS.items():
         print(f"  {k} {c:22s} min {s[c].min():.3f} ({int(s.loc[s[c].idxmin(), 'couple'])})  "
               f"médiane {s[c].median():.3f}  max {s[c].max():.3f}  "
-              f"≥ {seuil} : {int((s[c] >= seuil).sum())}/{n}  tendance {tendance(s, c):+.3f}/décennie")
+              f"≥ {seuil} : {int((s[c] >= seuil).sum())}/{n}  "
+              "tendance {:+.3f}/décennie [{:+.3f} ; {:+.3f}]".format(*tendance(s, c)))
+    for c in ["conso_jour_hiver_gwh", "conso_jour_ete_gwh"]:
+        print("  tendance {} : {:+.2f} GWh/j par décennie [{:+.2f} ; {:+.2f}]".format(c, *tendance(s, c)))
     s_star = s["rapport_djf_jja"].min()
     print(f"\nMarge I1 : S* − S = {s_star - seuil:+.3f} (exigée ≥ {MARGE})")
     print("\nSensibilité (extrait) :")

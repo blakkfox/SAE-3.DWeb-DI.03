@@ -105,7 +105,7 @@
     <section class="these" id="these-2" aria-labelledby="these-2-titre">
       <p class="these-numero">Thèse 2</p>
       <h2 id="these-2-titre">«&nbsp;La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été&nbsp;»</h2>
-      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong> au seuil de +25&nbsp;% <span class="a-valider">(énoncé et seuil à valider par l'équipe)</span></p>
+      <p class="verdict verdict--nuancee"><span aria-hidden="true">◐</span> Verdict proposé&nbsp;: <strong>nuancée</strong> au seuil de +25&nbsp;%, de très peu <span class="a-valider">(énoncé, seuil et verdict à valider par l'équipe)</span></p>
 
       <p>
         «&nbsp;Plus&nbsp;», c'est facile à vérifier. «&nbsp;Nettement&nbsp;», il faut le chiffrer&nbsp;: nous avons fixé,
@@ -158,7 +158,7 @@
           <div class="panneau-verdict" data-role="sensibilite"></div>
         </div>
         <figcaption>
-          <p class="lecture">Lecture (comparaison principale, hiver contre été)&nbsp;: selon les années, l'hiver consomme <strong>41&nbsp;% à 60&nbsp;% de plus</strong> que l'été. Avec notre seuil de +25&nbsp;% (fixé avant de calculer), la thèse tient les 13 années. Elle tiendrait encore toutes les années jusqu'à +41&nbsp;%, puis seulement certaines&nbsp;; au-delà de +60&nbsp;%, plus aucune. Les trois autres façons de comparer donnent la même réponse au seuil de +25&nbsp;%, sauf les 6 mois froids contre les 6 mois chauds, qui passent juste en dessous en 2022 (+24&nbsp;%). L'écart diminue lentement&nbsp;: l'hiver consomme un peu moins qu'avant, l'été reste stable.</p>
+          <p class="lecture">Lecture (comparaison principale, hiver contre été)&nbsp;: selon les années, l'hiver consomme <strong>41&nbsp;% à 60&nbsp;% de plus</strong> que l'été. Avec notre seuil de +25&nbsp;% (fixé avant de calculer), la thèse tient les 13 années. Elle tiendrait encore toutes les années jusqu'à +41&nbsp;%, puis seulement certaines&nbsp;; au-delà de +60&nbsp;%, plus aucune. Les trois autres façons de comparer donnent la même réponse au seuil de +25&nbsp;%, sauf les 6 mois froids contre les 6 mois chauds, qui passent juste en dessous en 2022 (+24&nbsp;%)&nbsp;: c'est ce qui rend le verdict «&nbsp;nuancé&nbsp;» avec la règle fixée avant calcul. L'écart semble diminuer un peu, mais sur 13 années on ne peut pas l'affirmer&nbsp;: la baisse mesurée est plus petite que les variations d'une année à l'autre.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these2.py</code>). Consommation moyenne par jour, pour comparer des saisons de longueurs différentes. «&nbsp;2013&nbsp;» = été 2013 et hiver 2013-2014. Axe à partir de 0&nbsp;% (autant en hiver qu'en été), le même pour les quatre comparaisons.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
@@ -189,10 +189,12 @@
       </figure>
 
       <p class="conclusion">
-        <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années.
-        Le verdict reste «&nbsp;confirmée&nbsp;» pour tout seuil jusqu'à +31&nbsp;% (avec la marge de notre règle)&nbsp;; il devient défavorable si l'on exige
-        «&nbsp;moitié plus&nbsp;» (+50&nbsp;%). Réserve&nbsp;: en comparant les 6 mois froids aux 6 mois chauds, l'écart
-        tombe à +24&nbsp;% en 2022.
+        <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années,
+        en énergie comme au moment du pic. Notre règle, fixée avant calcul, demandait aussi que les autres façons de
+        découper l'année ne contredisent pas ce résultat&nbsp;: c'est le cas, sauf une fois, de très peu (les 6 mois
+        froids contre les 6 mois chauds, +24&nbsp;% en 2022 pour un seuil de +25&nbsp;%). Le verdict est donc
+        «&nbsp;nuancée&nbsp;». Avec la seule comparaison hiver contre été, il serait «&nbsp;confirmée&nbsp;» jusqu'à
+        +31&nbsp;%&nbsp;; il devient défavorable si l'on exige «&nbsp;moitié plus&nbsp;» (+50&nbsp;%).
       </p>
     </section>
 
