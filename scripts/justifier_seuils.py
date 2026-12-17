@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Justification des seuils des cinq thèses par nos propres données.
+
+Les seuils de décision des journaux (decisions/these-*.md) ont été fixés avant
+calcul. Plusieurs étaient des conventions sans repère chiffré. Ce script ne les
+change pas : il calcule, à partir des données du dépôt, les grandeurs qui
+permettent de les situer (variation « ordinaire » d'une année à l'autre, bruit
+de mesure, pente du plateau, etc.), pour que chaque seuil soit comparé à quelque
+chose de mesuré.
+
+Écrit data/processed/justification_seuils.csv : une ligne par repère, avec la
+thèse, le seuil concerné, la grandeur calculée et sa valeur.
+
+Usage : python3 scripts/justifier_seuils.py
+        (après preparer_donnees.py et analyser_these1.py … analyser_these5.py)
+Dépendances : pandas, numpy ; le contrôle du taux de charge (thèse 5) relit le
+brut éCO2mix via charger_eco2mix().
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from preparer_donnees import OUT, charger_eco2mix, ecrire  # noqa: E402
+
+LIGNES: list[dict] = []
+
+
+def repere(these: int, seuil: str, grandeur: str, valeur: float, unite: str = "") -> None:
+    LIGNES.append({"these": these, "seuil": seuil, "grandeur": grandeur,
+                   "valeur": round(float(valeur), 4), "unite": unite})
+
+
+def lire(nom: str) -> pd.DataFrame:
+    return pd.read_csv(OUT / f"{nom}.csv")
+
+
+# --------------------------------------------------------------------------- #
+# Thèse 1 — « la plupart des années » et part non renouvelable des bioénergies
+# --------------------------------------------------------------------------- #
+def these1() -> None:
+    b = lire("these1_bilans_annuels").set_index("annee")
+    bio = lire("bilan_annuel").set_index("annee")["prod_bioenergies_gwh"]
+    repere(1, "la plupart des années", "nombre d'années de la période", len(b), "années")
+    repere(1, "la plupart des années", "majorité stricte", len(b) // 2 + 1, "années")
+    # part des bioénergies qu'il faudrait compter comme non renouvelable pour
+    # que l'année « sans EnR » repasse à l'export
+    imp = b[b["solde_sans_enr_gwh"] < 0]
+    part = -imp["solde_sans_enr_gwh"] / bio.loc[imp.index] * 100
+    for a, v in part.items():
+        repere(1, "bioénergies à 50 % (sensibilité)",
+               f"part non renouvelable des bioénergies qui ferait exporter {a} sans EnR", v, "%")
+    repere(1, "bioénergies à 50 % (sensibilité)",
+           "années « sans EnR » en import qui le restent même si toutes les bioénergies étaient non renouvelables",
+           int((part > 100).sum()), "années")
+
+
+# --------------------------------------------------------------------------- #
+# Thèse 2 — seuil 1,25 et marge 0,10
+# --------------------------------------------------------------------------- #
+def these2() -> None:
+    s = lire("these2_saisons")
+    # écart « ordinaire » : même saison, d'une année à l'autre
+    repere(2, "S = 1,25", "rapport hiver le plus consommateur / hiver le moins consommateur (2013-2025)",
+           s["conso_jour_hiver_gwh"].max() / s["conso_jour_hiver_gwh"].min())
+    repere(2, "S = 1,25", "rapport été le plus consommateur / été le moins consommateur (2013-2025)",
+           s["conso_jour_ete_gwh"].max() / s["conso_jour_ete_gwh"].min())
+    # écart entre deux saisons d'intersaison, sans chauffage ni été franc
+    j = lire("eco2mix_journalier")
+    j = j[j["jour_complet"] & j["annee"].between(2013, 2025)]
+    mam = j[j["mois"].isin([3, 4, 5])].groupby("annee")["consommation_gwh"].mean()
+    son = j[j["mois"].isin([9, 10, 11])].groupby("annee")["consommation_gwh"].mean()
+    r = (np.maximum(mam, son) / np.minimum(mam, son)).dropna()
+    repere(2, "S = 1,25", "rapport printemps / automne (le plus grand des deux), maximum 2013-2025", r.max())
+    i1 = s["rapport_djf_jja"]
+    repere(2, "marge 0,10", "écart type du rapport hiver / été (I1) d'une année à l'autre", i1.std())
+    repere(2, "marge 0,10", "plus grande variation de I1 entre deux années consécutives",
+           i1.diff().abs().max())
+
+
+# --------------------------------------------------------------------------- #
+# Thèse 3 — |ρ| ≥ 0,70, g ≥ 1 %/°C, 50 % des jours, chaleur ≤ g / 3
+# --------------------------------------------------------------------------- #
+def these3() -> None:
+    bsc = lire("these3_bascules")
+    opt = bsc[bsc["optimum"]].iloc[0]
+    tstar, tclim, g, c = opt["tstar"], opt["tclim"], opt["g_gwh_par_degre"], opt["c_gwh_par_degre"]
+    j = lire("these3_jours")
+    j = j[j["echantillon"] == "2018-2025"]
+    moy = j["consommation_gwh"].mean()
+    plateau = j[(j["tmoy"] >= tstar) & (j["tmoy"] <= tclim)]
+    pente = np.polyfit(plateau["tmoy"], plateau["conso_corrigee"], 1)[0]
+    repere(3, "g ≥ 1 %/°C", f"pente du plateau ({tstar:g}-{tclim:g} °C), sans chauffage ni climatisation",
+           pente / moy * 100, "%/°C")
+    rho = plateau[["tmoy", "conso_corrigee"]].corr(method="spearman").iloc[0, 1]
+    repere(3, "|ρ| ≥ 0,70", "corrélation de rang sur le plateau (aucun lien attendu)", rho)
+    # même corrélation sous T*, mais à l'intérieur de chaque mois (effet de la saison retiré)
+    froid = j[j["tmoy"] < tstar].copy()
+    froid["t_c"] = froid["tmoy"] - froid.groupby(["annee", "mois"])["tmoy"].transform("mean")
+    froid["y_c"] = froid["conso_corrigee"] - froid.groupby(["annee", "mois"])["conso_corrigee"].transform("mean")
+    repere(3, "|ρ| ≥ 0,70", "corrélation de rang sous T*, à l'intérieur d'un même mois",
+           froid[["t_c", "y_c"]].corr(method="spearman").iloc[0, 1])
+    # énergie due au froid et à la chaleur
+    froid_gwh = (g * np.maximum(tstar - j["tmoy"], 0)).sum()
+    chaud_gwh = (c * np.maximum(j["tmoy"] - tclim, 0)).sum()
+    repere(3, "chaleur ≤ g / 3", "consommation due à la chaleur ÷ consommation due au froid (2018-2025)",
+           chaud_gwh / froid_gwh * 100, "%")
+    repere(3, "chaleur ≤ g / 3", "consommation due à la chaleur ÷ consommation totale (2018-2025)",
+           chaud_gwh / j["consommation_gwh"].sum() * 100, "%")
+    repere(3, "50 % des jours", "jours sous T* (modèle retenu)", opt["pct_jours_sous_tstar"], "%")
+
+
+# --------------------------------------------------------------------------- #
+# Thèse 4 — import ≥ 1 %, chute ≥ 25 %, réfutée < 10 %, part ≥ 2/3
+# --------------------------------------------------------------------------- #
+def these4() -> None:
+    a = lire("these4_annees").set_index("annee")
+    # bruit de mesure : écart entre le solde (production − consommation) et les échanges mesurés
+    bruit = ((a["solde_gwh"] + a["echanges_gwh"]).abs() / a["consommation_gwh"] * 100)
+    repere(4, "import ≥ 1 %", "plus grand écart annuel solde / échanges mesurés, en % de la consommation",
+           bruit.max(), "%")
+    autres = a.drop(index=2022)
+    # variation « ordinaire » du nucléaire : chaque autre année face à la médiane des 11 autres (2022 exclue)
+    ecarts = []
+    for an in autres.index:
+        med = autres.drop(index=an)["nucleaire_gwh"].median()
+        ecarts.append(100 * (autres.loc[an, "nucleaire_gwh"] / med - 1))
+    ecarts = pd.Series(ecarts, index=autres.index)
+    repere(4, "chute ≥ 25 %", "plus forte baisse d'une autre année sous la médiane des 11 autres", -ecarts.min(), "%")
+    repere(4, "chute ≥ 25 %", "plus forte hausse d'une autre année au-dessus de la médiane des 11 autres",
+           ecarts.max(), "%")
+    repere(4, "chute ≥ 25 %", "écart type de ces écarts", ecarts.std(), "%")
+    hyd = a["hydraulique_gwh"]
+    repere(4, "contexte « sécheresse »", "rang de l'hydraulique 2022 (1 = plus basse des 13 années)",
+           int(hyd.rank().loc[2022]))
+    repere(4, "contexte « sécheresse »", "hydraulique 2022 face à la médiane des 12 autres années",
+           100 * (hyd.loc[2022] / hyd.drop(index=2022).median() - 1), "%")
+
+
+# --------------------------------------------------------------------------- #
+# Thèse 5 — production ×2, FC ≤ +10 %, taux de charge > 5 %
+# --------------------------------------------------------------------------- #
+def these5() -> None:
+    t = lire("these5_annees").set_index("annee")
+    fc = t.loc[2015:2025, "fc_pct"]
+    repere(5, "production ×2", "FC le plus haut ÷ FC le plus bas (2015-2025) : ce que le soleil seul peut faire",
+           fc.max() / fc.min())
+    var = t.loc[2014:2025, "variation_fc_pct"]
+    repere(5, "FC ≤ +10 %", "plus forte hausse du FC d'une année sur l'autre (2014-2025)", var.max(), "%")
+    repere(5, "FC ≤ +10 %", "plus forte baisse du FC d'une année sur l'autre (2014-2025)", var.min(), "%")
+    repere(5, "FC ≤ +10 %", "écart type des variations annuelles du FC", var.std(), "%")
+    # sensibilité du contrôle I6 au seuil de taux de charge
+    e = charger_eco2mix()
+    e["annee"] = e["local"].dt.year
+    e = e[e["annee"].between(2020, 2025)]
+    parc = t["parc_service_mw"]
+    for seuil in (2, 5, 10, 20):
+        f = e[(e["tch_solaire"] > seuil) & (e["solaire"] > 0)].copy()
+        f["p"] = f["solaire"] / (f["tch_solaire"] / 100)
+        pm = f.groupby(["annee", f["local"].dt.month])["p"].median().groupby("annee").mean()
+        ecart = 100 * (parc.loc[pm.index] / pm - 1)
+        repere(5, "taux de charge > 5 % (I6)", f"écart parc source 3 / puissance éCO2mix en 2024, seuil {seuil} %",
+               ecart.loc[2024], "%")
+        repere(5, "taux de charge > 5 % (I6)", f"écart parc source 3 / puissance éCO2mix en 2020, seuil {seuil} %",
+               ecart.loc[2020], "%")
+
+
+def main() -> None:
+    these1()
+    these2()
+    these3()
+    these4()
+    these5()
+    df = pd.DataFrame(LIGNES)
+    ecrire(df, "justification_seuils.csv")
+    with pd.option_context("display.max_colwidth", 110, "display.width", 200):
+        print(df.to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()

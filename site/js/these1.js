@@ -249,8 +249,8 @@ function htmlAnnee(d, filieres) {
 function lectureBilan(calc, filieres) {
   const imports = calc.filter((d) => d.solde <= 0).map((d) => d.annee);
   if (filieres.length === FILIERES.length) {
-    return "Lecture : la production dépasse la consommation toutes les années sauf 2022, quand l'arrêt de réacteurs " +
-      "nucléaires (corrosion sous contrainte) a fait passer la région en import. Le nucléaire, en bas, atteint " +
+    return "Lecture : la production dépasse la consommation toutes les années sauf 2022, quand la chute du nucléaire " +
+      "(presque moitié moins qu'une année normale, sans fermeture de réacteur) a fait passer la région en import. Le nucléaire, en bas, atteint " +
       "presque à lui seul le trait de consommation.";
   }
   if (imports.length === 0) return "Lecture : même sans ces filières, la production dépasse la consommation toutes les années.";

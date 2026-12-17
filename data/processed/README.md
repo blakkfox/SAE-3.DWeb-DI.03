@@ -49,6 +49,7 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 | `these5_mois.csv` | 1 ligne / mois | 2013-01 → 2025-12 | thèse 5 : facteur de charge mensuel (parc interpolé), écart à la médiane du même mois (2015-2025) |
 | `these5_controle_parc.csv` | 1 ligne / année | 2020 → 2025 | thèse 5 : puissance déduite du taux de charge éCO2mix face au parc de la source 3 |
 | `these5_sensibilite.csv` | 1 ligne / valeur d'un seuil | — | thèse 5 : verdict quand on fait varier un seuil à la fois |
+| `justification_seuils.csv` | 1 ligne / repère | — | thèses 1 à 5 : grandeurs mesurées qui situent chaque seuil de décision (variation ordinaire, bruit de mesure, pente du plateau…), produites par `python3 scripts/justifier_seuils.py` |
 
 Les tables `these1_*` sont produites par `python3 scripts/analyser_these1.py` (après `preparer_donnees.py`) ;
 définitions dans l'en-tête du script et dans [`decisions/these-1.md`](../../decisions/these-1.md).
@@ -129,7 +130,7 @@ Puissance moyenne (MW) par `annee`, `mois`, `heure` (heure locale 0–23) pour l
   dans les EnR (`prod_enr_gwh`, `production_enr_gwh`), ce qui surestime légèrement les renouvelables.
 - Facteur de charge annuel calculé avec le parc **moyen** de l'année (et non plus celui du 31/12, qui sous-estimait
   les filières en forte croissance comme le solaire). Les taux de charge `tch_*` d'éCO2mix (depuis 2020) peuvent servir de contrôle.
-- 2022 : chute du nucléaire (arrêts pour corrosion sous contrainte) → région importatrice cette année-là.
+- 2022 : chute du nucléaire à parc constant (arrêts de réacteurs ; la cause, corrosion sous contrainte, n'est pas dans les données et doit être sourcée) → région importatrice cette année-là.
 - Température : la moyenne des départements n'est pas pondérée par la population (choix à valider, voir D-02) ;
   elle est en moyenne 0,24 °C plus basse que l'ancienne série régionale de Weathernews.
 - 2026 incomplète (jusqu'au 31/08) et données « consolidées » (non définitives).

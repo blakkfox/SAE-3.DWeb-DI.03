@@ -1,0 +1,41 @@
+these,seuil,grandeur,valeur,unite
+1,la plupart des années,nombre d'années de la période,13,années
+1,la plupart des années,majorité stricte,7,années
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2013 sans EnR,176.53,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2015 sans EnR,143.684,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2016 sans EnR,52.1651,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2020 sans EnR,172.316,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2021 sans EnR,406.418,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2022 sans EnR,1195.48,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2023 sans EnR,197.853,%
+1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2024 sans EnR,95.8046,%
+1,bioénergies à 50 % (sensibilité),années « sans EnR » en import qui le restent même si toutes les bioénergies étaient non renouvelables,6,années
+2,"S = 1,25",rapport hiver le plus consommateur / hiver le moins consommateur (2013-2025),1.1281,
+2,"S = 1,25",rapport été le plus consommateur / été le moins consommateur (2013-2025),1.0442,
+2,"S = 1,25","rapport printemps / automne (le plus grand des deux), maximum 2013-2025",1.1374,
+2,"marge 0,10",écart type du rapport hiver / été (I1) d'une année à l'autre,0.0675,
+2,"marge 0,10",plus grande variation de I1 entre deux années consécutives,0.1822,
+3,g ≥ 1 %/°C,"pente du plateau (15.5-20.5 °C), sans chauffage ni climatisation",-0.1688,%/°C
+3,"|ρ| ≥ 0,70",corrélation de rang sur le plateau (aucun lien attendu),-0.0085,
+3,"|ρ| ≥ 0,70","corrélation de rang sous T*, à l'intérieur d'un même mois",-0.8376,
+3,chaleur ≤ g / 3,consommation due à la chaleur ÷ consommation due au froid (2018-2025),3.9778,%
+3,chaleur ≤ g / 3,consommation due à la chaleur ÷ consommation totale (2018-2025),0.6504,%
+3,50 % des jours,jours sous T* (modèle retenu),58.1793,%
+4,import ≥ 1 %,"plus grand écart annuel solde / échanges mesurés, en % de la consommation",0.1059,%
+4,chute ≥ 25 %,plus forte baisse d'une autre année sous la médiane des 11 autres,12.5183,%
+4,chute ≥ 25 %,plus forte hausse d'une autre année au-dessus de la médiane des 11 autres,14.2596,%
+4,chute ≥ 25 %,écart type de ces écarts,8.7742,%
+4,contexte « sécheresse »,rang de l'hydraulique 2022 (1 = plus basse des 13 années),3,
+4,contexte « sécheresse »,hydraulique 2022 face à la médiane des 12 autres années,-21.1776,%
+5,production ×2,FC le plus haut ÷ FC le plus bas (2015-2025) : ce que le soleil seul peut faire,1.2338,
+5,FC ≤ +10 %,plus forte hausse du FC d'une année sur l'autre (2014-2025),8.604,%
+5,FC ≤ +10 %,plus forte baisse du FC d'une année sur l'autre (2014-2025),-12.802,%
+5,FC ≤ +10 %,écart type des variations annuelles du FC,6.4967,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2024, seuil 2 %",10.9101,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2020, seuil 2 %",0.1006,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2024, seuil 5 %",10.9099,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2020, seuil 5 %",0.1006,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2024, seuil 10 %",10.91,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2020, seuil 10 %",0.1005,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2024, seuil 20 %",10.9101,%
+5,taux de charge > 5 % (I6),"écart parc source 3 / puissance éCO2mix en 2020, seuil 20 %",0.1006,%

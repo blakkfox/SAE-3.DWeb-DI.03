@@ -219,6 +219,25 @@ peu (67 %).
   **hors règle de verdict**, puisqu'elle a été ajoutée après avoir vu les résultats. Elle ne change pas le verdict au
   seuil de 2/3.
 
+## Justification des seuils par nos données (ajoutée après calcul)
+
+Relecture du 2026-12-17 (`python3 scripts/justifier_seuils.py` → `data/processed/justification_seuils.csv`). **Aucun
+seuil n'est changé.**
+
+- **Import ≥ 1 % de la consommation.** Déjà appuyé sur une mesure : l'écart entre le solde (production −
+  consommation) et les échanges mesurés ne dépasse pas **0,11 %** de la consommation ; le seuil vaut environ dix fois
+  ce bruit.
+- **Chute ≥ 25 % sous la médiane.** Repère : chacune des 12 autres années, comparée à la médiane des 11 autres, s'en
+  écarte de **−12,5 % à +14,3 %** (écart type 8,8 %). Le seuil vaut donc environ **deux fois le plus grand écart
+  ordinaire** (près de trois écarts types). Le seuil « réfutée » (moins de 10 %) est, lui, à l'intérieur de la variation
+  ordinaire.
+- **Part du nucléaire ≥ 2/3.** Repère logique plutôt que mesuré : si le nucléaire explique au moins 2/3 de l'écart,
+  toutes les autres causes réunies en expliquent au plus 1/3, c'est-à-dire que le nucléaire pèse **au moins deux fois
+  plus que tout le reste**. C'est le sens retenu pour « cause principale » (même seuil dans la thèse 5).
+- **« Sécheresse » de 2022.** Nos données ne contiennent pas de mesure de pluie. Ce qu'elles montrent : l'hydraulique de
+  2022 est **21 % sous la médiane** des 12 autres années, **3e plus basse sur 13**. Le site donne désormais ce chiffre ;
+  le mot « sécheresse » reste un contexte extérieur.
+
 ## Entrées
 
 ### T4-01 — 2026-12-16 14:30 — Énoncé, référence « année normale » et seuils
@@ -278,3 +297,12 @@ peu (67 %).
 - **Alternatives écartées :** *nuancée, parce que la crise ne suit pas l'année civile* : écartée, la thèse porte sur
   l'année 2022 et elle y est vraie 11 mois sur 12 ; le débordement est une précision du récit.
 - **Raison :** suivre la règle écrite en T4-01.
+
+### T4-06 — 2026-12-17 16:00 — Justification des seuils par nos données
+
+- **Décision :** justifier le seuil de chute (25 %) par la variation ordinaire du nucléaire (au plus 14 % d'écart à la
+  médiane), le seuil de 2/3 par sa lecture « au moins deux fois plus que tout le reste », et appuyer le mot
+  « sécheresse » sur la baisse mesurée de l'hydraulique (−21 %, 3e plus basse). Seuils et verdict inchangés.
+- **Alternatives écartées :** *ajouter une source météo pour la sécheresse* : écarté, hors du paquet de sources ; la
+  baisse de l'hydraulique suffit pour le raisonnement.
+- **Raison :** chaque seuil est comparé à une grandeur mesurée ou à une définition explicite.

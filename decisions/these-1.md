@@ -99,7 +99,8 @@ Calculs : `python3 scripts/analyser_these1.py` → `data/processed/these1_*.csv`
 | 2025 | +17,7 | +0,6 | −23,7 | 41 % | 100 % |
 
 - **C1 — export : vrai.** La région exporte 12 années sur 13 (de 5 à 18 TWh par an). Seule exception : 2022, où elle
-  importe 6,3 TWh à cause de la chute du nucléaire (arrêts pour corrosion sous contrainte), alors que les EnR, elles,
+  importe 6,3 TWh à cause de la chute du nucléaire (parc inchangé, donc des arrêts de réacteurs ; leur
+  cause, la corrosion sous contrainte, est un contexte extérieur à nos données, à sourcer : voir T1-06), alors que les EnR, elles,
   étaient au niveau habituel.
 - **C2 — les EnR suffisent-elles ? Non.** Elles couvrent 16 % (2013) à 41 % (2025) de la consommation. Au pas de 30 min,
   elles ne la couvrent jamais avant 2023, puis 0,2 % à 1,9 % du temps (2023-2025).
@@ -139,6 +140,24 @@ au lieu de le comparer à la *consommation* (souvent un peu moins de 100 %). Le 
 
 - **T1-05** : la règle de verdict de la section 1 ne prévoyait pas le cas où **les deux filières sont nécessaires**.
   Appliquée à la lettre, C3 donnerait « confirmée » ; le verdict proposé est « nuancée » pour tenir compte de C2 et C4.
+
+## Justification des seuils par nos données (ajoutée après calcul)
+
+Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grandeur mesurée dans nos données
+(`python3 scripts/justifier_seuils.py` → `data/processed/justification_seuils.csv`). **Aucun seuil n'est changé.**
+
+- **« La plupart des années » (règle de verdict, C3)** : non chiffré dans la règle. Lecture retenue : majorité stricte,
+  soit **au moins 7 années sur 13**. Observé : 8 années sur 13 d'import sans EnR.
+- **Bioénergies comptées à moitié (sensibilité)** : le chiffre de 50 % n'a pas de source dans nos données (éCO2mix ne
+  sépare pas les déchets) ; c'est une borne d'essai. On a donc calculé, pour chaque année d'import « sans EnR », quelle
+  part des bioénergies il faudrait compter comme non renouvelable pour que l'année repasse à l'export : **2016 dès
+  52 %**, **2024 à 96 %**, toutes les autres au-delà de 100 % (impossible). Donc : jusqu'à 52 %, 8 années sur 13 ; de
+  52 à 96 %, 7 sur 13 ; seulement si presque toutes les bioénergies étaient non renouvelables, 6 sur 13 (plus « la
+  plupart »). Le biogaz et la biomasse étant renouvelables par nature, ce dernier cas est irréaliste : la conclusion
+  « nécessaires la plupart des années » ne dépend pas du choix de 50 %.
+- **Cause de la chute du nucléaire en 2022 (« corrosion sous contrainte »)** : ce n'est pas un résultat de nos
+  données, qui ne donnent que la production. La mention est retirée de la phrase de lecture de la figure 1.1 ; elle ne
+  pourra revenir qu'avec une source officielle (ASN, EDF), comme le prévoit le journal de la thèse 4.
 
 ## Entrées
 
@@ -193,3 +212,12 @@ au lieu de le comparer à la *consommation* (souvent un peu moins de 100 %). Le 
   - *Réfutée* : écartée, car la région importerait la plupart des années sans les EnR.
 - **Raison :** la règle écrite en T1-01 était incomplète (elle ne traitait pas le cas où chaque filière est nécessaire
   et aucune ne suffit) ; ce changement est signalé dans « Modifications du plan » plutôt que caché.
+
+### T1-06 — 2026-12-17 16:00 — Justification des seuils par nos données
+
+- **Décision :** chiffrer « la plupart des années » (au moins 7 sur 13), situer la sensibilité des bioénergies par le
+  point de bascule de chaque année, et retirer du site la cause « corrosion sous contrainte », non mesurée par nos
+  sources. Seuils et verdict inchangés.
+- **Alternatives écartées :** *chercher une source sur la part non renouvelable des bioénergies* : inutile, le point de
+  bascule montre que le verdict ne dépend pas de cette part ; *changer la règle* : écarté, elle est déjà écrite.
+- **Raison :** aucun chiffre du récit ne doit reposer sur une convention sans repère ni sur un fait extérieur non sourcé.

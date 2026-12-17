@@ -187,6 +187,26 @@ l'hiver, l'été restant stable à ± 2 %.
   indicateur une seule année suffit à contredire. Le verdict proposé est « confirmée » en s'appuyant sur l'indicateur
   principal ; la lecture stricte (« nuancée ») est donnée à côté, pour que l'équipe tranche.
 
+## Justification des seuils par nos données (ajoutée après calcul)
+
+Relecture du 2026-12-17 (`python3 scripts/justifier_seuils.py` → `data/processed/justification_seuils.csv`). **Aucun
+seuil n'est changé.**
+
+- **S = 1,25.** La justification d'origine (« un écart qu'un lecteur perçoit sans calcul ») ne s'appuyait sur aucune
+  mesure. Repère tiré des données : l'écart qu'on observe **sans** opposer hiver et été. Entre l'hiver le plus
+  consommateur et le moins consommateur de 2013-2025, le rapport est de **1,13** ; entre deux étés, **1,04** ; entre
+  printemps et automne d'une même année, **1,14** au plus. Un écart de 13-14 % peut donc venir d'une simple différence
+  d'année ou d'intersaison ; **1,25 est presque le double** de cet écart « ordinaire ». « Nettement » veut dire : au-delà
+  de ce que produisent les différences ordinaires.
+- **Marge 0,10** (pour « confirmée »). Repère : l'écart type du rapport hiver / été d'une année à l'autre est de
+  **0,07** ; la marge vaut donc environ 1,5 écart type, ce qui protège contre une année ordinaire, mais pas contre la plus
+  forte variation observée entre deux années consécutives (**0,18**). Observé : marge de 0,16.
+- **Site corrigé :** la conclusion disait que le verdict ne changeait pas « entre +15 % et +35 % ». D'après
+  `these2_sensibilite_seuil.csv`, avec la marge de la règle, le verdict reste « confirmée » **jusqu'à +31 %** et devient
+  « nuancée » dès +32 % (13 années restent au-dessus du seuil jusqu'à +41 %, mais sans la marge). Le texte est corrigé.
+- **Hypothèse non mesurée (déjà signalée) :** le lien entre l'hiver 2022-2023 et la crise de l'énergie (prix, sobriété)
+  reste une hypothèse, nos sources ne le prouvent pas.
+
 ## Entrées
 
 ### T2-01 — 2026-12-12 22:30 — Énoncé, saisons et seuil
@@ -238,3 +258,12 @@ l'hiver, l'été restant stable à ± 2 %.
     la table de sensibilité montre tous les seuils à la place.
 - **Raison :** la règle écrite en T2-01 ne précisait pas le poids des indicateurs secondaires ; le choix est signalé
   dans « Modifications du plan » plutôt que caché.
+
+### T2-05 — 2026-12-17 16:00 — Justification des seuils par nos données
+
+- **Décision :** justifier S = 1,25 par l'écart observé entre deux saisons comparables (1,13-1,14 au plus) et la marge de
+  0,10 par la variation du rapport d'une année à l'autre (écart type 0,07) ; corriger la conclusion du site (+31 % au
+  lieu de +35 %). Seuils et verdict inchangés.
+- **Alternatives écartées :** *déduire le seuil d'un test statistique* : déjà écarté en T2-01 ; *changer S après coup* :
+  écarté.
+- **Raison :** remplacer un argument de perception par un repère mesuré, et aligner le texte du site sur la règle.

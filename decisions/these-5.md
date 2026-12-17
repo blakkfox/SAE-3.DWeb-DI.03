@@ -150,7 +150,7 @@ bissextiles ne dépasse pas 0,3 %. Sans aucun panneau ajouté (parc de 2015), la
 l'autre. Le parc est le premier facteur **chaque année**. FC de 2015 à 2025 entre 13,0 % (2024) et 16,0 % (2019),
 médiane 14,9 % ; avec ce FC médian, l'effet de l'ensoleillement de l'année reste sous 0,25 TWh jusqu'en 2023, puis
 −0,88 TWh en 2024 et −0,65 TWh en 2025. Pour toutes les paires d'années séparées d'au moins 3 ans, la part du parc
-est d'au moins 81 % ; la plus faible de toutes les paires est 66 % (2017 → 2018, été 2018 très ensoleillé).
+est d'au moins 81 % ; la plus faible de toutes les paires est 66 % (2017 → 2018, été 2018 au facteur de charge élevé).
 
 **I5 — mois par mois** (`these5_mois.csv`) : pas de tendance à la hausse du FC ; moyenne d'avril à septembre de
 l'écart à la normale du mois : 2018 +11,5 %, 2019 +8,5 %, 2020 +5,6 %, 2015-2017 et 2021-2023 entre −3 et +2 %,
@@ -181,7 +181,8 @@ le parc explique plus que toute la hausse. L'ensoleillement apparent n'a pas aid
 2025, ce qui a freiné la hausse sans l'arrêter.
 
 **Verdict proposé : confirmée**, avec une précision : la baisse du FC des années récentes vient en partie de la façon
-de compter le parc (révision pour l'autoconsommation, visible dans I6), en partie de la météo (été 2024 pluvieux) ;
+de compter le parc (révision pour l'autoconsommation, visible dans I6), en partie d'étés 2024 et 2025 au facteur de charge bas
+(la météo en est l'explication probable, mais nos sources ne la mesurent pas : voir T5-05) ;
 d'autres causes possibles (autoconsommation non vue par le réseau, limitation de production lors des prix négatifs)
 ne sont pas mesurables avec nos sources. **À valider par l'équipe** (T5-04).
 
@@ -195,6 +196,24 @@ seule à montrer un FC en hausse (+5,8 %), parce que les toutes premières anné
 
 - Aucune modification des critères ni des seuils. Le site ajoute le choix libre des années de départ et d'arrivée
   (figure 5.1), à titre d'exploration : le verdict reste celui des cinq variantes prévues.
+
+## Justification des seuils par nos données (ajoutée après calcul)
+
+Relecture du 2026-12-17 (`python3 scripts/justifier_seuils.py` → `data/processed/justification_seuils.csv`). **Aucun
+seuil n'est changé.**
+
+- **Production au moins doublée (« fortement »).** Repère : de 2015 à 2025, le facteur de charge (soleil et rendement)
+  de la meilleure année n'est que **1,23 fois** celui de la plus mauvaise. Le soleil seul n'a donc jamais pu faire
+  varier la production de plus d'environ 23 % ; un doublement est bien au-delà de ce que la météo peut produire.
+- **Part du parc ≥ 2/3.** Même lecture que la thèse 4 : le parc pèse au moins deux fois plus que tout le reste.
+- **FC de fin pas plus de 10 % au-dessus du début.** La justification d'origine (« de l'ordre de l'écart entre deux
+  années ordinaires ») est vérifiée : d'une année à l'autre, le FC varie de **−12,8 % à +8,6 %** (écart type 6,5 %) ;
+  +10 % dépasse la plus forte hausse observée en un an.
+- **Taux de charge > 5 % (contrôle I6).** Seuil technique, testé à 2, 5, 10 et 20 % : l'écart entre le parc de la
+  source 3 et la puissance d'éCO2mix ne change pas (0,1 % en 2020, 10,9 % en 2024). Le choix est sans effet.
+- **« Été 2024 pluvieux », « été 2018 très ensoleillé ».** Nos sources n'ont **aucune mesure de pluie ni
+  d'ensoleillement** : ce que l'on mesure, c'est le facteur de charge (ensoleillement *apparent*). Les formulations du
+  journal et du site sont ramenées à cette mesure.
 
 ## Entrées
 
@@ -249,3 +268,11 @@ seule à montrer un FC en hausse (+5,8 %), parce que les toutes premières anné
   ensoleillement », et une baisse le confirme ; *nuancée, parce que la part du parc dépasse 100 %* : écartée, cela veut
   dire que le parc explique plus que toute la hausse.
 - **Raison :** suivre la règle écrite en T5-01.
+
+### T5-05 — 2026-12-17 16:00 — Justification des seuils par nos données
+
+- **Décision :** justifier le doublement par l'amplitude maximale du facteur de charge (×1,23), vérifier le seuil de
+  +10 % par les variations annuelles du FC (+8,6 % au plus), montrer que le seuil de taux de charge d'I6 est sans
+  effet, et retirer « pluvieux » et « très ensoleillé », non mesurés. Seuils et verdict inchangés.
+- **Alternatives écartées :** *ajouter une source d'ensoleillement* : écarté en T5-01 (hors du paquet).
+- **Raison :** ne pas présenter comme mesuré un fait météorologique que nos données ne contiennent pas.

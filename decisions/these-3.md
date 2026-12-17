@@ -212,6 +212,31 @@ la saison plutôt que du froid lui-même.
   ensemble ; le fait qu'il soit dépassé en 2024 et 2025 prises seules n'était pas prévu par la règle : il est signalé
   comme réserve plutôt que de changer le verdict après coup.
 
+## Justification des seuils par nos données (ajoutée après calcul)
+
+Relecture du 2026-12-17 (`python3 scripts/justifier_seuils.py` → `data/processed/justification_seuils.csv`). **Aucun
+seuil n'est changé.**
+
+- **|ρ| ≥ 0,70 (lien « fort »).** Convention de lecture courante : 0,70 à 0,89 = corrélation « forte », 0,10 à 0,39 =
+  « faible » (Schober, Boer et Schwarte, 2018) ; notre seuil « réfutée » (0,30) est dans la zone faible. Repère dans nos
+  données : sur le plateau (15,5 à 20,5 °C), où ni chauffage ni climatisation ne jouent, ρ = **−0,01** (aucun lien) ;
+  sous T\*, ρ = −0,89, et encore **−0,84 à l'intérieur d'un même mois**. Le seuil sépare donc nettement « pas de lien »
+  de ce qu'on observe.
+- **g ≥ 1 %/°C (pente « nette »).** Repère : la pente du plateau, sans chauffage, est de **−0,17 %/°C**. Le seuil
+  vaut environ six fois cette pente « nulle » ; c'est une borne basse (observé : 5 %/°C).
+- **50 % des jours sous T\*.** Pas de repère mesurable : c'est la définition de « la majorité de l'année ». Le
+  verdict est testé de 30 à 90 % (section 6).
+- **Pente de chaleur ≤ g / 3.** **Convention sans repère dans nos sources** : rien ne dit à partir de quand une remontée
+  estivale est « marquée ». Lecture en énergie, pour en mesurer la portée : sur 2018-2025, la consommation due à la
+  chaleur vaut **4 %** de celle due au froid, soit **0,65 %** de la consommation totale. La réserve de l'été (rapport
+  au-dessus de 1/3 en 2024-2025) porte donc sur une pente, pas sur une quantité d'énergie importante.
+- **Interprétations non mesurées :** « climatisation » pour la remontée estivale, et « nuits plus longues, éclairage,
+  calendrier » pour le quart de la pente attribué à la saison, sont des **hypothèses** : nos sources ne détaillent pas
+  les usages de l'électricité. Le récit les présente comme des explications probables.
+
+Référence : Schober, P., Boer, C., & Schwarte, L. A. (2018). Correlation coefficients: Appropriate use and
+interpretation. *Anesthesia & Analgesia, 126*(5), 1763-1768. https://doi.org/10.1213/ANE.0000000000002864
+
 ## Entrées
 
 ### T3-01 — 2026-12-15 10:30 — Énoncé, modèle en coude et seuils
@@ -268,3 +293,12 @@ la saison plutôt que du froid lui-même.
   - *Appliquer C5 année par année* : écartée, ce serait changer la règle après avoir vu les résultats ; montré à côté.
 - **Raison :** suivre la règle écrite en T3-01 et rendre visibles les deux points où le verdict est le plus fragile
   (étendue de 58 % pour un seuil de 50 %, rapport chaleur / froid de 0,29 pour une limite de 0,33).
+
+### T3-05 — 2026-12-17 16:00 — Justification des seuils par nos données
+
+- **Décision :** situer |ρ| ≥ 0,70 et g ≥ 1 %/°C par rapport au plateau sans chauffage (ρ = −0,01 ; pente −0,17 %/°C),
+  citer une convention publiée pour l'échelle des corrélations, reconnaître que le seuil g / 3 est une convention et en
+  donner la portée en énergie (4 % de l'énergie due au froid). Seuils et verdict inchangés.
+- **Alternatives écartées :** *changer g / 3 pour une limite « mieux justifiée »* : écarté, ce serait changer la règle
+  après calcul.
+- **Raison :** distinguer ce qui est mesuré, ce qui est une convention, et ce qui est une hypothèse.

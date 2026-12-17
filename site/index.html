@@ -110,7 +110,9 @@
       <p>
         «&nbsp;Plus&nbsp;», c'est facile à vérifier. «&nbsp;Nettement&nbsp;», il faut le chiffrer&nbsp;: nous avons fixé,
         avant tout calcul, qu'un hiver consommant au moins <strong>un quart de plus</strong> que l'été
-        (au moins +25&nbsp;%) compte comme «&nbsp;nettement plus&nbsp;». Ce seuil est une convention&nbsp;: à vous de le déplacer.
+        (au moins +25&nbsp;%) compte comme «&nbsp;nettement plus&nbsp;». Pourquoi +25&nbsp;%&nbsp;? Sans opposer hiver et été, la consommation varie déjà jusqu'à 13-14&nbsp;% (d'un hiver à
+        l'autre, ou entre printemps et automne)&nbsp;: «&nbsp;nettement&nbsp;» doit aller au-delà, et +25&nbsp;% en est presque le double.
+        Ce seuil reste une convention&nbsp;: à vous de le déplacer.
       </p>
 
       <!-- Figure 2.1 : Plot, saisonnalité -->
@@ -188,7 +190,7 @@
 
       <p class="conclusion">
         <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années.
-        Le verdict ne change pas si l'on place le seuil entre +15&nbsp;% et +35&nbsp;%&nbsp;; il devient défavorable si l'on exige
+        Le verdict reste «&nbsp;confirmée&nbsp;» pour tout seuil jusqu'à +31&nbsp;% (avec la marge de notre règle)&nbsp;; il devient défavorable si l'on exige
         «&nbsp;moitié plus&nbsp;» (+50&nbsp;%). Réserve&nbsp;: en comparant les 6 mois froids aux 6 mois chauds, l'écart
         tombe à +24&nbsp;% en 2022.
       </p>
@@ -284,7 +286,7 @@
         elle a même importé 6,3&nbsp;TWh, 15&nbsp;% de ce qu'elle a consommé. Cette année-là, ses centrales nucléaires
         (Blayais et Civaux) n'ont produit que 21,9&nbsp;TWh, contre 41,7&nbsp;TWh une année ordinaire, alors
         qu'<strong>aucun réacteur n'a fermé</strong>&nbsp;: le parc est resté à 6&nbsp;630&nbsp;MW. Mais 2022 est aussi
-        l'année d'une grande sécheresse et d'une baisse de la consommation. Est-ce vraiment le nucléaire qui a fait
+        l'année d'une sécheresse (l'hydraulique y est 21&nbsp;% sous une année normale) et d'une baisse de la consommation. Est-ce vraiment le nucléaire qui a fait
         basculer la région&nbsp;? Nous avons comparé 2022 à une année «&nbsp;normale&nbsp;», filière par filière.
       </p>
 
@@ -377,7 +379,7 @@
           <div class="panneau-verdict" data-role="panneau"></div>
         </div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: de 2015 à 2025, la production solaire est multipliée par <strong>4,1</strong>. Le parc en service est multiplié par 4,5, et le facteur de charge baisse de 9&nbsp;%&nbsp;: le parc explique donc <strong>plus que toute</strong> la hausse (107&nbsp;%), le facteur de charge en retire un peu (−7&nbsp;%). Essayez d'autres années&nbsp;: dès qu'elles sont séparées d'au moins trois ans, la part du parc ne descend jamais sous 80&nbsp;%. Elle ne s'en approche que d'une année à la suivante, quand un été très ensoleillé (2018) suit un été ordinaire.</p>
+          <p class="lecture">Lecture&nbsp;: de 2015 à 2025, la production solaire est multipliée par <strong>4,1</strong>. Le parc en service est multiplié par 4,5, et le facteur de charge baisse de 9&nbsp;%&nbsp;: le parc explique donc <strong>plus que toute</strong> la hausse (107&nbsp;%), le facteur de charge en retire un peu (−7&nbsp;%). Essayez d'autres années&nbsp;: dès qu'elles sont séparées d'au moins trois ans, la part du parc ne descend jamais sous 80&nbsp;%. Elle ne s'en approche que d'une année à la suivante, quand un été au fort ensoleillement apparent (2018) suit un été ordinaire.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (production, sommes des demi-heures) et parc régional annuel de production par filière (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these5.py</code>). Parc en service = moyenne du parc au 31&nbsp;décembre de l'année précédente et de l'année. Facteur de charge = production ÷ (parc en service × heures de l'année). Part du parc = ln(rapport des parcs) ÷ ln(rapport des productions).</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
@@ -389,7 +391,7 @@
         <p class="figure-sous-titre">Production solaire annuelle, en TWh. Barres&nbsp;: production réelle. Trait noir&nbsp;: ce qu'aurait produit le parc de l'année avec un ensoleillement apparent ordinaire (facteur de charge médian 2015-2025, 14,9&nbsp;%).</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: le trait suit la montée du parc, et les barres restent collées à lui. L'écart, l'effet de l'ensoleillement de l'année, ne dépasse jamais 0,25&nbsp;TWh jusqu'en 2023. En 2024, année pluvieuse, la région produit <strong>0,9&nbsp;TWh de moins</strong> que son parc ne l'aurait permis (−13&nbsp;%)&nbsp;: la production ne gagne alors que 5&nbsp;%, alors que le parc a grandi de 20&nbsp;%. En 2025, elle bondit de 29&nbsp;%.</p>
+          <p class="lecture">Lecture&nbsp;: le trait suit la montée du parc, et les barres restent collées à lui. L'écart, l'effet de l'ensoleillement de l'année, ne dépasse jamais 0,25&nbsp;TWh jusqu'en 2023. En 2024, année au facteur de charge le plus bas de la série, la région produit <strong>0,9&nbsp;TWh de moins</strong> que son parc ne l'aurait permis (−13&nbsp;%)&nbsp;: la production ne gagne alors que 5&nbsp;%, alors que le parc a grandi de 20&nbsp;%. En 2025, elle bondit de 29&nbsp;%.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional et parc régional annuel (ODRÉ)&nbsp;; calculs de l'équipe. Contrôle&nbsp;: depuis 2020, éCO2mix donne aussi un taux de charge, d'où l'on déduit la puissance que RTE utilise lui-même&nbsp;; elle est plus basse que le parc publié, surtout en 2024 (−10&nbsp;%, l'année où le parc a été révisé pour l'autoconsommation). Avec elle, le creux de 2024 est moins profond, et la conclusion est la même (part du parc de 2020 à 2025&nbsp;: 112&nbsp;% au lieu de 116&nbsp;%). Axe à partir de zéro.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
