@@ -241,6 +241,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_*.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-3.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'acceptation d'un changement de règle après calcul et la plage de bascules désormais « confirmée » (14 à 19 °C).
 
+### 2026-12-17 — Audit des cinq thèses
+
+- **Demande :** « fait un audit de nos thèses et dis moi ce qui ne va pas ».
+- **Ce que l'IA a fait :** relecture critique des cinq journaux de décisions, du bilan de prédiction et des textes du site ; relance complète des scripts (`preparer_donnees.py`, `analyser_these1.py` à `analyser_these5.py`, `justifier_seuils.py`, `copier_donnees_site.py`) pour vérifier que les tables du dépôt sont reproduites à l'identique (c'est le cas). Liste des problèmes rendue dans la conversation, sans modification des thèses : énoncés des thèses 2 à 5 jamais validés, règles de verdict réinterprétées après calcul (thèses 1, 2, 3), critère de la remontée estivale de la thèse 3 (proposé par l'IA en T3-06) qui compare un effet moyen au bruit d'un jour isolé, contrefactuels « sans filière » de la thèse 1 statiques et lecture « le nucléaire couvre, les EnR font l'excédent » qui reprend l'ordre de mérite écarté en T1-01, chevauchements entre thèses (1 et 4, 2 et 3), affirmations présentées comme faits sur le site (« climatisation », « sécheresse », « au-dessus de 80 % » face au test à 67 %), aucun verdict « réfutée », bilan de prédiction incomplet.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, qui décide quels points corriger.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
