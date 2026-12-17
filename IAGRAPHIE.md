@@ -269,6 +269,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `site/data/these2_saisons.csv`, `site/data/these2_sensibilite_seuil.csv`, `site/index.html`, `site/js/these2.js`, `decisions/these-2.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le passage du verdict de « confirmée » à « nuancée ».
 
+### 2026-12-17 — Verdicts gardés et justifiés par les données (thèses 1 et 2)
+
+- **Demande :** « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier nickel ».
+- **Ce que l'IA a fait :** retour au verdict « confirmée » pour la thèse 2 (le passage à « nuancée » de T2-06 est annulé ; le calcul de I3 sur juin-mai et l'intervalle de la tendance sont gardés). Justification chiffrée des deux verdicts qui s'écartaient de la lecture stricte de leur règle. Thèse 2 : intervalles à 95 % de I1 et I2 par bootstrap de semaines entières (I1 au-dessus de 1,31 chaque année même au bas de son intervalle ; I2 2022 = 1,238, intervalle 1,13 à 1,34, non distinguable du seuil) et position des mois d'intersaison entre l'été et l'hiver (octobre à 0,10, donc presque estival, rangé en « hiver » par les semestres). Thèse 1 : le manque « sans EnR » des 7 années d'import hors 2022 (0,7 à 6,3 TWh) tient chaque fois dans la production nucléaire supplémentaire que le même parc a réellement atteinte en 2019 (14 à 59 % de cette marge) ; à l'inverse, remplacer le nucléaire demanderait de multiplier les EnR au moins par 2,4. Entrées T1-08 et T2-07, sections de justification des journaux, textes du site, bilan de prédiction. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these2.py`, `scripts/justifier_seuils.py`, `data/processed/these2_saisons.csv`, `data/processed/justification_seuils.csv`, `site/data/these2_saisons.csv`, `site/index.html`, `site/js/these2.js`, `decisions/these-1.md`, `decisions/these-2.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** verdicts choisis par l'équipe ; relecture des justifications, en particulier le choix de 2019 comme plafond observé du nucléaire.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

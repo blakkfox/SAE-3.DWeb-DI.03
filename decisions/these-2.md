@@ -1,7 +1,7 @@
 # Thèse 2 — La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été
 
-Statut : en revue (verdict proposé : nuancée au seuil 1,25, de très peu, selon la règle écrite avant calcul ; « confirmée »
-avec le seul indicateur principal ; T2-06 ; à valider par l'équipe)
+Statut : en revue (verdict : confirmée au seuil 1,25, avec une réserve sur le découpage en semestres ; validé par
+l'équipe en T2-07 et justifié par les données ; énoncé et seuil encore à confirmer)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -176,10 +176,11 @@ tout seuil raisonnable de « nettement » (jusqu'à +30 % environ) ; il ne le se
 « moitié plus ». Le découpage en semestres le fragilise une année (2022). L'écart semble se resserrer, mais sur 13
 années cette baisse n'est pas établie (T2-06).
 
-**Verdict proposé : nuancée** (règle de la section 1 appliquée telle qu'écrite, T2-06) : C1 et C2 sont vrais tous les
-ans, mais C3 ne l'est pas : avec des semestres, l'écart passe juste sous le seuil en 2022 (1,238 pour 1,25). C'est
-« nuancée » de très peu ; avec le seul indicateur principal (I1), le verdict serait « confirmée » jusqu'à un seuil de
-1,31. **À valider par l'équipe.**
+**Verdict : confirmée** (au seuil 1,25 retenu avant calcul), avec une réserve : avec des semestres au lieu des saisons
+météorologiques, l'écart passe juste sous le seuil en 2022 (1,238). Ce point ne contredit pas C2, d'après les données
+(T2-07) : I2 de 2022 n'est pas distinguable du seuil (intervalle 1,13 à 1,34), alors que I1 reste au-dessus de 1,31
+chaque année même au bas de son intervalle ; et le découpage en semestres range octobre, mois de consommation
+presque estivale, dans l'« hiver ». **Validé par l'équipe** (T2-07).
 
 **Pronostic vs résultat :** pronostic « confirmée » (85 %), rapport attendu entre 1,4 et 1,6, thèse valide chaque année
 jusqu'à 1,4 environ : **conforme** pour l'indicateur principal (1,41 à 1,60, valide chaque année jusqu'à 1,41). Pas
@@ -188,10 +189,12 @@ l'hiver, l'été restant stable à ± 2 %.
 
 ## Modifications du plan
 
-- **T2-04** *(annulée en T2-06)* : la règle de la section 1 demandait que I2, I3 et I4 « ne contredisent pas » C2, sans dire si un écart d'un
+- **T2-04** : la règle de la section 1 demandait que I2, I3 et I4 « ne contredisent pas » C2, sans dire si un écart d'un
   indicateur une seule année suffit à contredire. Le verdict proposé est « confirmée » en s'appuyant sur l'indicateur
-  principal ; la lecture stricte (« nuancée ») est donnée à côté, pour que l'équipe tranche.
-- **T2-06** : le verdict proposé revient à la règle telle qu'écrite (« nuancée ») ; I3 est recalculé sur les douze mois
+  principal ; la lecture stricte (« nuancée ») est donnée à côté, pour que l'équipe tranche. L'équipe a tranché pour « confirmée »
+  (T2-07), justifié par les intervalles de I1 et I2 et par la position des mois d'intersaison.
+- **T2-06** : le verdict proposé revient à la règle telle qu'écrite (« nuancée »), *point annulé par l'équipe en
+  T2-07* ; I3 est recalculé sur les douze mois
   de juin à mai, pour correspondre au couple été / hiver ; la tendance (C5) reçoit un intervalle à 95 %.
 
 ## Justification des seuils par nos données (ajoutée après calcul)
@@ -251,7 +254,7 @@ seuil n'est changé.**
   journalière d'`eco2mix_journalier.csv` en est déjà le maximum.
 - **Raison :** reproductibilité ; tester d'autres seuils sans réécrire le calcul.
 
-### T2-04 — 2026-12-12 22:50 — Verdict proposé : confirmée, avec réserve *(annulée en T2-06)*
+### T2-04 — 2026-12-12 22:50 — Verdict proposé : confirmée, avec réserve *(confirmée par l'équipe en T2-07)*
 
 - **Décision :** proposer « confirmée » au seuil 1,25 : l'indicateur principal dépasse le seuil 13 années sur 13, avec
   une marge de 0,16 (valide chaque année jusqu'à 1,41), et la pointe comme le rapport mois max / min confirment. Signaler
@@ -279,7 +282,7 @@ seuil n'est changé.**
 
 - **Décision :** à la suite de l'audit des thèses, et par cohérence avec le choix de l'équipe pour la thèse 3 (T3-08 :
   suivre la règle fixée avant calcul) :
-  1. **verdict proposé : nuancée.** La règle de T2-01 demande que C3 (I2, I3 et I4 ≥ S tous les ans) « ne contredise
+  1. *(annulé en T2-07 : l'équipe garde « confirmée »)* **verdict proposé : nuancée.** La règle de T2-01 demande que C3 (I2, I3 et I4 ≥ S tous les ans) « ne contredise
      pas » C2. C3 est faux (I2 = 1,238 en 2022) : lu tel qu'il est écrit, il contredit C2. T2-04 avait choisi
      « confirmée » en donnant après coup moins de poids à I2 ; ce choix est annulé. La lecture « confirmée » (I1 seul)
      reste montrée sur le site ;
@@ -298,3 +301,23 @@ seuil n'est changé.**
   dans le résumé interactif de la figure 2.2 ; explication de I3 et conclusion mises à jour.
 - **Raison :** même principe que pour la thèse 3 : la règle écrite avant calcul tranche, et ce qui n'est pas mesuré
   avec assez de précision n'est pas affirmé.
+
+### T2-07 — 2026-12-17 19:30 — Verdict « confirmée » gardé par l'équipe, justifié par les données
+
+- **Décision :** l'équipe garde le verdict « confirmée » (T2-04) ; le point 1 de T2-06 est annulé, ses points 2
+  (I3 sur juin-mai) et 3 (intervalle de la tendance) sont gardés. Pour que « I2 ne contredit pas C2 » ne repose pas
+  sur un jugement, trois mesures sont ajoutées (`scripts/analyser_these2.py`, colonnes `*_ic95_*` de
+  `these2_saisons.csv` ; `scripts/justifier_seuils.py`, lignes « verdict confirmée (C3) ») :
+  1. **intervalle à 95 % de I1 et I2**, par bootstrap de semaines entières (2 000 tirages) : il dit de combien le
+     rapport aurait pu changer si la saison avait compté d'autres semaines du même genre. **I1** : la borne basse ne
+     descend jamais sous **1,31** ; aucune année n'a un intervalle qui contient 1,25. **I2 de 2022** : 1,238, intervalle
+     **1,13 à 1,34**, qui contient 1,25 ; six années sur treize ont un intervalle de I2 qui contient 1,25. L'écart de
+     0,012 sous le seuil est donc indiscernable du hasard des semaines, alors que l'indicateur principal est au-dessus
+     du seuil sans ambiguïté ;
+  2. **position des mois que les semestres ajoutent**, entre le niveau de l'été (0) et celui de l'hiver (1), moyenne
+     2013-2025 : **octobre 0,10** et septembre −0,03 (niveau d'été), avril 0,21, mars 0,61. Le « semestre d'hiver »
+     contient donc octobre, qui consomme comme un mois d'été : I2 ne mesure pas l'« hiver » de l'énoncé ;
+  3. rappel : I3 (1,54 à 1,79) et I4 (1,40 à 1,68) dépassent le seuil chaque année.
+- **Alternatives écartées :** *nuancée* (T2-06) : écartée par l'équipe ; les mesures ci-dessus montrent que le seul
+  écart de C3 n'est pas un résultat distinguable.
+- **Raison :** justifier le verdict par des grandeurs calculées sur nos données plutôt que par un jugement après coup.

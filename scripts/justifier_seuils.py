@@ -57,6 +57,26 @@ def these1() -> None:
     repere(1, "bioénergies à 50 % (sensibilité)",
            "années « sans EnR » en import qui le restent même si toutes les bioénergies étaient non renouvelables",
            int((part > 100).sum()), "années")
+    # verdict « nuancée » (T1-05, T1-08) : le contrefactuel « sans EnR » laisse le nucléaire à son niveau de l'année.
+    # Or le même parc (6 630 MW, inchangé depuis 2013) a déjà produit davantage : son meilleur niveau hors 2022.
+    nuc = b["production_nucleaire_gwh"]
+    nuc_max = nuc.drop(2022).max()
+    repere(1, "verdict nuancée (C3)", f"production nucléaire la plus haute, même parc ({int(nuc.drop(2022).idxmax())})",
+           nuc_max, "GWh")
+    hors22 = imp.drop(2022, errors="ignore")
+    marge = nuc_max - nuc.loc[hors22.index]
+    for a in hors22.index:
+        repere(1, "verdict nuancée (C3)",
+               f"{a} : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus",
+               -hors22.loc[a, "solde_sans_enr_gwh"] / marge.loc[a] * 100, "%")
+    repere(1, "verdict nuancée (C3)",
+           "années d'import « sans EnR » (hors 2022) dont le manque tient dans cette marge du nucléaire",
+           int((-hors22["solde_sans_enr_gwh"] <= marge).sum()), f"années sur {len(hors22)}")
+    # et dans l'autre sens : les EnR ne pourraient pas remplacer le nucléaire
+    sn = 1 - b["solde_sans_nucleaire_gwh"] / b["production_enr_gwh"]
+    repere(1, "verdict nuancée (C2, C4)",
+           "facteur par lequel multiplier la production EnR de l'année pour combler le manque « sans nucléaire », "
+           "minimum 2013-2025", sn.min(), "fois")
 
 
 # --------------------------------------------------------------------------- #
@@ -80,6 +100,25 @@ def these2() -> None:
     repere(2, "marge 0,10", "écart type du rapport hiver / été (I1) d'une année à l'autre", i1.std())
     repere(2, "marge 0,10", "plus grande variation de I1 entre deux années consécutives",
            i1.diff().abs().max())
+    # verdict « confirmée » (T2-04, T2-07) : le seul écart de C3 (semestres, 2022) n'est pas distinguable du seuil,
+    # alors que l'indicateur principal reste au-dessus du seuil même au bas de son intervalle.
+    repere(2, "verdict confirmée (C3)", "I1 : borne basse de l'intervalle à 95 %, minimum 2013-2025",
+           s["rapport_djf_jja_ic95_bas"].min())
+    r22 = s.set_index("couple").loc[2022]
+    repere(2, "verdict confirmée (C3)", "I2 en 2022 (seule valeur sous 1,25)", r22["rapport_semestres"])
+    repere(2, "verdict confirmée (C3)", "I2 en 2022 : borne basse de l'intervalle à 95 %", r22["rapport_semestres_ic95_bas"])
+    repere(2, "verdict confirmée (C3)", "I2 en 2022 : borne haute de l'intervalle à 95 %", r22["rapport_semestres_ic95_haut"])
+    repere(2, "verdict confirmée (C3)", "I2 : années dont l'intervalle contient 1,25",
+           int(((s["rapport_semestres_ic95_bas"] <= 1.25) & (s["rapport_semestres_ic95_haut"] >= 1.25)).sum()), "années")
+    repere(2, "verdict confirmée (C3)", "I1 : années dont l'intervalle contient 1,25",
+           int(((s["rapport_djf_jja_ic95_bas"] <= 1.25) & (s["rapport_djf_jja_ic95_haut"] >= 1.25)).sum()), "années")
+    # où se placent les mois que les semestres ajoutent : 0 = niveau de l'été (JJA), 1 = niveau de l'hiver (DJF)
+    m = j.groupby("mois")["consommation_gwh"].mean()
+    hiv, ete = m[[12, 1, 2]].mean(), m[[6, 7, 8]].mean()
+    for mo, nom in [(10, "octobre (compté en « hiver »)"), (3, "mars (compté en « hiver »)"),
+                    (4, "avril (compté en « été »)"), (9, "septembre (compté en « été »)")]:
+        repere(2, "verdict confirmée (C3)", f"position de {nom} entre l'été (0) et l'hiver (1)",
+               (m[mo] - ete) / (hiv - ete))
 
 
 # --------------------------------------------------------------------------- #

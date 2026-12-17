@@ -42,6 +42,8 @@ COUPLES = range(2013, 2026)     # été N / hiver N-N+1, de 2013 à 2025
 SEUILS = np.round(np.arange(1.00, 2.001, 0.01), 2)
 HIVER, ETE = (12, 1, 2), (6, 7, 8)
 SEM_HIVER, SEM_ETE = (10, 11, 12, 1, 2, 3), (4, 5, 6, 7, 8, 9)
+N_TIRAGES = 2000                # bootstrap par semaines des rapports I1 et I2 (T2-07)
+GRAINE = 2026
 INDICATEURS = {
     "I1": "rapport_djf_jja",
     "I2": "rapport_semestres",
@@ -119,6 +121,37 @@ def saisons(j: pd.DataFrame, seuil: float) -> pd.DataFrame:
     return s.reset_index()
 
 
+def ic_rapport(j: pd.DataFrame, masque_h, masque_e, n: int = N_TIRAGES) -> tuple[float, float]:
+    """Intervalle à 95 % d'un rapport hiver / été, par bootstrap de semaines entières (T2-07).
+
+    On retire au hasard, avec remise, des semaines de chaque saison : l'intervalle dit de combien le rapport
+    aurait pu changer si la saison avait compté d'autres semaines du même genre (une vague de froid de plus ou de
+    moins). Il ne mesure pas une erreur de mesure.
+    """
+    rng = np.random.default_rng(GRAINE)
+
+    def blocs(d):
+        w = ((d["date"] - d["date"].min()).dt.days // 7).to_numpy()
+        v = d["consommation_gwh"].to_numpy()
+        return [v[w == k] for k in np.unique(w)]
+
+    bh, be = blocs(j[masque_h]), blocs(j[masque_e])
+    r = [np.concatenate([bh[i] for i in rng.integers(0, len(bh), len(bh))]).mean()
+         / np.concatenate([be[i] for i in rng.integers(0, len(be), len(be))]).mean() for _ in range(n)]
+    return float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))
+
+
+def ajouter_ic(s: pd.DataFrame, j: pd.DataFrame) -> pd.DataFrame:
+    for col, cle, mh, me in [("rapport_djf_jja", "couple", HIVER, ETE),
+                             ("rapport_semestres", "couple_sem", SEM_HIVER, SEM_ETE)]:
+        bas, haut = [], []
+        for c in s["couple"]:
+            b, h = ic_rapport(j, (j[cle] == c) & j["mois"].isin(mh), (j[cle] == c) & j["mois"].isin(me))
+            bas.append(b); haut.append(h)
+        s[f"{col}_ic95_bas"], s[f"{col}_ic95_haut"] = bas, haut
+    return s
+
+
 def verdict(minima: dict[str, float], ok: dict[str, int], n: int, seuil: float, indicateurs: list[str]) -> str:
     """Règle de la section 1 du journal, appliquée aux indicateurs donnés.
 
@@ -180,6 +213,7 @@ def main() -> None:
     j = jours()
     s = saisons(j, seuil)
     assert (s["nb_jours_hiver"] >= 90).all() and (s["nb_jours_ete"] == 92).all(), "saison incomplète"
+    s = ajouter_ic(s, j)
     ecrire(s.round(4), "these2_saisons.csv")
     sens = sensibilite(s, j)
     ecrire(sens, "these2_sensibilite_seuil.csv")
@@ -204,6 +238,9 @@ def main() -> None:
               "tendance {:+.3f}/décennie [{:+.3f} ; {:+.3f}]".format(*tendance(s, c)))
     for c in ["conso_jour_hiver_gwh", "conso_jour_ete_gwh"]:
         print("  tendance {} : {:+.2f} GWh/j par décennie [{:+.2f} ; {:+.2f}]".format(c, *tendance(s, c)))
+    print("\nIntervalles à 95 % (bootstrap par semaines) :")
+    print(s[["couple", "rapport_djf_jja", "rapport_djf_jja_ic95_bas", "rapport_djf_jja_ic95_haut", "rapport_semestres",
+             "rapport_semestres_ic95_bas", "rapport_semestres_ic95_haut"]].round(3).to_string(index=False))
     s_star = s["rapport_djf_jja"].min()
     print(f"\nMarge I1 : S* − S = {s_star - seuil:+.3f} (exigée ≥ {MARGE})")
     print("\nSensibilité (extrait) :")

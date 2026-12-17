@@ -241,8 +241,7 @@ function figureSeuil(figure, saisons, sensibilite) {
     let verdict = "";
     const ligne = sensibilite.find((d) => Math.abs(pctDePlus(d.seuil) - s) < 0.5);
     if (ligne) {
-      verdict = ` Verdict avec notre règle (les quatre façons de comparer) : ${ligne.verdict_I1_a_I4}` +
-        ` ; avec la seule comparaison hiver contre été : ${ligne.verdict_I1}.`;
+      verdict = ` Verdict (comparaison hiver contre été, celle qui tranche la thèse) : ${ligne.verdict_I1}.`;
     }
     const bilan = nb === saisons.length ? "tient toutes les années"
       : nb === 0 ? "ne tient aucune année" : `tient ${nb} année${nb > 1 ? "s" : ""} sur ${saisons.length}`;

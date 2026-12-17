@@ -10,11 +10,31 @@ these,seuil,grandeur,valeur,unite
 1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2023 sans EnR,197.853,%
 1,bioénergies à 50 % (sensibilité),part non renouvelable des bioénergies qui ferait exporter 2024 sans EnR,95.8046,%
 1,bioénergies à 50 % (sensibilité),années « sans EnR » en import qui le restent même si toutes les bioénergies étaient non renouvelables,6,années
+1,verdict nuancée (C3),"production nucléaire la plus haute, même parc (2019)",47290.9,GWh
+1,verdict nuancée (C3),2013 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,37.1368,%
+1,verdict nuancée (C3),2015 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,28.7486,%
+1,verdict nuancée (C3),2016 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,14.335,%
+1,verdict nuancée (C3),2020 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,28.9691,%
+1,verdict nuancée (C3),2021 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,58.964,%
+1,verdict nuancée (C3),2023 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,30.0746,%
+1,verdict nuancée (C3),2024 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,17.2772,%
+1,verdict nuancée (C3),années d'import « sans EnR » (hors 2022) dont le manque tient dans cette marge du nucléaire,7,années sur 7
+1,"verdict nuancée (C2, C4)","facteur par lequel multiplier la production EnR de l'année pour combler le manque « sans nucléaire », minimum 2013-2025",2.3911,fois
 2,"S = 1,25",rapport hiver le plus consommateur / hiver le moins consommateur (2013-2025),1.1281,
 2,"S = 1,25",rapport été le plus consommateur / été le moins consommateur (2013-2025),1.0442,
 2,"S = 1,25","rapport printemps / automne (le plus grand des deux), maximum 2013-2025",1.1374,
 2,"marge 0,10",écart type du rapport hiver / été (I1) d'une année à l'autre,0.0675,
 2,"marge 0,10",plus grande variation de I1 entre deux années consécutives,0.1822,
+2,verdict confirmée (C3),"I1 : borne basse de l'intervalle à 95 %, minimum 2013-2025",1.3109,
+2,verdict confirmée (C3),"I2 en 2022 (seule valeur sous 1,25)",1.2381,
+2,verdict confirmée (C3),I2 en 2022 : borne basse de l'intervalle à 95 %,1.1303,
+2,verdict confirmée (C3),I2 en 2022 : borne haute de l'intervalle à 95 %,1.342,
+2,verdict confirmée (C3),"I2 : années dont l'intervalle contient 1,25",6,années
+2,verdict confirmée (C3),"I1 : années dont l'intervalle contient 1,25",0,années
+2,verdict confirmée (C3),position de octobre (compté en « hiver ») entre l'été (0) et l'hiver (1),0.099,
+2,verdict confirmée (C3),position de mars (compté en « hiver ») entre l'été (0) et l'hiver (1),0.61,
+2,verdict confirmée (C3),position de avril (compté en « été ») entre l'été (0) et l'hiver (1),0.2073,
+2,verdict confirmée (C3),position de septembre (compté en « été ») entre l'été (0) et l'hiver (1),-0.0259,
 3,g ≥ 1 %/°C,"pente du plateau (15.5-20.5 °C), sans chauffage ni climatisation",-0.1688,%/°C
 3,"|ρ| ≥ 0,70",corrélation de rang sur le plateau (aucun lien attendu),-0.0085,
 3,"|ρ| ≥ 0,70","corrélation de rang sous T*, à l'intérieur d'un même mois",-0.8376,
