@@ -234,6 +234,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/justifier_seuils.py`, `data/processed/justification_seuils.csv`, `data/processed/README.md`, `decisions/these-1.md` à `decisions/these-5.md`, `site/index.html`, `site/js/these1.js`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier la lecture « au moins deux fois plus que tout le reste » du seuil de 2/3 et le maintien du seuil g / 3 comme convention.
 
+### 2026-12-17 — Thèse 3 : révision du seuil de la remontée estivale
+
+- **Demande :** « Revoir ce seuil » (la limite « pente de chaleur ≤ g / 3 » de la thèse 3, signalée comme convention sans repère).
+- **Ce que l'IA a fait :** comparaison de plusieurs critères possibles sur les données (rapport de pentes, part de l'énergie, jour le plus chaud, effet moyen face au bruit du modèle) ; proposition et mise en œuvre du critère « l'effet moyen de la chaleur, sur les jours au-dessus de 20,5 °C, ne dépasse pas l'erreur type du modèle » (4,2 GWh/jour contre 8,1 sur 2018-2025 ; 6,3 contre 7,1 en 2025). Changement consigné comme fait après calcul (T3-06, « Modifications du plan »), règle prévue laissée visible ; verdict inchangé (confirmée), réserve reformulée ; effet signalé : les bascules de 17 à 19 °C passent de « nuancée » à « confirmée ». Mise à jour de `scripts/analyser_these3.py` (nouvelles colonnes : effet moyen de la chaleur, erreur type, pente limite), des tables, de la figure 3.3 (trait pointillé = pente limite de chaque année), de la note de la figure 3.1 et des textes du site. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_*.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-3.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier l'acceptation d'un changement de règle après calcul et la plage de bascules désormais « confirmée » (14 à 19 °C).
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

@@ -83,7 +83,7 @@ def these2() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Thèse 3 — |ρ| ≥ 0,70, g ≥ 1 %/°C, 50 % des jours, chaleur ≤ g / 3
+# Thèse 3 — |ρ| ≥ 0,70, g ≥ 1 %/°C, 50 % des jours, volet été de C5 (g / 3, révisé en T3-06)
 # --------------------------------------------------------------------------- #
 def these3() -> None:
     bsc = lire("these3_bascules")
@@ -107,10 +107,14 @@ def these3() -> None:
     # énergie due au froid et à la chaleur
     froid_gwh = (g * np.maximum(tstar - j["tmoy"], 0)).sum()
     chaud_gwh = (c * np.maximum(j["tmoy"] - tclim, 0)).sum()
-    repere(3, "chaleur ≤ g / 3", "consommation due à la chaleur ÷ consommation due au froid (2018-2025)",
+    repere(3, "volet été de C5", "consommation due à la chaleur ÷ consommation due au froid (2018-2025)",
            chaud_gwh / froid_gwh * 100, "%")
-    repere(3, "chaleur ≤ g / 3", "consommation due à la chaleur ÷ consommation totale (2018-2025)",
+    repere(3, "volet été de C5", "consommation due à la chaleur ÷ consommation totale (2018-2025)",
            chaud_gwh / j["consommation_gwh"].sum() * 100, "%")
+    chauds = j[j["tmoy"] > tclim]
+    repere(3, "volet été de C5", "effet moyen de la chaleur sur les jours au-dessus de T_clim",
+           (c * (chauds["tmoy"] - tclim)).mean(), "GWh/jour")
+    repere(3, "volet été de C5", "erreur type du modèle (bruit jour par jour)", opt["rmse_gwh"], "GWh/jour")
     repere(3, "50 % des jours", "jours sous T* (modèle retenu)", opt["pct_jours_sous_tstar"], "%")
 
 

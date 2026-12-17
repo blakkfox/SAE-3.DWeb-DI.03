@@ -18,8 +18,10 @@ these,seuil,grandeur,valeur,unite
 3,g ≥ 1 %/°C,"pente du plateau (15.5-20.5 °C), sans chauffage ni climatisation",-0.1688,%/°C
 3,"|ρ| ≥ 0,70",corrélation de rang sur le plateau (aucun lien attendu),-0.0085,
 3,"|ρ| ≥ 0,70","corrélation de rang sous T*, à l'intérieur d'un même mois",-0.8376,
-3,chaleur ≤ g / 3,consommation due à la chaleur ÷ consommation due au froid (2018-2025),3.9778,%
-3,chaleur ≤ g / 3,consommation due à la chaleur ÷ consommation totale (2018-2025),0.6504,%
+3,volet été de C5,consommation due à la chaleur ÷ consommation due au froid (2018-2025),3.9778,%
+3,volet été de C5,consommation due à la chaleur ÷ consommation totale (2018-2025),0.6504,%
+3,volet été de C5,effet moyen de la chaleur sur les jours au-dessus de T_clim,4.1936,GWh/jour
+3,volet été de C5,erreur type du modèle (bruit jour par jour),8.0924,GWh/jour
 3,50 % des jours,jours sous T* (modèle retenu),58.1793,%
 4,import ≥ 1 %,"plus grand écart annuel solde / échanges mesurés, en % de la consommation",0.1059,%
 4,chute ≥ 25 %,plus forte baisse d'une autre année sous la médiane des 11 autres,12.5183,%

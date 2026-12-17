@@ -48,7 +48,9 @@ GRILLE_TCLIM = np.round(np.arange(18.0, 26.01, 0.5), 1)
 SEUIL_RHO = 0.70          # |ρ| sous T* pour un lien « fort »
 SEUIL_PENTE_PCT = 1.0     # g en % de la consommation moyenne par °C
 SEUIL_ETENDUE = 50.0      # % des jours de l'année sous T*
-RAPPORT_CHALEUR = 1 / 3   # pente de chaleur ≤ g / 3
+RAPPORT_CHALEUR = 1 / 3   # repère prévu en T3-01 (pente de chaleur ≤ g / 3), gardé pour information
+# C5, volet été, révisé en T3-06 : la remontée estivale est « marquée » si, en moyenne sur les jours
+# au-dessus de T_clim, l'effet de la chaleur dépasse l'erreur type du modèle (le bruit jour par jour).
 SEUIL_REFUTEE = 0.30      # |ρ| sous lequel le lien est jugé faible
 HIVER = (12, 1, 2)
 NOMS_MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
@@ -137,6 +139,14 @@ def corriger(d: pd.DataFrame, m: dict) -> pd.Series:
     return d["consommation_gwh"] - (effet_jour - effet_moyen) - m["ferie"] * d["ferie"]
 
 
+def effet_chaleur(t: pd.Series, c: float, tclim: float) -> tuple[float, float]:
+    """Effet moyen de la chaleur (GWh/jour) sur les jours au-dessus de T_clim, et écart moyen à T_clim (°C)."""
+    ecart = (t[t > tclim] - tclim)
+    if ecart.empty:
+        return 0.0, 0.0
+    return float(c * ecart.mean()), float(ecart.mean())
+
+
 def spearman(x: pd.Series, y: pd.Series) -> float:
     return float(np.corrcoef(x.rank(), y.rank())[0, 1])
 
@@ -153,13 +163,13 @@ def pente_intra(d: pd.DataFrame, col: str = "conso_corrigee") -> float:
 # Verdict
 # --------------------------------------------------------------------------- #
 def verdict(rho: float, g_pct: float, g_min_annee_pct: float, intra_ok: bool, etendue: float,
-            chaleur_ratio: float, seuil_rho=SEUIL_RHO, seuil_etendue=SEUIL_ETENDUE) -> str:
+            chaleur_gwh: float, bruit_gwh: float, seuil_rho=SEUIL_RHO, seuil_etendue=SEUIL_ETENDUE) -> str:
     if -rho < SEUIL_REFUTEE or g_pct <= 0:
         return "réfutée"
     c1 = -rho >= seuil_rho
     c2 = g_pct >= SEUIL_PENTE_PCT
     c3 = g_min_annee_pct >= SEUIL_PENTE_PCT
-    c5 = etendue >= seuil_etendue and chaleur_ratio <= RAPPORT_CHALEUR
+    c5 = etendue >= seuil_etendue and chaleur_gwh <= bruit_gwh
     return "confirmée" if (c1 and c2 and c3 and intra_ok and c5) else "nuancée"
 
 
@@ -184,6 +194,7 @@ def main() -> None:
     rho_brut = spearman(d["tmoy"], d["consommation_gwh"])
     etendue = 100 * sous.mean()
     chaleur_ratio = abs(m["c"]) / m["g"]
+    chaleur_gwh, _ = effet_chaleur(d["tmoy"], m["c"], tclim)
 
     # --- I3 : année par année --------------------------------------------- #
     lignes = []
@@ -192,13 +203,18 @@ def main() -> None:
         ma = ajuster(da, tstar, tclim)                      # T* et T_clim communs
         ts_a, tc_a, ma2 = meilleur_modele(da)               # T* propre à l'année
         froid = ma["g"] * np.maximum(tstar - da["tmoy"], 0).sum()
+        ch_a, ex_a = effet_chaleur(da["tmoy"], ma["c"], tclim)
+        jours_chauds = da.loc[da["tmoy"] > tclim, "tmoy"] - tclim
         lignes.append({
             "annee": a, "nb_jours": len(da), "tmoy": da["tmoy"].mean(),
             "dju_chauffage": da["dju_chauffage"].sum(),
             "g_gwh_par_degre": ma["g"], "g_ic95_bas": ma["g"] - 1.96 * ma["se_g"],
             "g_ic95_haut": ma["g"] + 1.96 * ma["se_g"],
             "g_pct_par_degre": 100 * ma["g"] / da["consommation_gwh"].mean(),
-            "c_gwh_par_degre": ma["c"], "r2": ma["r2"],
+            "c_gwh_par_degre": ma["c"], "r2": ma["r2"], "rmse_gwh": ma["rmse"],
+            "effet_chaleur_moyen_gwh": ch_a,
+            "c_limite_gwh_par_degre": ma["rmse"] / ex_a if ex_a > 0 else np.nan,
+            "nb_jours_chaleur_sup_bruit": int((ma["c"] * jours_chauds > ma["rmse"]).sum()),
             "tstar_annee": ts_a, "g_tstar_annee": ma2["g"],
             "pct_jours_sous_tstar": 100 * (da["tmoy"] < tstar).mean(),
             "rho_sous_tstar": spearman(da.loc[da["tmoy"] < tstar, "tmoy"],
@@ -240,12 +256,13 @@ def main() -> None:
                     / d.loc[d["date"].dt.year == a, "consommation_gwh"].mean() for a in ANNEES)
         rho = spearman(d.loc[s, "tmoy"], corr[s])
         ratio = abs(mt["c"]) / mt["g"] if mt["g"] > 0 else np.inf
+        ch, _ = effet_chaleur(d["tmoy"], mt["c"], tc)
         lb.append({"tstar": ts, "tclim": tc, "a_gwh": mt["beta"][0] + np.concatenate([[0], mt["dow"]]).mean(),
                    "g_gwh_par_degre": mt["g"], "g_pct_par_degre": gp, "c_gwh_par_degre": mt["c"],
                    "r2": mt["r2"], "rmse_gwh": mt["rmse"], "rho_sous_tstar": rho,
                    "pct_jours_sous_tstar": 100 * s.mean(), "g_min_annee_pct": g_min,
-                   "rapport_chaleur_froid": ratio, "optimum": ts == tstar,
-                   "verdict": verdict(rho, gp, g_min, intra_ok, 100 * s.mean(), ratio)})
+                   "rapport_chaleur_froid": ratio, "effet_chaleur_moyen_gwh": ch, "optimum": ts == tstar,
+                   "verdict": verdict(rho, gp, g_min, intra_ok, 100 * s.mean(), ch, mt["rmse"])})
     bascules = pd.DataFrame(lb)
 
     # --- sensibilité aux seuils de décision -------------------------------- #
@@ -253,8 +270,8 @@ def main() -> None:
     for sr in np.round(np.arange(0.50, 0.951, 0.05), 2):
         for se in range(30, 91, 5):
             ls.append({"seuil_rho": sr, "seuil_etendue_pct": se,
-                       "verdict": verdict(rho_sous, g_pct, g_min_annee_pct, intra_ok, etendue, chaleur_ratio,
-                                          seuil_rho=sr, seuil_etendue=se)})
+                       "verdict": verdict(rho_sous, g_pct, g_min_annee_pct, intra_ok, etendue, chaleur_gwh,
+                                          m["rmse"], seuil_rho=sr, seuil_etendue=se)})
     seuils = pd.DataFrame(ls)
 
     # --- variantes et contrôle hors échantillon ---------------------------- #
@@ -288,6 +305,8 @@ def main() -> None:
           f"erreur type = {m['rmse']:.2f} GWh/j (conso moyenne {conso_moy:.1f} GWh/j)")
     print(f"  g = {m['g']:.2f} ± {1.96 * m['se_g']:.2f} GWh/j/°C = {g_pct:.2f} %/°C ; "
           f"c = {m['c']:.2f} ± {1.96 * m['se_c']:.2f} GWh/j/°C (rapport |c|/g = {chaleur_ratio:.2f})")
+    print(f"  effet moyen de la chaleur sur les jours > T_clim = {chaleur_gwh:.2f} GWh/j "
+          f"(erreur type du modèle {m['rmse']:.2f})")
     print(f"  effets jour (mar→dim, vs lundi) : {np.round(m['dow'], 1)} ; férié : {m['ferie']:.1f} GWh")
     print(f"  ρ Spearman sous T* (corrigée) = {rho_sous:.3f} ; tous jours corrigée = {rho_tout:.3f} ; "
           f"tous jours brute = {rho_brut:.3f}")
@@ -310,10 +329,10 @@ def main() -> None:
         "C2 g ≥ 1 %/°C": g_pct >= SEUIL_PENTE_PCT,
         "C3 g ≥ 1 %/°C chaque année": g_min_annee_pct >= SEUIL_PENTE_PCT,
         "C4 effet propre du froid": intra_ok,
-        "C5 étendue ≥ 50 % et chaleur ≤ g/3": etendue >= SEUIL_ETENDUE and chaleur_ratio <= RAPPORT_CHALEUR,
+        "C5 étendue ≥ 50 % et chaleur ≤ bruit": etendue >= SEUIL_ETENDUE and chaleur_gwh <= m["rmse"],
     }
     print("\nCritères :", crit)
-    v = verdict(rho_sous, g_pct, g_min_annee_pct, intra_ok, etendue, chaleur_ratio)
+    v = verdict(rho_sous, g_pct, g_min_annee_pct, intra_ok, etendue, chaleur_gwh, m["rmse"])
     print(f"Verdict : {v}")
     print("\nPlages de T* par verdict :")
     print(bascules.groupby("verdict")["tstar"].agg(["min", "max", "count"]).to_string())
