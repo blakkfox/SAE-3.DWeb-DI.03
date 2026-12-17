@@ -20,6 +20,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse causale sur une année : proposition d'énoncé, comparaison à plusieurs « années normales » (dont la plus défavorable), décomposition du solde et contrefactuels (nécessité, suffisance, autres causes), calendrier mensuel, sensibilité aux seuils, verdict proposé, puis section du site (cascade D3 avec choix de la référence et « et si », deux figures Plot) | « Ok on passe à la thèse 4 » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse de tendance : proposition d'énoncé, décomposition exacte de la hausse (parc × facteur de charge, en logarithmes), variantes de bornes, contrefactuels, contrôle du parc par une deuxième mesure (taux de charge éCO2mix), sensibilité aux seuils, verdict proposé, puis section du site (indices D3 avec choix des années et panneau de décomposition, deux figures Plot) | « fais la thèse 5 » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Audit critique des thèses (cohérence des règles de verdict, critères statistiques, affirmations du site), corrections et justification chiffrée des verdicts (intervalles par bootstrap, repères mesurés) | « fait un audit de nos thèses et dis moi ce qui ne va pas » ; « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier » | AIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Contrôle du dépôt point par point face au sujet (livrables, journaux, historique Git, reproductibilité, site sur ordinateur et mobile), puis mise en conformité : section IAgraphie du site générée par script, correctif d'affichage mobile, faits tirés des journaux pour le bilan, documentation de la chaîne de scripts ; regroupement dans l'IAgraphie de tout ce qui relève de l'IA | « voici le sujet regarde si on est tout nickel et dis moi ce qui ne va pas » ; « Corriger ces points » ; « pour IAgraphie regarde tous les fichiers et tout ce qui touche à ce que fait l'IA tu mets dedans » | AIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -290,6 +291,27 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Ce que l'IA a fait :** décision commune D-04 (énoncés, seuils et verdicts des cinq thèses et socle du site validés par l'équipe) ; mentions « à valider » / « à confirmer » retirées des statuts, des sections de verdict, du site (« Verdict » partout, règle CSS inutile supprimée) et du bilan, l'historique des entrées datées étant conservé ; paquet de thèses du README renseigné (Énergie). Thèse 1 : argument de la marge du nucléaire borné (T1-09), avec deux repères calculés : 2022 hors champ (réacteurs indisponibles, l'argument y couvrirait 73 % du manque) et niveau de 2019 atteint à 5 % près seulement 3 années sur 12 ; résumé du site complété. Thèse 5 : dernières formulations présentant l'ensoleillement comme mesuré remplacées par « ensoleillement apparent » / « facteur de charge » (titres, lectures, légende, info-bulle, tableau, conclusion ; T5-06). Vérification dans Chromium : aucune erreur.
 - **Fichiers modifiés :** `decisions/DECISIONS.md`, `decisions/these-1.md` à `decisions/these-5.md`, `scripts/justifier_seuils.py`, `data/processed/justification_seuils.csv`, `site/index.html`, `site/js/these5.js`, `site/css/style.css`, `BILAN.md`, `README.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** validation des thèses par l'équipe ; relecture des nouveaux textes du site.
+
+### 2026-12-17 — Contrôle du dépôt face au sujet
+
+- **Demande :** « voici le sujet regarde si on est tout nickel et dis moi ce qui ne va pas » (sujet SAÉ 3.DWeb-DI.03 en PDF).
+- **Ce que l'IA a fait :** comparaison du dépôt avec chaque exigence du sujet. Relance de toute la chaîne de scripts dans une copie neuve du dépôt (tables reproduites à l'identique) ; contrôle du site dans Chromium sur ordinateur et à 375 px de large (aucune erreur, débordement horizontal dans les thèses 2 et 4) ; comparaison des horodatages des journaux avec les heures des commits. Liste des écarts rendue dans la conversation : horodatages de plusieurs entrées postérieurs à leur commit, revues de thèse et feux verts non consignés, commits presque tous signés par l'IA, classement par difficulté absent, section IAgraphie du site non remplie, site non mis en ligne, débordement mobile, `site/README.md` incomplet, dépendances Python non listées.
+- **Fichiers modifiés :** aucun (consigné après coup, à la demande de l'équipe).
+- **Vérification humaine :** relecture par l'équipe ; les points d'historique Git (horodatages, revues, répartition des commits) restent à traiter par l'équipe.
+
+### 2026-12-17 — Corrections après le contrôle face au sujet
+
+- **Demande :** « Corriger ces points » (points techniques du contrôle).
+- **Ce que l'IA a fait :** script `scripts/iagraphie_vers_site.py`, qui recopie le tableau récapitulatif et les citations APA de ce fichier à la fin du récit (entre deux marqueurs de `site/index.html`) ; styles du tableau ; correctif CSS pour que les listes déroulantes n'élargissent plus la page sur mobile (vérifié à 375 px) ; `BILAN.md` : colonnes de difficulté prévue et réelle laissées vides pour l'équipe (le classement n'avait jamais été consigné), et ajout de faits vérifiables tirés des journaux ; `site/README.md` : figures de la thèse 5, échelle logarithmique, section obsolète remplacée ; `README.md` : ordre complet des scripts ; `requirements.txt` : bibliothèques Python et versions vérifiées.
+- **Fichiers modifiés :** `BILAN.md`, `README.md`, `requirements.txt`, `scripts/iagraphie_vers_site.py`, `site/index.html`, `site/css/style.css`, `site/README.md`.
+- **Vérification humaine :** relecture par l'équipe ; classement des thèses par difficulté à écrire par l'équipe.
+
+### 2026-12-17 — Tout ce qui relève de l'IA regroupé dans l'IAgraphie
+
+- **Demande :** « pour IAgraphie regarde tous les fichiers et tout ce qui touche à ce que fait l'IA tu mets dedans […] rien dans les thèses ni autre part ».
+- **Ce que l'IA a fait :** recherche dans tous les fichiers du dépôt des mentions du travail de l'IA. Les journaux de décisions renvoyaient aux audits réalisés par l'IA (« à la suite de l'audit des thèses », « à la suite du second audit ») dans T1-07, T1-09, T2-06, T3-07, T4-07, T5-06 et D-04 : ces renvois sont retirés, les décisions elles-mêmes sont inchangées, et les audits restent décrits ici (entrées « Audit des cinq thèses » et « Second audit des thèses » ci-dessus). Les deux demandes précédentes (contrôle face au sujet et corrections), d'abord laissées hors de l'IAgraphie, y sont ajoutées. Sont gardés hors de ce fichier : la section IAgraphie du site (exigée par le sujet, copie de ce fichier), `CLAUDE.md` (consignes de l'outil) et, dans les journaux, la trace « verdict proposé » puis « validé par l'équipe », qui fait partie de l'historique des décisions.
+- **Fichiers modifiés :** `decisions/DECISIONS.md`, `decisions/these-1.md` à `decisions/these-5.md`, `IAGRAPHIE.md`, `site/index.html` (copie du tableau).
+- **Vérification humaine :** relecture par l'équipe.
 
 ## Citations APA
 

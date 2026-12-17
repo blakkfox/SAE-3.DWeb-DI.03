@@ -237,7 +237,7 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
 
 ### T1-07 — 2026-12-17 18:00 — Lecture du verdict sans ordre de mérite ; limites des contrefactuels
 
-- **Décision :** à la suite de l'audit des thèses, retirer du site la lecture « le nucléaire couvre la consommation, les
+- **Décision :** retirer du site la lecture « le nucléaire couvre la consommation, les
   EnR font l'excédent » : elle suppose que le nucléaire est « produit en premier », c'est-à-dire l'ordre de mérite
   écarté en T1-01. Le résumé du site dit désormais : sans le nucléaire, import toutes les années ; sans les EnR, import
   la plupart des années ; l'export tient aux deux filières ensemble. Ajouter sur le site deux limites : (1) les bilans
@@ -267,7 +267,7 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
 
 ### T1-09 — 2026-12-17 20:00 — Bornes de l'argument de la marge du nucléaire
 
-- **Décision :** à la suite du second audit, borner l'argument de T1-08, qui, appliqué sans limite, couvrait aussi 2022
+- **Décision :** borner l'argument de T1-08, qui, appliqué sans limite, couvrait aussi 2022
   (manque de 18,6 TWh pour une marge de 25,4 TWh, 73 %) et aurait conduit à « la région exporterait toujours sans
   EnR », c'est-à-dire vers « réfutée ». Deux repères ajoutés (`scripts/justifier_seuils.py`) : 2022 calculée mais
   déclarée hors champ (réacteurs indisponibles, thèse 4) ; nombre d'années où le nucléaire atteint 95 % du niveau de

@@ -280,7 +280,7 @@ seuil n'est changé.**
 
 ### T2-06 — 2026-12-17 19:00 — Retour à la règle écrite ; I3 aligné sur les couples ; incertitude de la tendance
 
-- **Décision :** à la suite de l'audit des thèses, et par cohérence avec le choix de l'équipe pour la thèse 3 (T3-08 :
+- **Décision :** par cohérence avec le choix de l'équipe pour la thèse 3 (T3-08 :
   suivre la règle fixée avant calcul) :
   1. *(annulé en T2-07 : l'équipe garde « confirmée »)* **verdict proposé : nuancée.** La règle de T2-01 demande que C3 (I2, I3 et I4 ≥ S tous les ans) « ne contredise
      pas » C2. C3 est faux (I2 = 1,238 en 2022) : lu tel qu'il est écrit, il contredit C2. T2-04 avait choisi
