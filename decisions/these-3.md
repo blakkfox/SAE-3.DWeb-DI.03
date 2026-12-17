@@ -1,7 +1,8 @@
 # Thèse 3 — Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité
 
 Statut : en revue (verdict proposé : confirmée sous 15,5 °C, soit 58 % des jours, de justesse, avec une réserve sur
-l'été ; volet « été » de C5 révisé en T3-06 puis rétabli selon la règle prévue en T3-07 ; à valider par l'équipe)
+l'été ; volet « été » de C5 révisé en T3-06 puis rétabli selon la règle prévue en T3-07 ; verdict validé par
+l'équipe en T3-08, énoncé encore à confirmer)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -209,8 +210,7 @@ est réelle, et elle grandit en 2024-2025.
 **Verdict proposé : confirmée**, de justesse, avec une réserve : la thèse décrit la moitié froide de l'année ; l'été,
 plus il fait chaud, plus la région consomme. La règle fixée avant calcul est remplie sur 2018-2025 (0,29 pour une
 limite de 1/3), mais son intervalle touche la limite et elle est dépassée en 2024 et 2025. **Lecture « nuancée »
-défendable** : la relation n'est vraie que sur 58 % des jours et s'inverse l'été. **À valider par l'équipe** (T3-04,
-T3-07).
+défendable** : la relation n'est vraie que sur 58 % des jours et s'inverse l'été. **Validé par l'équipe** (T3-08).
 
 **Pronostic vs résultat :** pronostic « confirmée, avec la limite de l'été » (65 %), bascule vers 15 °C, pente de 4 à
 5 GWh/j/°C (≈ 3 %/°C), environ 55 % des jours sous la bascule : **conforme sur le verdict, la bascule (15,5 °C) et
@@ -367,3 +367,12 @@ interpretation. *Anesthesia & Analgesia, 126*(5), 1763-1768. https://doi.org/10.
   intervalles robustes pour le froid et la chaleur) et textes du site mis à jour ; « climatisation » y est présentée
   comme une explication probable.
 - **Raison :** suivre la règle écrite avant calcul, et ne pas présenter comme « du bruit » un effet bien mesuré.
+
+### T3-08 — 2026-12-17 18:30 — Verdict validé par l'équipe : confirmée
+
+- **Décision :** l'équipe garde le verdict « confirmée » (de justesse, avec la réserve de l'été), tel que le donne la
+  règle écrite avant calcul (T3-01, rétablie en T3-07). L'énoncé reste à confirmer.
+- **Alternatives écartées :** *nuancée* (relation vraie sur 58 % des jours seulement, inversée l'été, règle passée de
+  justesse) : écartée, ce serait changer le verdict après avoir vu les résultats ; la réserve reste affichée dans le
+  récit.
+- **Raison :** rester fidèle à la règle fixée avant calcul.

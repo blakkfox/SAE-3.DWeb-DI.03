@@ -255,6 +255,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_annees.csv`, `data/processed/these3_bascules.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-1.md`, `decisions/these-3.md`, `decisions/these-4.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le retour à la règle g / 3 (qui annule une révision demandée par l'équipe) et le choix entre « confirmée de justesse » et « nuancée » pour la thèse 3.
 
+### 2026-12-17 — Thèse 3 : choix du verdict
+
+- **Demande :** expliquer brièvement les arguments pour garder « confirmée » ou passer en « nuancée », puis consigner le choix de l'équipe (« on garde confirmée »).
+- **Ce que l'IA a fait :** résumé des arguments des deux côtés (fidélité à la règle fixée avant calcul ; énoncé vrai sur 58 % des jours et règle passée de justesse) ; enregistrement de la décision de l'équipe (entrée T3-08), mention « à valider » du verdict retirée du site et du bilan de prédiction.
+- **Fichiers modifiés :** `decisions/these-3.md`, `site/index.html`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** décision prise par l'équipe.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code
