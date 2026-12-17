@@ -1,6 +1,6 @@
 # Thèse 5 — De 2015 à 2025, la production solaire de la Nouvelle-Aquitaine a fortement augmenté grâce à l'essor de son parc, pas grâce à un meilleur ensoleillement
 
-Statut : à traiter (cadrage et pronostic écrits avant calcul)
+Statut : en revue (verdict proposé : confirmée, l'ensoleillement apparent ayant même baissé ; à valider par l'équipe)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -129,11 +129,72 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 
 ## 6. Après exécution : pronostic vs résultats
 
-_(à remplir après calcul)_
+Calculs : `python3 scripts/analyser_these5.py` → `data/processed/these5_*.csv`.
+
+**I1-I3 — variantes de bornes** (`these5_variantes.csv`) :
+
+| Bornes | Production | Parc en service | Facteur de charge | Part du parc | Part du FC | Fin « à soleil du début » | C1 | C2 | C3 | C4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **2015 → 2025** | **×4,12** (1,82 → 7,48 TWh, +15 %/an) | ×4,53 | ×0,91 (−9,2 %) | **107 %** | −7 % | 8,24 TWh (×4,5) | ✓ | ✓ | ✓ | ✓ |
+| Moy. 2015-16 → 2024-25 | ×3,22 | ×3,72 | ×0,87 (−13,5 %) | 112 % | −12 % | ×3,7 | ✓ | ✓ | ✓ | ✓ |
+| 2016 → 2024 | ×2,51 | ×3,05 | ×0,82 (−17,7 %) | 121 % | −21 % | ×3,0 | ✓ | ✓ | ✓ | ✓ |
+| 2015 → 2024 | ×3,19 | ×3,72 | ×0,86 (−14,3 %) | 113 % | −13 % | ×3,7 | ✓ | ✓ | ✓ | ✓ |
+| 2013 → 2025 | ×9,07 | ×8,57 | ×1,06 (+5,8 %) | 97 % | +3 % | ×8,6 | ✓ | ✓ | ✓ | ✓ |
+
+Les décompositions redonnent exactement le rapport de production (contrôle du script) ; le terme des années
+bissextiles ne dépasse pas 0,3 %. Sans aucun panneau ajouté (parc de 2015), la production de 2025 aurait été de
+1,65 TWh, moins qu'en 2015.
+
+**I4 — année par année** (`these5_annees.csv`) : la production augmente **chaque année** (de +4,8 % en 2024 à
++55 % en 2015). Le parc en service progresse chaque année de 9 à 43 % ; le FC varie de −13 % à +9 % d'une année sur
+l'autre. Le parc est le premier facteur **chaque année**. FC de 2015 à 2025 entre 13,0 % (2024) et 16,0 % (2019),
+médiane 14,9 % ; avec ce FC médian, l'effet de l'ensoleillement de l'année reste sous 0,25 TWh jusqu'en 2023, puis
+−0,88 TWh en 2024 et −0,65 TWh en 2025. Pour toutes les paires d'années séparées d'au moins 3 ans, la part du parc
+est d'au moins 81 % ; la plus faible de toutes les paires est 66 % (2017 → 2018, été 2018 très ensoleillé).
+
+**I5 — mois par mois** (`these5_mois.csv`) : pas de tendance à la hausse du FC ; moyenne d'avril à septembre de
+l'écart à la normale du mois : 2018 +11,5 %, 2019 +8,5 %, 2020 +5,6 %, 2015-2017 et 2021-2023 entre −3 et +2 %,
+**2024 −12,8 %** et **2025 −10,9 %**.
+
+**I6 — contrôle du parc** (`these5_controle_parc.csv`) : la puissance déduite du taux de charge d'éCO2mix est très
+proche du parc de la source 3 en 2020 (+0,1 %), puis plus basse : +1,7 % (2021), +4,1 % (2022), +5,7 % (2023),
+**+10,9 % (2024)**, +3,4 % (2025) d'écart. Avec la puissance d'éCO2mix, le FC de 2024 passe de 13,0 à 14,4 %. De 2020
+à 2025, la part du parc est de 112 % (contre 116 % avec la source 3) et le FC baisse de 8,5 % (contre 11,3 %) : le
+verdict tient.
+
+- **C1 — forte hausse : vrai** pour les 5 variantes (×2,5 à ×9,1 ; seuil ×2).
+- **C2 — le parc est le moteur : vrai** pour les 5 variantes (97 % à 121 % ; seuil 2/3).
+- **C3 — le parc suffit : vrai** (à FC du début, ×3,0 à ×8,6).
+- **C4 — pas grâce au soleil : vrai** (FC de −17,7 % à +5,8 % ; seuil +10 %).
+- **Contrôle éCO2mix (I6) : vrai.**
+
+### Sensibilité aux seuils (`these5_sensibilite.csv`)
+
+- **Seuil de hausse :** « confirmée » jusqu'à ×2,5 (la variante 2016 → 2024 donne ×2,51) ; « nuancée » au-delà.
+- **Seuil de part du parc :** « confirmée » de 50 % à 95 % ; « nuancée » à partir de 100 % (variante 2013 → 2025 :
+  97 %).
+- **Seuil de hausse du FC tolérée :** « confirmée » de 10 % à 25 % ; « nuancée » à 0 et 5 %, à cause de la seule
+  variante 2013 → 2025 (+5,8 %, années de démarrage du parc).
+
+**Lecture :** la production solaire a été multipliée par 4,1 de 2015 à 2025, et la puissance en service par 4,5 :
+le parc explique plus que toute la hausse. L'ensoleillement apparent n'a pas aidé : il a baissé, surtout en 2024 et
+2025, ce qui a freiné la hausse sans l'arrêter.
+
+**Verdict proposé : confirmée**, avec une précision : la baisse du FC des années récentes vient en partie de la façon
+de compter le parc (révision pour l'autoconsommation, visible dans I6), en partie de la météo (été 2024 pluvieux) ;
+d'autres causes possibles (autoconsommation non vue par le réseau, limitation de production lors des prix négatifs)
+ne sont pas mesurables avec nos sources. **À valider par l'équipe** (T5-04).
+
+**Pronostic vs résultat :** pronostic « confirmée » (85 %), production ×4, part du parc > 100 %, FC en baisse de 5 à
+10 %, biais de mesure du parc visible en 2022-2024 : **conforme** (×4,12 ; 107 % ; −9,2 % ; écart de 4 à 11 %).
+**Pas anticipé :** l'ampleur de la baisse du FC selon les bornes (jusqu'à −18 % de 2016 à 2024) ; le FC de 2025
+encore bas alors que l'écart de parc s'est réduit (donc pas seulement un effet de mesure) ; la variante 2013 → 2025,
+seule à montrer un FC en hausse (+5,8 %), parce que les toutes premières années avaient un FC bas.
 
 ## Modifications du plan
 
-_(aucune pour l'instant)_
+- Aucune modification des critères ni des seuils. Le site ajoute le choix libre des années de départ et d'arrivée
+  (figure 5.1), à titre d'exploration : le verdict reste celui des cinq variantes prévues.
 
 ## Entrées
 
@@ -164,3 +225,27 @@ _(aucune pour l'instant)_
   baisse ; consigné avant le calcul, en signalant ce qui était déjà connu (production et parc annuels).
 - **Alternatives écartées :** aucune.
 - **Raison :** consigne du journal : le pronostic est écrit avant l'exécution pour pouvoir le comparer au résultat.
+
+### T5-03 — 2026-12-17 11:00 — Exécution des calculs
+
+- **Décision :** script `scripts/analyser_these5.py` qui lit `bilan_annuel.csv`, `eco2mix_mensuel.csv` et le brut
+  éCO2mix (colonnes `solaire` et `tch_solaire`, 2020-2025, via `charger_eco2mix()`), et écrit `these5_annees.csv`,
+  `these5_variantes.csv`, `these5_mois.csv`, `these5_controle_parc.csv` et `these5_sensibilite.csv`. Contrôles :
+  chaque décomposition redonne exactement le rapport de production ; le FC recalculé est identique à celui de
+  `bilan_annuel.csv`. Puissance déduite d'éCO2mix : médiane mensuelle de production ÷ taux de charge sur les pas où le
+  taux dépasse 5 %, moyenne des 12 mois.
+- **Alternatives écartées :** *puissance d'éCO2mix sur tous les pas* : écartée, la nuit et à l'aube le taux de charge
+  est nul ou minuscule et le quotient n'a pas de sens ; *sensibilité sur une grille croisée des trois seuils* :
+  écartée, un seuil à la fois suffit à voir où le verdict bascule.
+- **Raison :** reproductibilité ; le site recalcule la décomposition pour toute paire d'années à partir de
+  `these5_annees.csv`.
+
+### T5-04 — 2026-12-17 11:30 — Verdict proposé : confirmée
+
+- **Décision :** proposer « confirmée » : C1 à C4 sont vrais pour les cinq variantes de bornes et le contrôle par la
+  puissance d'éCO2mix tient (production ×4,1, parc ×4,5, part du parc 97 à 121 %, FC −18 % à +6 %). Signaler que le
+  FC a baissé et qu'une partie de cette baisse est un effet de mesure du parc. **À valider par l'équipe.**
+- **Alternatives écartées :** *nuancée, parce que le FC a baissé* : écartée, la thèse dit « pas grâce à un meilleur
+  ensoleillement », et une baisse le confirme ; *nuancée, parce que la part du parc dépasse 100 %* : écartée, cela veut
+  dire que le parc explique plus que toute la hausse.
+- **Raison :** suivre la règle écrite en T5-01.

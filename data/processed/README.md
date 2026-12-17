@@ -44,6 +44,11 @@ cellule vide = donnée absente. Échanges : négatif = la région **exporte**.
 | `these4_contrefactuels.csv` | 1 ligne / référence | 2022 face aux autres années | thèse 4 : part de la bascule due au nucléaire, soldes contrefactuels (nucléaire normal, nucléaire de 2022 seul, autres causes seules) |
 | `these4_mois.csv` | 1 ligne / mois | 2013-01 → 2025-12 | thèse 4 : nucléaire et solde mensuels, plage et médiane du même mois les autres années (2022 exclue) |
 | `these4_sensibilite.csv` | seuil de chute × seuil de part | — | thèse 4 : verdict selon les seuils de décision |
+| `these5_annees.csv` | 1 ligne / année | 2013 → 2025 | thèse 5 : production solaire, parc (31/12 et en service), facteur de charge, production à facteur de charge médian, décomposition de la variation annuelle (parc / facteur de charge) |
+| `these5_variantes.csv` | 1 ligne / variante de bornes | 2013 → 2025 | thèse 5 : rapports de production, de parc et de facteur de charge, part du parc dans la hausse, contrefactuels, critères C1 à C4 |
+| `these5_mois.csv` | 1 ligne / mois | 2013-01 → 2025-12 | thèse 5 : facteur de charge mensuel (parc interpolé), écart à la médiane du même mois (2015-2025) |
+| `these5_controle_parc.csv` | 1 ligne / année | 2020 → 2025 | thèse 5 : puissance déduite du taux de charge éCO2mix face au parc de la source 3 |
+| `these5_sensibilite.csv` | 1 ligne / valeur d'un seuil | — | thèse 5 : verdict quand on fait varier un seuil à la fois |
 
 Les tables `these1_*` sont produites par `python3 scripts/analyser_these1.py` (après `preparer_donnees.py`) ;
 définitions dans l'en-tête du script et dans [`decisions/these-1.md`](../../decisions/these-1.md).
@@ -54,6 +59,8 @@ dans [`decisions/these-3.md`](../../decisions/these-3.md).
 Les tables `these4_*` sont produites par `python3 scripts/analyser_these4.py` (après `analyser_these1.py`, dont elle
 reprend la part du temps en export) ; définitions dans l'en-tête du script et dans
 [`decisions/these-4.md`](../../decisions/these-4.md).
+Les tables `these5_*` sont produites par `python3 scripts/analyser_these5.py` ; définitions dans l'en-tête du script et
+dans [`decisions/these-5.md`](../../decisions/these-5.md).
 
 ## Colonnes principales
 

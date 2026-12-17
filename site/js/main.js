@@ -4,13 +4,14 @@ import { initThese1 } from "./these1.js";
 import { initThese2 } from "./these2.js";
 import { initThese3 } from "./these3.js";
 import { initThese4 } from "./these4.js";
+import { initThese5 } from "./these5.js";
 
 const THESES = [
   ["these-1", initThese1],
   ["these-2", initThese2],
   ["these-3", initThese3],
   ["these-4", initThese4],
-  // ["these-5", initThese5], …  à ajouter quand l'analyse sera prête
+  ["these-5", initThese5],
 ];
 
 for (const [id, init] of THESES) {

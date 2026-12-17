@@ -35,7 +35,7 @@
         <li><a href="#these-2"><span class="onglet-num">2</span><span class="onglet-texte">Hiver et été</span></a></li>
         <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Froid et consommation</span></a></li>
         <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">En 2022</span></a></li>
-        <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Thèse 5</span></a></li>
+        <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Solaire</span></a></li>
         <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode</span></a></li>
       </ol>
     </div>
@@ -344,11 +344,76 @@
       </p>
     </section>
 
-    <section class="these these--a-venir" id="these-5" aria-labelledby="these-5-titre">
+    <section class="these" id="these-5" aria-labelledby="these-5-titre">
       <p class="these-numero">Thèse 5</p>
-      <h2 id="these-5-titre">Énoncé à venir</h2>
-      <p class="verdict verdict--a-venir"><span aria-hidden="true">…</span> Analyse en cours</p>
-      <p>Piste prévue&nbsp;: production et parc solaires, 2015-2025.</p>
+      <h2 id="these-5-titre">«&nbsp;De 2015 à 2025, la production solaire de la Nouvelle-Aquitaine a fortement augmenté grâce à l'essor de son parc, pas grâce à un meilleur ensoleillement&nbsp;»</h2>
+      <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict proposé&nbsp;: <strong>confirmée</strong>, l'ensoleillement apparent ayant même baissé <span class="a-valider">(énoncé et verdict à valider par l'équipe)</span></p>
+
+      <p>
+        En 2015, les panneaux solaires de la région ont produit 1,8&nbsp;TWh d'électricité&nbsp;; en 2025,
+        <strong>7,5&nbsp;TWh</strong>, assez pour couvrir 18&nbsp;% de sa consommation. Deux choses peuvent faire monter
+        une production solaire&nbsp;: <strong>plus de panneaux</strong>, ou des panneaux qui produisent davantage
+        (années plus ensoleillées, meilleur matériel). La seconde se mesure par le <em>facteur de charge</em>&nbsp;: la
+        part de sa puissance maximale qu'un panneau fournit en moyenne sur l'année, nuits comprises (environ 15&nbsp;%
+        ici). Comme production = puissance installée × heures × facteur de charge, on peut dire exactement quelle part
+        de la hausse revient à chacun.
+      </p>
+
+      <!-- Figure 5.1 : D3 sur mesure, indices et décomposition -->
+      <figure class="figure" id="fig-t5-indices">
+        <h3 class="figure-titre" id="fig-t5-indices-titre">Plus de panneaux, ou plus de soleil&nbsp;?</h3>
+        <p class="figure-sous-titre">Production solaire, puissance installée en service et facteur de charge, en indice (100 = l'année de départ). Échelle logarithmique&nbsp;: un doublement fait toujours la même hauteur, et l'écart de la production se lit comme la somme des écarts du parc et du facteur de charge.</p>
+        <div class="controles controles--ligne">
+          <label>Année de départ
+            <select data-role="debut"></select>
+          </label>
+          <label>Année d'arrivée
+            <select data-role="fin"></select>
+          </label>
+        </div>
+        <p class="figure-bilan" data-role="resume" aria-live="polite"></p>
+        <div class="graphiques-lies">
+          <div class="graphique" data-role="graphique"></div>
+          <div class="panneau-verdict" data-role="panneau"></div>
+        </div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: de 2015 à 2025, la production solaire est multipliée par <strong>4,1</strong>. Le parc en service est multiplié par 4,5, et le facteur de charge baisse de 9&nbsp;%&nbsp;: le parc explique donc <strong>plus que toute</strong> la hausse (107&nbsp;%), le facteur de charge en retire un peu (−7&nbsp;%). Essayez d'autres années&nbsp;: dès qu'elles sont séparées d'au moins trois ans, la part du parc ne descend jamais sous 80&nbsp;%. Elle ne s'en approche que d'une année à la suivante, quand un été très ensoleillé (2018) suit un été ordinaire.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional (production, sommes des demi-heures) et parc régional annuel de production par filière (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these5.py</code>). Parc en service = moyenne du parc au 31&nbsp;décembre de l'année précédente et de l'année. Facteur de charge = production ÷ (parc en service × heures de l'année). Part du parc = ln(rapport des parcs) ÷ ln(rapport des productions).</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 5.2 : Plot, production réelle et production à soleil médian -->
+      <figure class="figure" id="fig-t5-production">
+        <h3 class="figure-titre">Chaque année, le soleil ne fait qu'ajuster une production portée par le parc</h3>
+        <p class="figure-sous-titre">Production solaire annuelle, en TWh. Barres&nbsp;: production réelle. Trait noir&nbsp;: ce qu'aurait produit le parc de l'année avec un ensoleillement apparent ordinaire (facteur de charge médian 2015-2025, 14,9&nbsp;%).</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: le trait suit la montée du parc, et les barres restent collées à lui. L'écart, l'effet de l'ensoleillement de l'année, ne dépasse jamais 0,25&nbsp;TWh jusqu'en 2023. En 2024, année pluvieuse, la région produit <strong>0,9&nbsp;TWh de moins</strong> que son parc ne l'aurait permis (−13&nbsp;%)&nbsp;: la production ne gagne alors que 5&nbsp;%, alors que le parc a grandi de 20&nbsp;%. En 2025, elle bondit de 29&nbsp;%.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional et parc régional annuel (ODRÉ)&nbsp;; calculs de l'équipe. Contrôle&nbsp;: depuis 2020, éCO2mix donne aussi un taux de charge, d'où l'on déduit la puissance que RTE utilise lui-même&nbsp;; elle est plus basse que le parc publié, surtout en 2024 (−10&nbsp;%, l'année où le parc a été révisé pour l'autoconsommation). Avec elle, le creux de 2024 est moins profond, et la conclusion est la même (part du parc de 2020 à 2025&nbsp;: 112&nbsp;% au lieu de 116&nbsp;%). Axe à partir de zéro.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <!-- Figure 5.3 : Plot, ensoleillement apparent mois par mois -->
+      <figure class="figure" id="fig-t5-mois">
+        <h3 class="figure-titre">Mois par mois&nbsp;: des étés plus ou moins ensoleillés, mais pas de soleil «&nbsp;en plus&nbsp;»</h3>
+        <p class="figure-sous-titre">Écart du facteur de charge de chaque mois à la médiane du même mois (2015-2025), en %. Au-dessus de zéro, les panneaux ont produit plus qu'un mois ordinaire.</p>
+        <div class="graphique" data-role="graphique"></div>
+        <figcaption>
+          <p class="lecture">Lecture&nbsp;: les mois au-dessus et au-dessous de la normale alternent, sans tendance à la hausse. Les étés 2018 et 2019 sont les plus ensoleillés (+12 et +9&nbsp;% d'avril à septembre)&nbsp;; ceux de 2024 et 2025 sont les plus faibles (−13 et −11&nbsp;%). Si le soleil avait porté la hausse de la production, on verrait l'inverse&nbsp;: des années récentes au-dessus de zéro.</p>
+          <p class="source">Source&nbsp;: RTE, éCO2mix régional et parc régional annuel (ODRÉ)&nbsp;; calculs de l'équipe. Parc du mois interpolé entre deux 31&nbsp;décembre. En hiver, la production est faible et un même écart en TWh pèse plus en %&nbsp;: les barres de décembre et janvier sont plus hautes sans compter davantage dans l'année. Le facteur de charge est un ensoleillement <em>apparent</em>&nbsp;: il mêle la météo et d'autres effets (autoconsommation non vue par le réseau, installations limitées quand les prix sont négatifs…) que nos données ne séparent pas.</p>
+          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
+        </figcaption>
+      </figure>
+
+      <p class="conclusion">
+        <strong>En résumé.</strong> En dix ans, la production solaire de la région a été multipliée par plus de quatre,
+        et c'est entièrement grâce aux nouveaux panneaux&nbsp;: la puissance installée a grandi encore un peu plus vite
+        que la production. Le soleil n'y est pour rien&nbsp;; l'ensoleillement apparent a même un peu baissé, surtout en
+        2024 et 2025, ce qui a freiné la hausse sans l'arrêter. Seule précision&nbsp;: une partie de cette baisse vient
+        sans doute de la façon de compter le parc, pas du ciel.
+      </p>
     </section>
 
     <!-- ===================================================================
