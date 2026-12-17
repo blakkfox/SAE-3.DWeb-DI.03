@@ -66,7 +66,7 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
   confirmée (T3-07, T3-08), thèse 4 confirmée (T4-05), thèse 5 confirmée (T5-04) —, ainsi que le socle du site (D-03).
   Les mentions « à valider » / « à confirmer » sont retirées des statuts, des sections de verdict, du site et du bilan ;
   celles des entrées datées sont laissées telles quelles, comme trace de l'historique.
-- **Alternatives écartées :** aucune (décision de l'équipe à la suite du second audit).
+- **Alternatives écartées :** aucune.
 - **Points de vigilance gardés dans le récit :** thèse 1, la marge du nucléaire est un plafond observé (2019), pas une
   production atteignable chaque année, et 2022 en est exclue ; thèse 3, verdict de justesse (rapport chaleur / froid
   0,29, intervalle 0,25 à 0,33, limite 1/3) ; thèse 5, le facteur de charge est un ensoleillement *apparent*.

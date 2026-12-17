@@ -358,6 +358,9 @@ button, select {
   padding: 0.3rem 0.7rem; cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
 }
+/* Sur mobile, une liste aux options longues ne doit pas élargir la page. */
+select { max-width: 100%; }
+.controles--ligne > label { max-width: 100%; }
 button:hover { background: var(--accent-doux); }
 button:hover, select:hover { border-color: var(--texte-2); }
 input[type="range"] { width: min(18rem, 100%); accent-color: var(--accent); }
@@ -372,6 +375,15 @@ output { font-weight: 700; font-variant-numeric: tabular-nums; }
 .donnees th, .donnees td { padding: 0.25rem 0.6rem; border-bottom: 1px solid var(--grille); text-align: right; white-space: nowrap; }
 .donnees th:first-child, .donnees td:first-child { text-align: left; }
 .donnees thead th { position: sticky; top: 0; background: var(--fond-graphique); }
+
+/* ---------- IAgraphie (fin du récit) ---------- */
+
+.iagraphie-tableau { overflow-x: auto; margin: 0.5rem 0 1rem; }
+.iagraphie-tableau table { border-collapse: collapse; font-size: 0.85rem; min-width: 44rem; }
+.iagraphie-tableau caption { text-align: left; color: var(--texte-2); padding-bottom: 0.25rem; }
+.iagraphie-tableau th, .iagraphie-tableau td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--grille); text-align: left; vertical-align: top; }
+.iagraphie-tableau thead th { background: var(--fond-graphique); }
+.iagraphie-tableau td:last-child { white-space: nowrap; }
 
 /* ---------- Infobulle ---------- */
 

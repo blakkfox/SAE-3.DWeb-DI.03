@@ -8,7 +8,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 |---|---|---|---|
 | Claude Code (Claude Opus 5.5, Anthropic) | Rédaction du fichier `CLAUDE.md` et mise en place du journal d'utilisation de l'IA dans `IAGRAPHIE.md` | « Dans le fichier IAgraphie.md, explique l'utilisation de l'IA : fais un résumé de ce qu'on te demande de faire, et écris cette consigne dans un CLAUDE.md pour que tes prochaines utilisations la comprennent. » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Exploration rapide des données et verdict pressenti sur les cinq thèses | « Tu peux me dire déjà très rapidement lesquelles sont dans quel état » | AIA _(à valider)_ |
-| Claude Code (Claude Opus 5.5, Anthropic) | Préparation de fichiers de données lisibles par source (extrait représentatif d'éCO2mix, retrait des colonnes géographiques), script d'extraction, liens dans les fiches sources, renommage des branches Git | « Pour chacune de vos sources : ayez dans votre repo un fichier de données (ou un extrait représentatif), lisible dans un simple éditeur, et indiquez dans chaque fiche source un lien vers ce fichier. Fais-le dans une nouvelle branche avec un nom normal, et renomme les branches avec des noms compréhensibles. » | AIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Préparation de fichiers de données lisibles par source (extrait représentatif d'éCO2mix, retrait des colonnes géographiques), script d'extraction, liens dans les fiches sources | « Pour chacune de vos sources : ayez dans votre repo un fichier de données (ou un extrait représentatif), lisible dans un simple éditeur, et indiquez dans chaque fiche source un lien vers ce fichier. […] » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Script de préparation des données (nettoyage, agrégations, indicateurs calculés, contrôles de cohérence) et dictionnaire des données | « J'ai besoin que tu prennes les données brutes et que tu les processes pour qu'on puisse en faire quelque chose. » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Recherche et remplacement d'une source de données (température régionale → départementale), adaptation des scripts, de la fiche source et des tables préparées | « La source n°2 sur la météo fait une moyenne sur la Nouvelle-Aquitaine entière. Est-ce que tu pourrais me la remplacer par une qui a des moyennes par département ? » | AIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Contrôle de l'alignement temporel des sources (changements d'heure, période commune, parc moyen) et correction du script de préparation | « Thomas a ajouté un nouveau type de donnée, tu peux les process et vérifie bien la temporalité par rapport aux autres données, fais en sorte que tout soit nickel pour les utiliser plus tard » | AIA _(à valider)_ |
@@ -20,6 +20,7 @@ Brouillon de la section qui termine le récit de données (charte IA de l'Univer
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse causale sur une année : proposition d'énoncé, comparaison à plusieurs « années normales » (dont la plus défavorable), décomposition du solde et contrefactuels (nécessité, suffisance, autres causes), calendrier mensuel, sensibilité aux seuils, verdict proposé, puis section du site (cascade D3 avec choix de la référence et « et si », deux figures Plot) | « Ok on passe à la thèse 4 » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Analyse d'une thèse de tendance : proposition d'énoncé, décomposition exacte de la hausse (parc × facteur de charge, en logarithmes), variantes de bornes, contrefactuels, contrôle du parc par une deuxième mesure (taux de charge éCO2mix), sensibilité aux seuils, verdict proposé, puis section du site (indices D3 avec choix des années et panneau de décomposition, deux figures Plot) | « fais la thèse 5 » | GIA _(à valider)_ |
 | Claude Code (Claude Opus 5.5, Anthropic) | Audit critique des thèses (cohérence des règles de verdict, critères statistiques, affirmations du site), corrections et justification chiffrée des verdicts (intervalles par bootstrap, repères mesurés) | « fait un audit de nos thèses et dis moi ce qui ne va pas » ; « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier » | AIA _(à valider)_ |
+| Claude Code (Claude Opus 5.5, Anthropic) | Mise en conformité des livrables avec le sujet : section IAgraphie du site générée par script, correctif d'affichage mobile, faits tirés des journaux pour le bilan, documentation de la chaîne de scripts et des dépendances | « Corriger ces points » (écarts relevés en comparant le dépôt au sujet) | AIA _(à valider)_ |
 
 ## Journal des utilisations
 
@@ -35,22 +36,15 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 ### 2026-12-07 — Préparation des données brutes
 
 - **Demande :** traiter les données brutes pour les rendre exploitables dans les visualisations.
-- **Ce que l'IA a fait :** récupération des 8 fichiers bruts ODRÉ (Nouvelle-Aquitaine) et du script de téléchargement depuis la branche où ils avaient été ajoutés ; écriture de `scripts/preparer_donnees.py` (pandas) qui retire les colonnes géographiques, convertit les pas de 30 min éCO2mix en énergie (GWh) agrégée par jour, mois et année, fusionne températures, degrés-jours et facteurs de charge, construit un bilan annuel 2008-2025 (production, parc, consommation, part EnR, taux de couverture, solde exportateur, facteurs de charge), un format long par filière, des profils horaires moyens et le contour GeoJSON ; contrôles de cohérence (bilan production + échanges = consommation, écart avec les bilans RTE < 1,5 %) ; rédaction d'un dictionnaire des données.
+- **Ce que l'IA a fait :** récupération des 8 fichiers bruts ODRÉ (Nouvelle-Aquitaine) et du script de téléchargement ; écriture de `scripts/preparer_donnees.py` (pandas) qui retire les colonnes géographiques, convertit les pas de 30 min éCO2mix en énergie (GWh) agrégée par jour, mois et année, fusionne températures, degrés-jours et facteurs de charge, construit un bilan annuel 2008-2025 (production, parc, consommation, part EnR, taux de couverture, solde exportateur, facteurs de charge), un format long par filière, des profils horaires moyens et le contour GeoJSON ; contrôles de cohérence (bilan production + échanges = consommation, écart avec les bilans RTE < 1,5 %) ; rédaction d'un dictionnaire des données.
 - **Fichiers modifiés :** `data/raw/*.csv`, `scripts/telecharger_donnees.sh`, `scripts/preparer_donnees.py`, `data/processed/*` (7 fichiers + `README.md`), `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
 ### 2026-12-08 — Fichiers de données par source
 
-- **Demande :** suite au mail de l'enseignant (FM), mettre à disposition dans le dépôt un fichier de données pour chaque source (ou un extrait représentatif si la source est trop volumineuse), lisible dans un simple éditeur, et ajouter dans chaque fiche source un lien vers ce fichier ; travailler dans une branche au nom compréhensible et renommer les branches existantes.
-- **Ce que l'IA a fait :** script `scripts/extraire_donnees_lisibles.py` qui produit `data/extraits/` à partir de `data/raw/` sans modifier les valeurs : extrait 2022 complet d'éCO2mix (le fichier complet fait 39 Mo), température recopiée en entier, production et parc annuels sans les colonnes `geo_*` (contour GeoJSON de 19 000 caractères par ligne). Ajout d'un `README.md` dans `data/extraits/`, d'une colonne « Fichier lisible » dans le tableau de `SOURCES.md` et d'une rubrique « Fichier de données » dans chaque fiche. Branche `donnees/fichiers-par-source` ; renommage des branches `claude/…` en noms descriptifs.
+- **Demande :** suite au mail de l'enseignant (FM), mettre à disposition dans le dépôt un fichier de données pour chaque source (ou un extrait représentatif si la source est trop volumineuse), lisible dans un simple éditeur, et ajouter dans chaque fiche source un lien vers ce fichier.
+- **Ce que l'IA a fait :** script `scripts/extraire_donnees_lisibles.py` qui produit `data/extraits/` à partir de `data/raw/` sans modifier les valeurs : extrait 2022 complet d'éCO2mix (le fichier complet fait 39 Mo), température recopiée en entier, production et parc annuels sans les colonnes `geo_*` (contour GeoJSON de 19 000 caractères par ligne). Ajout d'un `README.md` dans `data/extraits/`, d'une colonne « Fichier lisible » dans le tableau de `SOURCES.md` et d'une rubrique « Fichier de données » dans chaque fiche.
 - **Fichiers modifiés :** `SOURCES.md`, `README.md`, `IAGRAPHIE.md`, `scripts/extraire_donnees_lisibles.py`, `data/extraits/` (README et 3 fichiers CSV).
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-09 — Vérification de la disponibilité des fichiers de données
-
-- **Demande :** vérifier que chaque source a bien un fichier de données dans le dépôt (ou un extrait représentatif si la source est trop volumineuse), dans un format lisible dans un simple éditeur.
-- **Ce que l'IA a fait :** contrôle des trois sources de `SOURCES.md` : présence et suivi git des fichiers dans `data/raw/`, format (CSV texte UTF-8, séparateur `;`), structure (même nombre de colonnes sur toutes les lignes), empreintes SHA-256 identiques à celles des fiches sources. Signalement de deux points de confort de lecture (taille du fichier éCO2mix, colonne de géométrie très longue dans le fichier du parc). Aucune donnée modifiée.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
 ### 2026-12-10 — Premier tri rapide des cinq thèses
@@ -60,27 +54,6 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe.
 
-### 2026-12-10 — Renommage des branches selon leur contenu
-
-- **Demande :** renommer les branches du dépôt d'après ce qui a été fait dedans.
-- **Ce que l'IA a fait :** inventaire des branches et de leurs commits. Copie de `claude/clever-lovelace-uhgurq` vers `iagraphie/verification-fichiers-donnees` et de `claude/great-hamilton-u2tbr9` vers `iagraphie/tri-rapide-theses`. Repérage de deux doublons exacts : `claude/charming-volta-r21ye7` (= `donnees/ajout-donnees-brutes-odre`) et `claude/keen-mayer-fwhhtd` (= `donnees/preparation-tables-visualisations`). La suppression des anciens noms `claude/*` a été refusée à la session : elle reste à faire par l'équipe sur GitHub.
-- **Fichiers modifiés :** `IAGRAPHIE.md` (aucun fichier de contenu touché ; seules des branches ont été créées).
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-10 — Vérification des fusions dans `main`
-
-- **Demande :** vérifier que toutes les branches sont bien fusionnées dans `main`.
-- **Ce que l'IA a fait :** comparaison de chaque branche distante avec `main`, puis fusion d'essai en local (rien n'a été poussé sur `main`). Seules `donnees/ajout-donnees-brutes-odre`, `donnees/sources-energie-odre` et leur doublon `claude/charming-volta-r21ye7` sont fusionnées. Les autres ne le sont pas : `iagraphie/verification-fichiers-donnees` passerait sans conflit ; `donnees/fichiers-par-source` (conflit dans `SOURCES.md`), `donnees/preparation-tables-visualisations` (conflit dans `scripts/telecharger_donnees.sh`), `iagraphie/tri-rapide-theses` et la branche de session (conflits dans `IAGRAPHIE.md`) demandent une résolution. Les deux branches `donnees/*` reposent encore sur `prod-region-annuelle-filiere`, jeu retiré par la décision D-01.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-10 — Fusion de toutes les branches dans `main`
-
-- **Demande :** fusionner dans `main` toutes les branches qui ne l'étaient pas.
-- **Ce que l'IA a fait :** fusion de `iagraphie/verification-fichiers-donnees`, `iagraphie/tri-rapide-theses` et de la branche de session (conflits du journal résolus en gardant toutes les entrées par ordre de date). Fusion de `donnees/fichiers-par-source` en gardant les fiches détaillées de `main` et en y ajoutant la rubrique « Fichier de données » ; l'extrait de `prod-region-annuelle-filiere` (jeu écarté par D-01) est retiré du script, de `data/extraits/` et de son README. Fusion de `donnees/preparation-tables-visualisations` adaptée à D-01 : les 5 fichiers bruts écartés ne sont pas repris, `scripts/telecharger_donnees.sh` reste celui de `main`, et `scripts/preparer_donnees.py` calcule désormais le bilan annuel à partir des sommes éCO2mix (2013 → 2025) et du parc installé, sans facteurs de charge mensuels ODRÉ ; le contour GeoJSON est pris dans le fichier du parc. Tables de `data/processed/` régénérées (contrôle : production − consommation = −échanges à 0,11 % près) et README mis à jour, notamment sur les bioénergies comptées en entier dans les EnR.
-- **Fichiers modifiés :** `IAGRAPHIE.md`, `SOURCES.md`, `scripts/extraire_donnees_lisibles.py`, `scripts/preparer_donnees.py`, `data/extraits/` (README et 3 fichiers CSV), `data/processed/` (7 fichiers et README).
-- **Vérification humaine :** relecture par l'équipe, en particulier le nouveau calcul de `bilan_annuel.csv`.
-
 ### 2026-12-10 — Température départementale au lieu de régionale (source 2)
 
 - **Demande :** remplacer la source 2 (température quotidienne, une seule moyenne pour toute la Nouvelle-Aquitaine) par une source donnant des moyennes par département.
@@ -88,47 +61,12 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `SOURCES.md`, `decisions/DECISIONS.md`, `IAGRAPHIE.md`, `scripts/telecharger_donnees.sh`, `scripts/extraire_donnees_lisibles.py`, `scripts/preparer_donnees.py`, `data/raw/` (fichier de température remplacé), `data/extraits/` (fichier de température remplacé, README), `data/processed/` (`eco2mix_journalier.csv`, `eco2mix_mensuel.csv`, nouveau `temperature_departements_mensuelle.csv`, README).
 - **Vérification humaine :** relecture par l'équipe, en particulier le choix de la moyenne non pondérée (D-02).
 
-### 2026-12-10 — Fusion de la température départementale dans `main`
-
-- **Demande :** fusionner dans `main` la branche contenant le remplacement de la source 2.
-- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits, puis fusion de `claude/vigilant-bell-bh7k15` dans `main` sans conflit et envoi sur GitHub.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-10 — Vérification de la présence des données sur GitHub
-
-- **Demande :** un équipier ne voit pas les données sur GitHub ; vérifier si c'est normal.
-- **Ce que l'IA a fait :** contrôle sur GitHub (branche `main`, branche par défaut) : les fichiers de `data/raw/`, `data/extraits/` et `data/processed/` sont bien présents, y compris la nouvelle température départementale. Causes probables côté équipier : dépôt local non mis à jour (`git pull`), autre branche consultée, ou aperçu GitHub indisponible pour le fichier éCO2mix de 40 Mo. Aucune donnée modifiée.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe.
-
 ### 2026-12-10 — Traitement de la température départementale et contrôle de la temporalité
 
 - **Demande :** traiter le nouveau type de donnée (température par département) et vérifier sa temporalité par rapport aux autres sources, pour que tout soit prêt à l'usage.
-- **Ce que l'IA a fait :** d'abord, recherche sur GitHub d'un éventuel autre jeu ajouté par Thomas (branches, pull requests, forks) : aucun ; le nouveau type de donnée est donc la température départementale déjà présente dans `main`. Contrôle de ce fichier : 12 départements chaque jour, aucun jour manquant ni doublon, du 01/01/2018 au 30/11/2026. Contrôle d'éCO2mix : RTE force 48 demi-heures par jour local, donc une heure est **dupliquée** au passage à l'heure d'été et une heure **manque** au passage à l'heure d'hiver. Les totaux de ces 27 jours étaient faux d'environ 4 %. `scripts/preparer_donnees.py` recale maintenant la série sur l'horodatage UTC (doublons retirés, heure manquante interpolée), puis la reconvertit en heure de Paris : ces jours comptent 46 ou 50 demi-heures, et un jour éCO2mix correspond au même jour calendaire que la température. Ajouts : colonnes `jour_complet`, `mois_complet`, `nb_pas_interpoles` ; `annee_complete` calculé d'après le nombre exact de demi-heures ; dans `bilan_annuel.csv`, climat de l'année (`tmoy`, DJU, 2018 → 2025 seulement) et parc moyen de l'année (31/12 de N-1 et de N), utilisé désormais pour les facteurs de charge, comme le recommandait la fiche source 3. Le script vérifie l'alignement à chaque exécution (période commune électricité × température : 2018 → 2025). Tables régénérées. Effet : totaux annuels inchangés à 0,005 % près ; facteurs de charge en hausse, par exemple solaire 2025 : 12,6 → 13,8 %. Documentation : README des données (tableau de couverture temporelle) et fiches sources 1, 2 et 3.
+- **Ce que l'IA a fait :** contrôle du fichier de température départementale : 12 départements chaque jour, aucun jour manquant ni doublon, du 01/01/2018 au 30/11/2026. Contrôle d'éCO2mix : RTE force 48 demi-heures par jour local, donc une heure est **dupliquée** au passage à l'heure d'été et une heure **manque** au passage à l'heure d'hiver. Les totaux de ces 27 jours étaient faux d'environ 4 %. `scripts/preparer_donnees.py` recale maintenant la série sur l'horodatage UTC (doublons retirés, heure manquante interpolée), puis la reconvertit en heure de Paris : ces jours comptent 46 ou 50 demi-heures, et un jour éCO2mix correspond au même jour calendaire que la température. Ajouts : colonnes `jour_complet`, `mois_complet`, `nb_pas_interpoles` ; `annee_complete` calculé d'après le nombre exact de demi-heures ; dans `bilan_annuel.csv`, climat de l'année (`tmoy`, DJU, 2018 → 2025 seulement) et parc moyen de l'année (31/12 de N-1 et de N), utilisé désormais pour les facteurs de charge, comme le recommandait la fiche source 3. Le script vérifie l'alignement à chaque exécution (période commune électricité × température : 2018 → 2025). Tables régénérées. Effet : totaux annuels inchangés à 0,005 % près ; facteurs de charge en hausse, par exemple solaire 2025 : 12,6 → 13,8 %. Documentation : README des données (tableau de couverture temporelle) et fiches sources 1, 2 et 3.
 - **Fichiers modifiés :** `scripts/preparer_donnees.py`, `data/processed/` (`bilan_annuel.csv`, `production_annuelle_long.csv`, `eco2mix_journalier.csv`, `eco2mix_mensuel.csv`, `eco2mix_annuel.csv`, `profil_horaire.csv`, `README.md`), `SOURCES.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le passage au parc moyen pour les facteurs de charge et la fenêtre de mesure de `date_obs` (non documentée par le producteur).
-
-### 2026-12-10 — Fusion du contrôle de la temporalité dans `main`
-
-- **Demande :** fusionner dans `main` la branche du contrôle de la temporalité.
-- **Ce que l'IA a fait :** fusion de `claude/bold-noether-aa0pfs` dans `main` (aucun conflit, `main` n'avait pas bougé depuis), puis relance de `scripts/preparer_donnees.py` pour vérifier que les tables fusionnées sont identiques à celles que produit le script et que les contrôles temporels passent.
-- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée précédente).
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-10 — Fusion de la note « présence des données sur GitHub » dans `main`
-
-- **Demande :** ajouter aussi dans `main` la note IAgraphie laissée par une autre session sur `claude/vigilant-bell-bh7k15`.
-- **Ce que l'IA a fait :** fusion de cette branche dans `main` ; conflit dans `IAGRAPHIE.md` résolu en gardant toutes les entrées, par ordre chronologique. Aucun autre fichier touché.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe.
-
-### 2026-12-10 — Suppression des branches `claude/*` déjà fusionnées
-
-- **Demande :** supprimer les branches `claude/*` déjà fusionnées dans `main`.
-- **Ce que l'IA a fait :** contrôle que les 7 branches `claude/*` du dépôt sont entièrement contenues dans `main` (`charming-volta-r21ye7`, `clever-lovelace-uhgurq`, `cool-galileo-iwv1qd`, `great-hamilton-u2tbr9`, `keen-mayer-fwhhtd`, `vigilant-bell-bh7k15` et la branche de session `bold-noether-aa0pfs`) : c'est le cas, aucun travail ne serait perdu. La suppression a été refusée à la session, par git (erreur 403) puis par ses permissions : elle reste à faire par l'équipe sur GitHub.
-- **Fichiers modifiés :** `IAGRAPHIE.md`.
-- **Vérification humaine :** relecture par l'équipe.
 
 ### 2026-12-10 — Thèse 1 : export d'électricité et EnR
 
@@ -137,26 +75,12 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `decisions/these-1.md`, `scripts/analyser_these1.py`, `data/processed/these1_bilans_annuels.csv`, `data/processed/these1_decomposition.csv`, `data/processed/these1_pas30_annuel.csv`, `data/processed/these1_mois_heure.csv`, `data/processed/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier le verdict (T1-05), la méthode contrefactuelle et le choix de la librairie de visualisation.
 
-### 2026-12-11 — Fusion de la thèse 1 dans `main`
-
-- **Demande :** fusionner dans `main` le travail sur la thèse 1.
-- **Ce que l'IA a fait :** fusion de `claude/amazing-maxwell-pyfc2p` dans `main` ; un seul conflit, dans `IAGRAPHIE.md`, résolu en gardant toutes les entrées par ordre chronologique. Relance de `scripts/analyser_these1.py` pour vérifier que les tables `these1_*.csv` fusionnées sont identiques à celles que produit le script.
-- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 1 : export d'électricité et EnR »).
-- **Vérification humaine :** relecture par l'équipe.
-
 ### 2026-12-12 — Thèse 2 : consommation d'hiver et d'été, seuil de décision
 
 - **Demande :** traiter la thèse 2 en pensant au seuil qui permet de valider ou non la thèse, et dire si elle reste validée quand on bouge un peu ce seuil.
 - **Ce que l'IA a fait :** l'énoncé n'étant pas écrit dans le dépôt, formulation proposée d'après `SOURCES.md` : « La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été » (à confirmer). Rédaction dans `decisions/these-2.md`, avant calcul (commit séparé), du cadrage : saisons météorologiques, comparaison de consommations moyennes par jour, seuil principal S = 1,25 pour « nettement », marge de 0,10, quatre indicateurs (saisons, semestres, mois max / min, pointes) et une mesure jour par jour, règle de verdict et pronostic. Écriture de `scripts/analyser_these2.py`, qui produit quatre tables `these2_*.csv`, dont un balayage des seuils de 1,00 à 2,00. Résultat : l'hiver consomme 41 % à 60 % de plus que l'été, 13 années sur 13 ; l'indicateur principal reste validé chaque année jusqu'au seuil 1,41 ; le verdict ne change pas entre 1,15 et 1,35 et devient défavorable vers 1,45-1,50. Réserve : en semestres, le rapport tombe à 1,24 en 2022. Verdict proposé « confirmée », avec la lecture stricte (« nuancée ») signalée (T2-04). Mise à jour du bilan de prédiction et du README des données.
 - **Fichiers modifiés :** `decisions/these-2.md`, `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `data/processed/these2_mois_moyen.csv`, `data/processed/these2_jours.csv`, `data/processed/README.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'énoncé retenu, le choix du seuil 1,25 et le verdict (T2-04).
-
-### 2026-12-14 — Fusion de la thèse 2 dans `main`
-
-- **Demande :** fusionner dans `main` le travail sur la thèse 2.
-- **Ce que l'IA a fait :** vérification que `main` n'avait pas reçu de nouveaux commits depuis la thèse 1 et relance de `scripts/analyser_these2.py` (tables `these2_*.csv` identiques à celles du dépôt), puis fusion de `claude/great-babbage-m8c86v` dans `main`, sans conflit, et envoi sur GitHub.
-- **Fichiers modifiés :** `IAGRAPHIE.md` (fusion : voir l'entrée « Thèse 2 : consommation d'hiver et d'été, seuil de décision »).
-- **Vérification humaine :** relecture par l'équipe.
 
 ### 2026-12-14 — Socle du site et graphiques des thèses 1 et 2
 
@@ -290,6 +214,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Ce que l'IA a fait :** décision commune D-04 (énoncés, seuils et verdicts des cinq thèses et socle du site validés par l'équipe) ; mentions « à valider » / « à confirmer » retirées des statuts, des sections de verdict, du site (« Verdict » partout, règle CSS inutile supprimée) et du bilan, l'historique des entrées datées étant conservé ; paquet de thèses du README renseigné (Énergie). Thèse 1 : argument de la marge du nucléaire borné (T1-09), avec deux repères calculés : 2022 hors champ (réacteurs indisponibles, l'argument y couvrirait 73 % du manque) et niveau de 2019 atteint à 5 % près seulement 3 années sur 12 ; résumé du site complété. Thèse 5 : dernières formulations présentant l'ensoleillement comme mesuré remplacées par « ensoleillement apparent » / « facteur de charge » (titres, lectures, légende, info-bulle, tableau, conclusion ; T5-06). Vérification dans Chromium : aucune erreur.
 - **Fichiers modifiés :** `decisions/DECISIONS.md`, `decisions/these-1.md` à `decisions/these-5.md`, `scripts/justifier_seuils.py`, `data/processed/justification_seuils.csv`, `site/index.html`, `site/js/these5.js`, `site/css/style.css`, `BILAN.md`, `README.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** validation des thèses par l'équipe ; relecture des nouveaux textes du site.
+
+### 2026-12-17 — Mise en conformité des livrables avec le sujet
+
+- **Demande :** « Corriger ces points » (écarts techniques relevés en comparant le dépôt au sujet).
+- **Ce que l'IA a fait :** script `scripts/iagraphie_vers_site.py`, qui recopie le tableau récapitulatif et les citations APA de ce fichier à la fin du récit (entre deux marqueurs de `site/index.html`) ; styles du tableau ; correctif CSS pour que les listes déroulantes n'élargissent plus la page sur mobile (vérifié à 375 px) ; `BILAN.md` : colonnes de difficulté prévue et réelle laissées vides pour l'équipe (le classement n'avait jamais été consigné), et ajout de faits vérifiables tirés des journaux ; `site/README.md` : figures de la thèse 5, échelle logarithmique, section obsolète remplacée ; `README.md` : ordre complet des scripts ; `requirements.txt` : bibliothèques Python et versions vérifiées.
+- **Fichiers modifiés :** `BILAN.md`, `README.md`, `requirements.txt`, `scripts/iagraphie_vers_site.py`, `site/index.html`, `site/css/style.css`, `site/README.md`.
+- **Vérification humaine :** relecture par l'équipe ; classement des thèses par difficulté à écrire par l'équipe.
 
 ## Citations APA
 

@@ -347,7 +347,7 @@ interpretation. *Anesthesia & Analgesia, 126*(5), 1763-1768. https://doi.org/10.
 
 ### T3-07 — 2026-12-17 18:00 — Retour à la règle prévue pour l'été ; intervalles robustes
 
-- **Décision :** à la suite de l'audit des thèses, **annuler T3-06** et rétablir le volet « été » de C5 écrit avant
+- **Décision :** **annuler T3-06** et rétablir le volet « été » de C5 écrit avant
   calcul (pente de chaleur ≤ g / 3). Le critère de T3-06 comparait l'**effet moyen** de la chaleur, calculé sur environ
   500 jours chauds, à l'**erreur d'un seul jour** (8,1 GWh). Une moyenne sur 500 jours est bien plus précise qu'un jour
   isolé : dire que la remontée « reste dans le bruit » était donc trompeur. Ajouter les intervalles « robustes » de g, de

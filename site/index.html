@@ -431,7 +431,7 @@
          Méthode, sources, IAgraphie
          =================================================================== -->
     <section class="these" id="methode" aria-labelledby="methode-titre">
-      <h2 id="methode-titre">Méthode et sources</h2>
+      <h2 id="methode-titre">Méthode, sources et IAgraphie</h2>
       <ul>
         <li><strong>Électricité&nbsp;:</strong> RTE, <em>Données éCO2mix régionales consolidées et définitives</em>, Nouvelle-Aquitaine, pas de 30&nbsp;minutes, 2013-2025 (<a href="https://odre.opendatasoft.com/explore/dataset/eco2mix-regional-cons-def/">ODRÉ</a>).</li>
         <li><strong>Température&nbsp;:</strong> Weathernews France, <em>Température quotidienne départementale</em>, 12 départements, 2018-2025 (<a href="https://odre.opendatasoft.com/explore/dataset/temperature-quotidienne-departementale/">ODRÉ</a>).</li>
@@ -450,10 +450,40 @@
         de 2&nbsp;°C qui résument les jours).
       </p>
       <h3>IAgraphie</h3>
+      <!-- IAGRAPHIE:debut -->
       <p>
-        <em>Section à reprendre de <code>IAGRAPHIE.md</code> en fin de projet</em> (outils, nature de l'apport, prompts,
-        degré d'usage, citation APA).
+        Ce que l'IA a produit pour exécuter les décisions de l'équipe (les décisions elles-mêmes sont dans les
+        journaux de décisions du dépôt). Degré d'intervention&nbsp;: <abbr title="non-recours à l'IA">NIA</abbr>,
+        <abbr title="aidé par l'IA">AIA</abbr>, <abbr title="généré par l'IA">GIA</abbr>.
       </p>
+      <div class="iagraphie-tableau" tabindex="0" role="region" aria-label="Tableau récapitulatif de l'IAgraphie, défilant">
+        <table>
+          <caption>Tableau récapitulatif des usages de l'IA</caption>
+          <thead><tr><th scope="col">Outil (modèle et version)</th><th scope="col">Nature de l'apport</th><th scope="col">Prompt principal</th><th scope="col">Degré (NIA / AIA / GIA)</th></tr></thead>
+          <tbody>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Rédaction du fichier <code>CLAUDE.md</code> et mise en place du journal d'utilisation de l'IA dans <code>IAGRAPHIE.md</code></td><td>« Dans le fichier IAgraphie.md, explique l'utilisation de l'IA : fais un résumé de ce qu'on te demande de faire, et écris cette consigne dans un CLAUDE.md pour que tes prochaines utilisations la comprennent. »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Exploration rapide des données et verdict pressenti sur les cinq thèses</td><td>« Tu peux me dire déjà très rapidement lesquelles sont dans quel état »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Préparation de fichiers de données lisibles par source (extrait représentatif d'éCO2mix, retrait des colonnes géographiques), script d'extraction, liens dans les fiches sources</td><td>« Pour chacune de vos sources : ayez dans votre repo un fichier de données (ou un extrait représentatif), lisible dans un simple éditeur, et indiquez dans chaque fiche source un lien vers ce fichier. […] »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Script de préparation des données (nettoyage, agrégations, indicateurs calculés, contrôles de cohérence) et dictionnaire des données</td><td>« J'ai besoin que tu prennes les données brutes et que tu les processes pour qu'on puisse en faire quelque chose. »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Recherche et remplacement d'une source de données (température régionale → départementale), adaptation des scripts, de la fiche source et des tables préparées</td><td>« La source n°2 sur la météo fait une moyenne sur la Nouvelle-Aquitaine entière. Est-ce que tu pourrais me la remplacer par une qui a des moyennes par département ? »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Contrôle de l'alignement temporel des sources (changements d'heure, période commune, parc moyen) et correction du script de préparation</td><td>« Thomas a ajouté un nouveau type de donnée, tu peux les process et vérifie bien la temporalité par rapport aux autres données, fais en sorte que tout soit nickel pour les utiliser plus tard »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse : cadrage et critères de verdict, pronostic, script de calcul (bilans contrefactuels, décomposition, pas de 30 min), verdict proposé dans le journal de décisions</td><td>« Ok maintenant les données sont normalement toutes processed. On va commencer à répondre aux thèses proposées. Commençons par la thèse 1 »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse avec seuil de décision : choix et justification du seuil, indicateurs, test de sensibilité du verdict au seuil, verdict proposé</td><td>« Peux-tu nous faire la deuxième thèse ? Pense au facteur de seuil pour valider ou non la thèse. Si on bouge un peu ce seuil, est-ce que la thèse est toujours validée ou non ? »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Construction du socle du site (structure HTML, styles, chargement des données, composants communs) et des visualisations des thèses 1 et 2 (deux en D3 sur mesure avec interactions, quatre en Observable Plot), selon les exigences techniques du sujet</td><td>« On va commencer à construire le site où on va y mettre les thèses avec les graphiques qui leur correspondent. Déjà construis la base utilisable du site, dans un dossier /site. » puis les exigences techniques (visualisations sur mesure, interaction, honnêteté graphique, accessibilité)</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Navigation du site par onglets (une thèse affichée à la fois) et refonte visuelle (en-tête, menu, cartes, mise en forme)</td><td>« Quand on arrive sur le site on est bien sur thèse 1, par contre quand on clique sur thèse 2 dans le menu ça enlève la thèse 1 et fais apparaitre l'autre. Et de plus bien que le site soit majoritairement informatif on aimerait qu'il soit un peu plus joli »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse de relation entre deux grandeurs : proposition d'énoncé, modèle statistique en coude (température de bascule estimée, correction du jour de la semaine et des fériés), test « à saison égale », sensibilité du verdict aux seuils, verdict proposé, puis section du site (nuage de points D3 avec curseur de bascule et deux figures Plot)</td><td>« fait la thèse 3 »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse causale sur une année : proposition d'énoncé, comparaison à plusieurs « années normales » (dont la plus défavorable), décomposition du solde et contrefactuels (nécessité, suffisance, autres causes), calendrier mensuel, sensibilité aux seuils, verdict proposé, puis section du site (cascade D3 avec choix de la référence et « et si », deux figures Plot)</td><td>« Ok on passe à la thèse 4 »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse de tendance : proposition d'énoncé, décomposition exacte de la hausse (parc × facteur de charge, en logarithmes), variantes de bornes, contrefactuels, contrôle du parc par une deuxième mesure (taux de charge éCO2mix), sensibilité aux seuils, verdict proposé, puis section du site (indices D3 avec choix des années et panneau de décomposition, deux figures Plot)</td><td>« fais la thèse 5 »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Audit critique des thèses (cohérence des règles de verdict, critères statistiques, affirmations du site), corrections et justification chiffrée des verdicts (intervalles par bootstrap, repères mesurés)</td><td>« fait un audit de nos thèses et dis moi ce qui ne va pas » ; « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier »</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Mise en conformité des livrables avec le sujet : section IAgraphie du site générée par script, correctif d'affichage mobile, faits tirés des journaux pour le bilan, documentation de la chaîne de scripts et des dépendances</td><td>« Corriger ces points » (écarts relevés en comparant le dépôt au sujet)</td><td>AIA <em>(à valider)</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h4>Citation des outils (APA)</h4>
+      <ul>
+        <li>Anthropic. (2026). <em>Claude Code</em> (Claude Opus 5.5) [Modèle de langage]. <a href="https://claude.com/claude-code">https://claude.com/claude-code</a></li>
+      </ul>
+      <!-- IAGRAPHIE:fin -->
     </section>
   </main>
 

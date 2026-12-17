@@ -74,11 +74,15 @@ python3 scripts/copier_donnees_site.py
 | 4.1 Cascade du solde, d'une année normale à 2022 | **D3 sur mesure** | **choix de l'année « normale »** (médiane, 2021, 2019, avant, après, minimums, année fictive la plus défavorable) : la cascade se recalcule ; bouton **« Et si le nucléaire avait produit normalement ? »** ; **vue liée** : part de la bascule due au nucléaire pour chaque référence face au seuil de 2/3 ; marches atteignables au clavier |
 | 4.2 Nucléaire mois par mois, 2021-2023 face aux autres années | Observable Plot | survol détaillé |
 | 4.3 Solde mensuel 2020-2024 | Observable Plot | survol détaillé |
+| 5.1 Production, parc et facteur de charge en indice | **D3 sur mesure** | **choix des années de départ et d'arrivée** : les indices et le panneau de décomposition (part de la hausse due au parc / au facteur de charge) se recalculent ; années atteignables au clavier ; survol détaillé |
+| 5.2 Production solaire réelle et production à ensoleillement apparent ordinaire | Observable Plot | survol détaillé |
+| 5.3 Écart mensuel du facteur de charge | Observable Plot | survol détaillé |
 
 **Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). L'écart
 hiver / été de la figure 2.2 est exprimé en « % de plus en hiver », ce qui permet aussi un axe à partir de 0. Échelle
 verticale fixe dans la figure 1.1 quand on retire des filières ; même axe
-horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre indicateurs dans la figure 2.2 ; axes fixes (−4 à 32 °C, 0 à 230 GWh) dans la figure 3.1 quel que soit le réglage ; même échelle verticale pour toutes les références et pour le « et si » dans la figure 4.1. Chaque figure indique son unité, sa source et sa période.
+horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour les quatre indicateurs dans la figure 2.2 ; axes fixes (−4 à 32 °C, 0 à 230 GWh) dans la figure 3.1 quel que soit le réglage ; même échelle verticale pour toutes les références et pour le « et si » dans la figure 4.1. Échelle logarithmique dans la
+figure 5.1 (indices de croissance : un doublement fait toujours la même hauteur), annoncée dans le sous-titre. Chaque figure indique son unité, sa source et sa période.
 
 **Accessibilité.**
 - Palette des filières validée pour le daltonisme (deutéranopie, protanopie, tritanopie), en clair et en sombre
@@ -91,10 +95,22 @@ horizontal pour les deux saisons dans la figure 2.3 ; même axe vertical pour le
 - Alternative textuelle : chaque figure a une phrase « Lecture », un `aria-label` / une description et un tableau de
   données dépliable. Les résumés qui changent avec les commandes sont annoncés (`aria-live`).
 
-## Ajouter une thèse (3, 4 ou 5)
+## Mettre à jour la section IAgraphie
 
-1. Ajouter ses tables dans la liste de `scripts/copier_donnees_site.py`, puis lancer le script.
-2. Remplacer la section `these--a-venir` correspondante dans `index.html` (copier la structure d'une `<figure>` de
-   la thèse 1 ou 2 : titre, sous-titre avec unité, `data-role="graphique"`, lecture, source, tableau).
-3. Créer `js/theseN.js` avec une fonction `initTheseN()` (s'inspirer de `these2.js`), et l'ajouter dans `js/main.js`.
+La section IAgraphie qui termine le récit est une **copie** du tableau récapitulatif et des citations APA de
+`IAGRAPHIE.md`. Après chaque modification de `IAGRAPHIE.md` :
+
+```bash
+python3 scripts/iagraphie_vers_site.py
+```
+
+Le script remplace ce qui se trouve entre les marqueurs `<!-- IAGRAPHIE:debut -->` et `<!-- IAGRAPHIE:fin -->` de
+`index.html` : ne pas modifier cette partie à la main.
+
+## Modifier une thèse ou ajouter une figure
+
+1. Ajouter les tables utilisées dans la liste de `scripts/copier_donnees_site.py`, puis lancer le script.
+2. Dans `index.html`, copier la structure d'une `<figure>` existante (titre, sous-titre avec unité,
+   `data-role="graphique"`, lecture, source, tableau).
+3. Le code des graphiques d'une thèse est dans `js/theseN.js` (fonction `initTheseN()`, appelée par `js/main.js`).
 4. Utiliser les couleurs de `css/style.css` (`couleur("--serie-1")`…) : ne pas écrire de code couleur dans le JS.

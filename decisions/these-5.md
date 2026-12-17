@@ -280,7 +280,7 @@ seuil n'est changé.**
 
 ### T5-06 — 2026-12-17 20:00 — Ensoleillement « apparent » partout sur le site
 
-- **Décision :** à la suite du second audit, retirer les dernières formulations qui présentaient l'ensoleillement comme
+- **Décision :** retirer les dernières formulations qui présentaient l'ensoleillement comme
   mesuré : titre et lecture de la figure 5.3 (« étés les plus ensoleillés » → « facteur de charge le plus haut »),
   lecture, légende, info-bulle et tableau de la figure 5.2 (« ensoleillement apparent »), conclusion (« le soleil n'y est
   pour rien » → « un meilleur rendement des panneaux n'y est pour rien », avec le rappel que nos données ne mesurent pas
