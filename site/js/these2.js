@@ -36,8 +36,9 @@ const INDICATEURS = {
   I3: {
     colonne: "rapport_mois_max_min", court: "Mois max / mois min", nbCol: "nb_annees_I3",
     nom: "mois le plus consommateur comparé au moins consommateur",
-    explication: "Dans chaque année, on prend le mois qui consomme le plus (toujours décembre, janvier ou février) et " +
-      "celui qui consomme le moins (entre mai et octobre). On compare les deux extrêmes : l'écart est donc le plus grand.",
+    explication: "Sur les douze mois qui vont de juin à mai de l'année suivante (l'été puis l'hiver de la même barre), " +
+      "on prend le mois qui consomme le plus (toujours décembre, janvier ou février) et celui qui consomme le moins " +
+      "(entre mai et octobre). On compare les deux extrêmes : l'écart est donc le plus grand.",
   },
   I4: {
     colonne: "rapport_pointes", court: "Pic d'hiver / pic d'été", nbCol: "nb_annees_I4",
@@ -238,9 +239,9 @@ function figureSeuil(figure, saisons, sensibilite) {
 
     const nb = saisons.filter((d) => pct(d) >= s).length;
     let verdict = "";
-    if (etat.indic === "I1") {
-      const ligne = sensibilite.find((d) => Math.abs(pctDePlus(d.seuil) - s) < 0.5);
-      if (ligne) verdict = ` Verdict avec notre règle : ${ligne.verdict_I1}.`;
+    const ligne = sensibilite.find((d) => Math.abs(pctDePlus(d.seuil) - s) < 0.5);
+    if (ligne) {
+      verdict = ` Verdict (comparaison hiver contre été, celle qui tranche la thèse) : ${ligne.verdict_I1}.`;
     }
     const bilan = nb === saisons.length ? "tient toutes les années"
       : nb === 0 ? "ne tient aucune année" : `tient ${nb} année${nb > 1 ? "s" : ""} sur ${saisons.length}`;

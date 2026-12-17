@@ -241,6 +241,41 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_*.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-3.md`, `BILAN.md`, `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, en particulier l'acceptation d'un changement de règle après calcul et la plage de bascules désormais « confirmée » (14 à 19 °C).
 
+### 2026-12-17 — Audit des cinq thèses
+
+- **Demande :** « fait un audit de nos thèses et dis moi ce qui ne va pas ».
+- **Ce que l'IA a fait :** relecture critique des cinq journaux de décisions, du bilan de prédiction et des textes du site ; relance complète des scripts (`preparer_donnees.py`, `analyser_these1.py` à `analyser_these5.py`, `justifier_seuils.py`, `copier_donnees_site.py`) pour vérifier que les tables du dépôt sont reproduites à l'identique (c'est le cas). Liste des problèmes rendue dans la conversation, sans modification des thèses : énoncés des thèses 2 à 5 jamais validés, règles de verdict réinterprétées après calcul (thèses 1, 2, 3), critère de la remontée estivale de la thèse 3 (proposé par l'IA en T3-06) qui compare un effet moyen au bruit d'un jour isolé, contrefactuels « sans filière » de la thèse 1 statiques et lecture « le nucléaire couvre, les EnR font l'excédent » qui reprend l'ordre de mérite écarté en T1-01, chevauchements entre thèses (1 et 4, 2 et 3), affirmations présentées comme faits sur le site (« climatisation », « sécheresse », « au-dessus de 80 % » face au test à 67 %), aucun verdict « réfutée », bilan de prédiction incomplet.
+- **Fichiers modifiés :** `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, qui décide quels points corriger.
+
+### 2026-12-17 — Corrections après l'audit : thèse 3 et textes du site
+
+- **Demande :** « fais les deux en même temps » (corriger la thèse 3 et corriger le site, à la suite de l'audit).
+- **Ce que l'IA a fait :** thèse 3 : annulation du critère T3-06, que l'IA avait proposé et qui comparait l'effet moyen de la chaleur (environ 500 jours) à l'erreur d'un seul jour ; retour à la règle écrite avant calcul (pente de chaleur ≤ g / 3) plutôt qu'un troisième critère ; ajout d'intervalles à 95 % robustes (bootstrap par blocs d'une semaine, 1 000 tirages) pour g, c et c / g. Résultat : remontée estivale réelle (c entre 1,4 et 1,9 GWh/°C) ; verdict « confirmée » de justesse (c / g = 0,29, intervalle 0,25 à 0,33, limite 1/3, dépassée en 2024 et 2025) ; le verdict ne tient plus que pour une bascule de 14 à 16,5 °C ; lecture « nuancée » signalée comme défendable. Entrée T3-07. Site : figure 3.3 (limite g / 3, intervalles robustes pour le froid et la chaleur, tableau), note de la figure 3.1, textes et conclusion de la thèse 3 ; « climatisation » présentée comme probable ; thèse 1 : résumé réécrit sans l'ordre de mérite, limites des bilans « sans une filière » et années proches de l'équilibre (T1-07) ; thèse 4 : phrase « au-dessus de 80 % » alignée sur l'année fictive (67 %), « sécheresse » remplacée par la baisse mesurée de l'hydraulique (T4-07). Bilan de prédiction mis à jour. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_annees.csv`, `data/processed/these3_bascules.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-1.md`, `decisions/these-3.md`, `decisions/these-4.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le retour à la règle g / 3 (qui annule une révision demandée par l'équipe) et le choix entre « confirmée de justesse » et « nuancée » pour la thèse 3.
+
+### 2026-12-17 — Thèse 3 : choix du verdict
+
+- **Demande :** expliquer brièvement les arguments pour garder « confirmée » ou passer en « nuancée », puis consigner le choix de l'équipe (« on garde confirmée »).
+- **Ce que l'IA a fait :** résumé des arguments des deux côtés (fidélité à la règle fixée avant calcul ; énoncé vrai sur 58 % des jours et règle passée de justesse) ; enregistrement de la décision de l'équipe (entrée T3-08), mention « à valider » du verdict retirée du site et du bilan de prédiction.
+- **Fichiers modifiés :** `decisions/these-3.md`, `site/index.html`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** décision prise par l'équipe.
+
+### 2026-12-17 — Thèse 2 : corrections après l'audit
+
+- **Demande :** « corrige la thèse 2 aussi ».
+- **Ce que l'IA a fait :** retour à la règle de verdict écrite avant calcul, par cohérence avec le choix de l'équipe pour la thèse 3 : le découpage en semestres passe sous le seuil en 2022 (1,238 pour 1,25), donc C3 contredit C2 et le verdict proposé devient « nuancée », de très peu (la lecture « confirmée » avec le seul indicateur principal reste affichée) ; annulation de T2-04. Rapport mois max / min (I3) recalculé sur les douze mois de juin à mai, pour correspondre au couple été / hiver (1,54 à 1,79, toujours au-dessus du seuil). Intervalle à 95 % de la tendance (loi de Student) : −0,07 par décennie [−0,18 ; +0,03], la baisse de l'écart n'est pas établie ; le site ne l'affirme plus. Entrée T2-06, tableau et lecture du journal, verdict, texte, conclusion et résumé interactif de la figure 2.2 sur le site, bilan de prédiction. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these2.py`, `data/processed/these2_saisons.csv`, `data/processed/these2_sensibilite_seuil.csv`, `site/data/these2_saisons.csv`, `site/data/these2_sensibilite_seuil.csv`, `site/index.html`, `site/js/these2.js`, `decisions/these-2.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le passage du verdict de « confirmée » à « nuancée ».
+
+### 2026-12-17 — Verdicts gardés et justifiés par les données (thèses 1 et 2)
+
+- **Demande :** « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier nickel ».
+- **Ce que l'IA a fait :** retour au verdict « confirmée » pour la thèse 2 (le passage à « nuancée » de T2-06 est annulé ; le calcul de I3 sur juin-mai et l'intervalle de la tendance sont gardés). Justification chiffrée des deux verdicts qui s'écartaient de la lecture stricte de leur règle. Thèse 2 : intervalles à 95 % de I1 et I2 par bootstrap de semaines entières (I1 au-dessus de 1,31 chaque année même au bas de son intervalle ; I2 2022 = 1,238, intervalle 1,13 à 1,34, non distinguable du seuil) et position des mois d'intersaison entre l'été et l'hiver (octobre à 0,10, donc presque estival, rangé en « hiver » par les semestres). Thèse 1 : le manque « sans EnR » des 7 années d'import hors 2022 (0,7 à 6,3 TWh) tient chaque fois dans la production nucléaire supplémentaire que le même parc a réellement atteinte en 2019 (14 à 59 % de cette marge) ; à l'inverse, remplacer le nucléaire demanderait de multiplier les EnR au moins par 2,4. Entrées T1-08 et T2-07, sections de justification des journaux, textes du site, bilan de prédiction. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these2.py`, `scripts/justifier_seuils.py`, `data/processed/these2_saisons.csv`, `data/processed/justification_seuils.csv`, `site/data/these2_saisons.csv`, `site/index.html`, `site/js/these2.js`, `decisions/these-1.md`, `decisions/these-2.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** verdicts choisis par l'équipe ; relecture des justifications, en particulier le choix de 2019 comme plafond observé du nucléaire.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

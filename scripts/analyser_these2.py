@@ -42,6 +42,8 @@ COUPLES = range(2013, 2026)     # été N / hiver N-N+1, de 2013 à 2025
 SEUILS = np.round(np.arange(1.00, 2.001, 0.01), 2)
 HIVER, ETE = (12, 1, 2), (6, 7, 8)
 SEM_HIVER, SEM_ETE = (10, 11, 12, 1, 2, 3), (4, 5, 6, 7, 8, 9)
+N_TIRAGES = 2000                # bootstrap par semaines des rapports I1 et I2 (T2-07)
+GRAINE = 2026
 INDICATEURS = {
     "I1": "rapport_djf_jja",
     "I2": "rapport_semestres",
@@ -58,6 +60,8 @@ def jours() -> pd.DataFrame:
     j["couple"] = j["date"].dt.year - j["mois"].isin((1, 2)).astype(int)
     # même logique pour les semestres : oct.-déc. N et jan.-mars N+1 → couple N
     j["couple_sem"] = j["date"].dt.year - j["mois"].isin((1, 2, 3)).astype(int)
+    # douze mois de juin N à mai N+1 → couple N (contient l'été N et l'hiver N-N+1), pour I3 (T2-06)
+    j["couple_12m"] = j["date"].dt.year - (j["mois"] < 6).astype(int)
     return j
 
 
@@ -92,8 +96,9 @@ def saisons(j: pd.DataFrame, seuil: float) -> pd.DataFrame:
     s["rapport_semestres"] = s["conso_jour_sem_hiver_gwh"] / s["conso_jour_sem_ete_gwh"]
     s["rapport_pointes"] = s["pointe_hiver_mw"] / s["pointe_ete_mw"]
 
-    # I3 : mois le plus fort / le plus faible de l'année calendaire (moyenne par jour)
-    m = j.groupby([j["date"].dt.year.rename("annee"), "mois"])["consommation_gwh"].mean().unstack()
+    # I3 : mois le plus fort / le plus faible des douze mois de juin N à mai N+1 (moyenne par jour).
+    # Avant T2-06 : année calendaire, qui ne correspondait pas au couple été N / hiver N-N+1.
+    m = j.groupby([j["couple_12m"].rename("couple"), "mois"])["consommation_gwh"].mean().unstack()
     m = m[m.notna().all(axis=1)]
     s["mois_max"] = m.idxmax(axis=1)
     s["mois_min"] = m.idxmin(axis=1)
@@ -114,6 +119,37 @@ def saisons(j: pd.DataFrame, seuil: float) -> pd.DataFrame:
     s["ecart_tmoy_ete_hiver"] = s["tmoy_ete"] - s["tmoy_hiver"]
     s["seuil_principal"] = seuil
     return s.reset_index()
+
+
+def ic_rapport(j: pd.DataFrame, masque_h, masque_e, n: int = N_TIRAGES) -> tuple[float, float]:
+    """Intervalle à 95 % d'un rapport hiver / été, par bootstrap de semaines entières (T2-07).
+
+    On retire au hasard, avec remise, des semaines de chaque saison : l'intervalle dit de combien le rapport
+    aurait pu changer si la saison avait compté d'autres semaines du même genre (une vague de froid de plus ou de
+    moins). Il ne mesure pas une erreur de mesure.
+    """
+    rng = np.random.default_rng(GRAINE)
+
+    def blocs(d):
+        w = ((d["date"] - d["date"].min()).dt.days // 7).to_numpy()
+        v = d["consommation_gwh"].to_numpy()
+        return [v[w == k] for k in np.unique(w)]
+
+    bh, be = blocs(j[masque_h]), blocs(j[masque_e])
+    r = [np.concatenate([bh[i] for i in rng.integers(0, len(bh), len(bh))]).mean()
+         / np.concatenate([be[i] for i in rng.integers(0, len(be), len(be))]).mean() for _ in range(n)]
+    return float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))
+
+
+def ajouter_ic(s: pd.DataFrame, j: pd.DataFrame) -> pd.DataFrame:
+    for col, cle, mh, me in [("rapport_djf_jja", "couple", HIVER, ETE),
+                             ("rapport_semestres", "couple_sem", SEM_HIVER, SEM_ETE)]:
+        bas, haut = [], []
+        for c in s["couple"]:
+            b, h = ic_rapport(j, (j[cle] == c) & j["mois"].isin(mh), (j[cle] == c) & j["mois"].isin(me))
+            bas.append(b); haut.append(h)
+        s[f"{col}_ic95_bas"], s[f"{col}_ic95_haut"] = bas, haut
+    return s
 
 
 def verdict(minima: dict[str, float], ok: dict[str, int], n: int, seuil: float, indicateurs: list[str]) -> str:
@@ -156,9 +192,19 @@ def mois_moyen(j: pd.DataFrame) -> pd.DataFrame:
     return m.join(moy, on="mois")
 
 
-def tendance(s: pd.DataFrame, col: str) -> float:
-    """Pente de la droite des moindres carrés, par décennie."""
-    return float(np.polyfit(s["couple"], s[col], 1)[0] * 10)
+T_STUDENT_975_11 = 2.201       # quantile 97,5 % de Student à 11 degrés de liberté (13 années − 2)
+
+
+def tendance(s: pd.DataFrame, col: str) -> tuple[float, float, float]:
+    """Pente de la droite des moindres carrés, par décennie, et intervalle à 95 % (T2-06).
+
+    13 points seulement : l'intervalle suppose des écarts indépendants d'une année à l'autre.
+    """
+    x, y = s["couple"].to_numpy(float), s[col].to_numpy(float)
+    pente, orig = np.polyfit(x, y, 1)
+    res = y - (pente * x + orig)
+    se = np.sqrt(res @ res / (len(x) - 2) / ((x - x.mean()) @ (x - x.mean())))
+    return 10 * pente, 10 * (pente - T_STUDENT_975_11 * se), 10 * (pente + T_STUDENT_975_11 * se)
 
 
 def main() -> None:
@@ -167,6 +213,7 @@ def main() -> None:
     j = jours()
     s = saisons(j, seuil)
     assert (s["nb_jours_hiver"] >= 90).all() and (s["nb_jours_ete"] == 92).all(), "saison incomplète"
+    s = ajouter_ic(s, j)
     ecrire(s.round(4), "these2_saisons.csv")
     sens = sensibilite(s, j)
     ecrire(sens, "these2_sensibilite_seuil.csv")
@@ -187,7 +234,13 @@ def main() -> None:
     for k, c in INDICATEURS.items():
         print(f"  {k} {c:22s} min {s[c].min():.3f} ({int(s.loc[s[c].idxmin(), 'couple'])})  "
               f"médiane {s[c].median():.3f}  max {s[c].max():.3f}  "
-              f"≥ {seuil} : {int((s[c] >= seuil).sum())}/{n}  tendance {tendance(s, c):+.3f}/décennie")
+              f"≥ {seuil} : {int((s[c] >= seuil).sum())}/{n}  "
+              "tendance {:+.3f}/décennie [{:+.3f} ; {:+.3f}]".format(*tendance(s, c)))
+    for c in ["conso_jour_hiver_gwh", "conso_jour_ete_gwh"]:
+        print("  tendance {} : {:+.2f} GWh/j par décennie [{:+.2f} ; {:+.2f}]".format(c, *tendance(s, c)))
+    print("\nIntervalles à 95 % (bootstrap par semaines) :")
+    print(s[["couple", "rapport_djf_jja", "rapport_djf_jja_ic95_bas", "rapport_djf_jja_ic95_haut", "rapport_semestres",
+             "rapport_semestres_ic95_bas", "rapport_semestres_ic95_haut"]].round(3).to_string(index=False))
     s_star = s["rapport_djf_jja"].min()
     print(f"\nMarge I1 : S* − S = {s_star - seuil:+.3f} (exigée ≥ {MARGE})")
     print("\nSensibilité (extrait) :")

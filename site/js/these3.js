@@ -283,7 +283,7 @@ function figureNuage(figure, jours, bascules) {
     note.textContent = b.verdict === "confirmée" ? "Tous les critères fixés avant calcul sont remplis."
       : b.pct_jours_sous_tstar < SEUIL_ETENDUE
         ? "Nuancée : la bascule est si basse que la relation concerne moins de la moitié des jours."
-        : "Nuancée : la bascule est si haute que l'on range dans le « froid » des jours où la climatisation joue déjà (l'effet moyen de la chaleur dépasse l'erreur type du modèle).";
+        : "Nuancée : la bascule est si haute que l'on range dans le « froid » des jours où la climatisation joue déjà (la pente de chaleur dépasse le tiers de celle du froid).";
     panneau.appendChild(note);
   }
 
@@ -418,11 +418,11 @@ function figureAnnees(figure, annees) {
   const zone = figure.querySelector('[data-role="graphique"]');
   const FROID = "Froid : par degré en moins sous 15,5 °C";
   const CHAUD = "Chaleur : par degré en plus au-dessus de 20,5 °C";
-  const LIMITE = "Limite : au-delà, l'effet moyen de la chaleur dépasserait l'erreur du modèle";
+  const LIMITE = "Limite fixée avant calcul : 1/3 de l'effet du froid";
   const coul = { [FROID]: couleur("--serie-1"), [CHAUD]: couleur("--serie-2") };
   const pts = annees.flatMap((d) => [
     { annee: d.annee, effet: FROID, v: d.g_gwh_par_degre, bas: d.g_ic95_bas, haut: d.g_ic95_haut, d },
-    { annee: d.annee, effet: CHAUD, v: d.c_gwh_par_degre, d },
+    { annee: d.annee, effet: CHAUD, v: d.c_gwh_par_degre, bas: d.c_ic95_bas, haut: d.c_ic95_haut, d },
   ]);
 
   function dessiner() {
@@ -436,21 +436,22 @@ function figureAnnees(figure, annees) {
       width: W, height: 320, marginLeft: 52,
       ariaLabel: "Effet du froid et de la chaleur sur la consommation, année par année, 2018-2025",
       ariaDescription: "Effet du froid : entre 5,3 et 6,0 GWh par degré selon l'année. Effet de la chaleur : entre " +
-        "1,3 et 2,1 GWh par degré, sous la limite chaque année ; en 2025, il s'en approche (2,0 pour une limite de 2,3).",
+        "1,3 et 2,1 GWh par degré, nettement au-dessus de zéro ; il dépasse le tiers de l'effet du froid en 2024 et 2025.",
       x: { label: null, domain: annees.map((d) => d.annee), type: "band", padding: 0.4, tickFormat: (v) => String(v) },
       y: { label: "↑ GWh de plus par jour, par degré", domain: [0, 7], grid: true, tickFormat: fmt.entier },
       color: { domain: Object.keys(coul), range: Object.values(coul) },
       marks: [
         Plot.ruleY([0], { stroke: couleur("--axe") }),
-        Plot.ruleX(pts.filter((p) => p.effet === FROID), { x: "annee", y1: "bas", y2: "haut", stroke: "effet", strokeWidth: 2 }),
+        Plot.ruleX(pts, { x: "annee", y1: "bas", y2: "haut", stroke: "effet", strokeWidth: 2 }),
         Plot.line(pts, { x: "annee", y: "v", z: "effet", stroke: "effet", strokeOpacity: 0.4 }),
-        Plot.tickY(annees, { x: "annee", y: "c_limite_gwh_par_degre", stroke: couleur("--texte-2"), strokeDasharray: "3 2", strokeWidth: 1.5 }),
+        Plot.tickY(annees, { x: "annee", y: (d) => d.g_gwh_par_degre / 3, stroke: couleur("--texte-2"), strokeDasharray: "3 2", strokeWidth: 1.5 }),
         Plot.dot(pts, { x: "annee", y: "v", fill: "effet", r: 5, stroke: couleur("--fond-graphique"), strokeWidth: 1.5 }),
         Plot.tip(pts, Plot.pointer({
           x: "annee", y: "v",
           title: (p) => `${p.annee}\n${p.effet === FROID ? "Froid" : "Chaleur"} : ${fmt.dec2(p.v)} GWh par degré` +
-            (p.effet === CHAUD ? `\nLimite : ${fmt.dec2(p.d.c_limite_gwh_par_degre)} GWh par degré` +
-              `\nEffet moyen les jours chauds : ${fmt.dec1(p.d.effet_chaleur_moyen_gwh)} GWh/jour (erreur du modèle : ${fmt.dec1(p.d.rmse_gwh)})` : "") +
+            `\nIntervalle à 95 % : ${fmt.dec2(p.bas)} à ${fmt.dec2(p.haut)}` +
+            (p.effet === CHAUD ? `\n= ${fmt.dec2(p.d.rapport_chaleur_froid)} × l'effet du froid (limite : 0,33)` +
+              `\nEffet moyen les jours chauds : ${fmt.dec1(p.d.effet_chaleur_moyen_gwh)} GWh/jour` : "") +
             `\nJours sous 15,5 °C : ${fmt.pct0(p.d.pct_jours_sous_tstar)}\nPart de la conso due au froid : ${fmt.pct0(p.d.pct_conso_due_au_froid)}`,
         })),
       ],
@@ -468,9 +469,9 @@ function figureAnnees(figure, annees) {
       { titre: "Effet du froid (GWh/°C)", valeur: (d) => fmt.dec2(d.g_gwh_par_degre) },
       { titre: "Effet du froid (% par °C)", valeur: (d) => fmt.dec1(d.g_pct_par_degre) },
       { titre: "Effet de la chaleur (GWh/°C)", valeur: (d) => fmt.dec2(d.c_gwh_par_degre) },
-      { titre: "Limite pour la chaleur (GWh/°C)", valeur: (d) => fmt.dec2(d.c_limite_gwh_par_degre) },
+      { titre: "Chaleur / froid (limite 0,33)", valeur: (d) => fmt.dec2(d.rapport_chaleur_froid) },
+      { titre: "Chaleur / froid, intervalle à 95 %", valeur: (d) => `${fmt.dec2(d.rapport_ic95_bas)} à ${fmt.dec2(d.rapport_ic95_haut)}` },
       { titre: "Effet moyen les jours chauds (GWh/jour)", valeur: (d) => fmt.dec1(d.effet_chaleur_moyen_gwh) },
-      { titre: "Erreur du modèle (GWh/jour)", valeur: (d) => fmt.dec1(d.rmse_gwh) },
       { titre: "Jours sous 15,5 °C", valeur: (d) => fmt.pct0(d.pct_jours_sous_tstar) },
       { titre: "Conso due au froid", valeur: (d) => fmt.pct0(d.pct_conso_due_au_froid) },
     ],

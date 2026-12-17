@@ -155,6 +155,13 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
   52 à 96 %, 7 sur 13 ; seulement si presque toutes les bioénergies étaient non renouvelables, 6 sur 13 (plus « la
   plupart »). Le biogaz et la biomasse étant renouvelables par nature, ce dernier cas est irréaliste : la conclusion
   « nécessaires la plupart des années » ne dépend pas du choix de 50 %.
+- **Verdict « nuancée » alors que C3 donne « confirmée » (T1-05)** : justifié par deux mesures (T1-08). (1) Les
+  7 années d'import « sans EnR » hors 2022 ont un manque de 0,7 à 6,3 TWh, soit **14 % à 59 %** de ce que le même parc
+  nucléaire (6 630 MW, inchangé) a produit de plus en 2019 (47,3 TWh) : **7 sur 7** tiennent dans cette marge. Les EnR
+  ne sont donc « nécessaires » qu'à nucléaire figé au niveau de l'année. (2) À l'inverse, pour combler le manque « sans
+  nucléaire », il faudrait multiplier la production EnR de l'année **au moins par 2,4** (2025), bien plus encore les
+  années précédentes. Les deux filières sont nécessaires dans le bilan, mais pas au même degré : dire « grâce aux EnR »
+  sans nuance tromperait le lecteur.
 - **Cause de la chute du nucléaire en 2022 (« corrosion sous contrainte »)** : ce n'est pas un résultat de nos
   données, qui ne donnent que la production. La mention est retirée de la phrase de lecture de la figure 1.1 ; elle ne
   pourra revenir qu'avec une source officielle (ASN, EDF), comme le prévoit le journal de la thèse 4.
@@ -221,3 +228,33 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
 - **Alternatives écartées :** *chercher une source sur la part non renouvelable des bioénergies* : inutile, le point de
   bascule montre que le verdict ne dépend pas de cette part ; *changer la règle* : écarté, elle est déjà écrite.
 - **Raison :** aucun chiffre du récit ne doit reposer sur une convention sans repère ni sur un fait extérieur non sourcé.
+
+### T1-07 — 2026-12-17 18:00 — Lecture du verdict sans ordre de mérite ; limites des contrefactuels
+
+- **Décision :** à la suite de l'audit des thèses, retirer du site la lecture « le nucléaire couvre la consommation, les
+  EnR font l'excédent » : elle suppose que le nucléaire est « produit en premier », c'est-à-dire l'ordre de mérite
+  écarté en T1-01. Le résumé du site dit désormais : sans le nucléaire, import toutes les années ; sans les EnR, import
+  la plupart des années ; l'export tient aux deux filières ensemble. Ajouter sur le site deux limites : (1) les bilans
+  « sans une filière » supposent que les autres filières ne changent pas, alors que le nucléaire module sa production,
+  ce qui grossit le rôle de la filière retirée ; (2) trois années « sans EnR » sont à moins de 1 TWh de l'équilibre
+  (2014 : +0,8 ; 2016 : −0,7 ; 2025 : +0,6), donc « 8 années sur 13 » est un ordre de grandeur. Verdict inchangé
+  (nuancée).
+- **Alternatives écartées :** *modéliser la réaction du nucléaire* : écarté, nos sources ne disent pas de combien il
+  aurait pu monter (disponibilité des réacteurs inconnue) ; la limite est dite plutôt que chiffrée au hasard.
+- **Raison :** la phrase de verdict doit suivre la méthode retenue, et le récit doit dire ce que le contrefactuel suppose.
+
+### T1-08 — 2026-12-17 19:30 — Verdict « nuancée » gardé par l'équipe, justifié par les données
+
+- **Décision :** l'équipe garde « nuancée » (T1-05). Pour que l'écart avec la lettre de C3 repose sur une mesure, deux
+  repères sont calculés par `scripts/justifier_seuils.py` (lignes « verdict nuancée ») : (1) pour chaque année
+  d'import « sans EnR » hors 2022, le manque rapporté à la production nucléaire supplémentaire que le **même parc** a
+  réellement atteinte (meilleure année hors 2022 : 2019, 47,3 TWh) : 14 % à 59 %, 7 années sur 7 couvertes ; (2) le
+  facteur par lequel il faudrait multiplier les EnR pour remplacer le nucléaire : au moins 2,4. Le site reprend ces
+  deux chiffres dans le résumé de la thèse.
+- **Alternatives écartées :** *prendre la puissance installée à 100 % comme plafond du nucléaire* : écarté, aucun parc
+  ne tourne toute l'année à pleine puissance (arrêts pour rechargement) ; le niveau de 2019 a été réellement produit,
+  c'est un plafond observé. *Confirmée* (lettre de C3) : écartée par l'équipe.
+- **Limite :** le niveau de 2019 n'est pas atteignable chaque année (calendrier des arrêts, visites décennales) ; la
+  marge est un ordre de grandeur, pas une prévision. La conclusion n'en dépend pas : même la marge la plus serrée
+  (2021, 59 %) laisse de la place.
+- **Raison :** justifier le verdict par des grandeurs calculées sur nos données.
