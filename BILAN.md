@@ -2,13 +2,18 @@
 
 ## Classement des thèses par difficulté
 
-| Thèse | Difficulté prévue | Difficulté réelle | Écart expliqué |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+> **À remplir par l'équipe.** Le classement prévu (fin de J2) n'a été consigné nulle part dans le dépôt : il ne peut
+> pas être reconstitué après coup. Écrire ici le classement tel que l'équipe l'avait fait, et la difficulté réelle
+> telle qu'elle la juge. La colonne « Ce que montrent les journaux » rassemble des faits vérifiables pour étayer
+> l'explication des écarts.
+
+| Thèse | Difficulté prévue | Difficulté réelle | Ce que montrent les journaux | Écart expliqué |
+|---|---|---|---|---|
+| 1 | | | 9 entrées ; 1 modification du plan (T1-05 : la règle de verdict ne prévoyait pas que nucléaire et EnR soient tous deux nécessaires) ; raisonnement contrefactuel, les échanges n'étant pas ventilés par filière ; éCO2mix, parc en complément | |
+| 2 | | | 7 entrées ; 2 modifications (T2-04, puis T2-06 annulée par l'équipe en T2-07) ; réserve : 2022 en semestres non distinguable du seuil ; éCO2mix, température en complément | |
+| 3 | | | 8 entrées ; révision de la règle de l'été (T3-06) puis retour à la règle prévue (T3-07) ; verdict de justesse (0,29 pour une limite de 1/3) ; 2 sources à croiser au jour près | |
+| 4 | | | 7 entrées ; 1 correction d'exécution (T4-04 : référence « la plus défavorable » d'abord codée autrement que le plan) ; choix de l'année « normale » décisif (82 à 181 %) ; 2 sources | |
+| 5 | | | 6 entrées ; aucune modification des critères ni des seuils ; limite : ensoleillement seulement « apparent » (facteur de charge) ; 2 sources | |
 
 ## Résultats attendus vs obtenus
 
