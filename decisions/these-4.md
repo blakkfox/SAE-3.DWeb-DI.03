@@ -306,3 +306,15 @@ seuil n'est changé.**
 - **Alternatives écartées :** *ajouter une source météo pour la sécheresse* : écarté, hors du paquet de sources ; la
   baisse de l'hydraulique suffit pour le raisonnement.
 - **Raison :** chaque seuil est comparé à une grandeur mesurée ou à une définition explicite.
+
+### T4-07 — 2026-12-17 18:00 — Textes du site alignés sur les résultats
+
+- **Décision :** à la suite de l'audit des thèses, corriger deux phrases du site : (1) « quelle que soit l'année prise
+  comme normale, sa part reste au-dessus de 80 % » contredisait la figure 4.1, qui propose l'année fictive à 67 % ; la
+  phrase précise désormais « année réelle » et cite le 67 % ; (2) « sécheresse » était écrit comme un fait mesuré : le
+  site parle de « baisse de l'hydraulique » (mesurée, −21 %) et présente la sécheresse comme sa cause probable, non
+  mesurée par nos données. Verdict inchangé.
+- **Alternatives écartées :** *retirer l'année fictive de la figure* : écarté (T4-04), elle montre où le verdict est le
+  plus fragile.
+- **Raison :** le texte ne doit pas contredire la figure qu'il commente, ni présenter un contexte extérieur comme un
+  résultat.

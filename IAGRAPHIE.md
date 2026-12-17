@@ -248,6 +248,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, qui décide quels points corriger.
 
+### 2026-12-17 — Corrections après l'audit : thèse 3 et textes du site
+
+- **Demande :** « fais les deux en même temps » (corriger la thèse 3 et corriger le site, à la suite de l'audit).
+- **Ce que l'IA a fait :** thèse 3 : annulation du critère T3-06, que l'IA avait proposé et qui comparait l'effet moyen de la chaleur (environ 500 jours) à l'erreur d'un seul jour ; retour à la règle écrite avant calcul (pente de chaleur ≤ g / 3) plutôt qu'un troisième critère ; ajout d'intervalles à 95 % robustes (bootstrap par blocs d'une semaine, 1 000 tirages) pour g, c et c / g. Résultat : remontée estivale réelle (c entre 1,4 et 1,9 GWh/°C) ; verdict « confirmée » de justesse (c / g = 0,29, intervalle 0,25 à 0,33, limite 1/3, dépassée en 2024 et 2025) ; le verdict ne tient plus que pour une bascule de 14 à 16,5 °C ; lecture « nuancée » signalée comme défendable. Entrée T3-07. Site : figure 3.3 (limite g / 3, intervalles robustes pour le froid et la chaleur, tableau), note de la figure 3.1, textes et conclusion de la thèse 3 ; « climatisation » présentée comme probable ; thèse 1 : résumé réécrit sans l'ordre de mérite, limites des bilans « sans une filière » et années proches de l'équilibre (T1-07) ; thèse 4 : phrase « au-dessus de 80 % » alignée sur l'année fictive (67 %), « sécheresse » remplacée par la baisse mesurée de l'hydraulique (T4-07). Bilan de prédiction mis à jour. Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `scripts/analyser_these3.py`, `scripts/justifier_seuils.py`, `data/processed/these3_annees.csv`, `data/processed/these3_bascules.csv`, `data/processed/justification_seuils.csv`, `site/data/these3_*.csv`, `site/js/these3.js`, `site/index.html`, `decisions/these-1.md`, `decisions/these-3.md`, `decisions/these-4.md`, `BILAN.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** relecture par l'équipe, en particulier le retour à la règle g / 3 (qui annule une révision demandée par l'équipe) et le choix entre « confirmée de justesse » et « nuancée » pour la thèse 3.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

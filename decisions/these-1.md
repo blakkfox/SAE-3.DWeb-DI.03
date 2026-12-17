@@ -221,3 +221,17 @@ Relecture du 2026-12-17 : chaque seuil ou convention est rapporté à une grande
 - **Alternatives écartées :** *chercher une source sur la part non renouvelable des bioénergies* : inutile, le point de
   bascule montre que le verdict ne dépend pas de cette part ; *changer la règle* : écarté, elle est déjà écrite.
 - **Raison :** aucun chiffre du récit ne doit reposer sur une convention sans repère ni sur un fait extérieur non sourcé.
+
+### T1-07 — 2026-12-17 18:00 — Lecture du verdict sans ordre de mérite ; limites des contrefactuels
+
+- **Décision :** à la suite de l'audit des thèses, retirer du site la lecture « le nucléaire couvre la consommation, les
+  EnR font l'excédent » : elle suppose que le nucléaire est « produit en premier », c'est-à-dire l'ordre de mérite
+  écarté en T1-01. Le résumé du site dit désormais : sans le nucléaire, import toutes les années ; sans les EnR, import
+  la plupart des années ; l'export tient aux deux filières ensemble. Ajouter sur le site deux limites : (1) les bilans
+  « sans une filière » supposent que les autres filières ne changent pas, alors que le nucléaire module sa production,
+  ce qui grossit le rôle de la filière retirée ; (2) trois années « sans EnR » sont à moins de 1 TWh de l'équilibre
+  (2014 : +0,8 ; 2016 : −0,7 ; 2025 : +0,6), donc « 8 années sur 13 » est un ordre de grandeur. Verdict inchangé
+  (nuancée).
+- **Alternatives écartées :** *modéliser la réaction du nucléaire* : écarté, nos sources ne disent pas de combien il
+  aurait pu monter (disponibilité des réacteurs inconnue) ; la limite est dite plutôt que chiffrée au hasard.
+- **Raison :** la phrase de verdict doit suivre la méthode retenue, et le récit doit dire ce que le contrefactuel suppose.

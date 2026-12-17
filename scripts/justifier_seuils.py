@@ -83,7 +83,7 @@ def these2() -> None:
 
 
 # --------------------------------------------------------------------------- #
-# Thèse 3 — |ρ| ≥ 0,70, g ≥ 1 %/°C, 50 % des jours, volet été de C5 (g / 3, révisé en T3-06)
+# Thèse 3 — |ρ| ≥ 0,70, g ≥ 1 %/°C, 50 % des jours, volet été de C5 (g / 3, rétabli en T3-07)
 # --------------------------------------------------------------------------- #
 def these3() -> None:
     bsc = lire("these3_bascules")
@@ -114,7 +114,7 @@ def these3() -> None:
     chauds = j[j["tmoy"] > tclim]
     repere(3, "volet été de C5", "effet moyen de la chaleur sur les jours au-dessus de T_clim",
            (c * (chauds["tmoy"] - tclim)).mean(), "GWh/jour")
-    repere(3, "volet été de C5", "erreur type du modèle (bruit jour par jour)", opt["rmse_gwh"], "GWh/jour")
+    repere(3, "volet été de C5", "rapport pente de chaleur ÷ pente de froid (modèle retenu, limite 1/3)", c / g)
     repere(3, "50 % des jours", "jours sous T* (modèle retenu)", opt["pct_jours_sous_tstar"], "%")
 
 
