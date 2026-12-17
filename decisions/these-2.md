@@ -1,7 +1,7 @@
 # Thèse 2 — La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été
 
-Statut : en revue (verdict : confirmée au seuil 1,25, avec une réserve sur le découpage en semestres ; validé par
-l'équipe en T2-07 et justifié par les données ; énoncé et seuil encore à confirmer)
+Statut : validée par l'équipe (verdict : confirmée au seuil 1,25, avec une réserve sur le découpage en semestres ;
+T2-07 ; énoncé, seuil et verdict validés en D-04)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -9,7 +9,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 
 - **Énoncé retenu :** « La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été ». L'énoncé
   exact n'est écrit nulle part dans le dépôt ; cette formulation reprend ce que `SOURCES.md` prévoit pour la thèse 2
-  (consommation par mois ou par saison). **À confirmer par l'équipe** (T2-01).
+  (consommation par mois ou par saison). *Confirmé par l'équipe (D-04).*
 - **Espace :** région Nouvelle-Aquitaine (code 75), consommation régionale mesurée par RTE (éCO2mix), tous usages
   confondus (pas de détail par secteur : voir les limites de la source 1).
 - **Temps :** 13 couples « été N / hiver N-N+1 », de l'été 2013 / hiver 2013-2014 à l'été 2025 / hiver 2025-2026.
@@ -92,7 +92,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 - **Calculs :** Python 3 + pandas, script reproductible `scripts/analyser_these2.py` qui lit `data/processed/` et écrit
   des tables `these2_*.csv` dans `data/processed/`. Aucune valeur saisie à la main. Le seuil principal est une
   constante en tête du script, pour pouvoir la changer et relancer.
-- **Visualisations :** même choix que la thèse 1 (D3.js v7 ou Observable Plot, **à valider par l'équipe**). La courbe
+- **Visualisations :** même choix que la thèse 1 (D3.js v7 ou Observable Plot, fixé en D-03 et validé en D-04). La courbe
   de sensibilité se prête à un curseur interactif.
 
 ## 6. Après exécution : pronostic vs résultats

@@ -284,6 +284,13 @@ Résumé, demande par demande, de ce qui a été confié à l'IA.
 - **Fichiers modifiés :** `IAGRAPHIE.md`.
 - **Vérification humaine :** relecture par l'équipe, qui décide quels points corriger.
 
+### 2026-12-17 — Validation des thèses et corrections du second audit
+
+- **Demande :** « on valide l'entièreté donc fais les corrections ».
+- **Ce que l'IA a fait :** décision commune D-04 (énoncés, seuils et verdicts des cinq thèses et socle du site validés par l'équipe) ; mentions « à valider » / « à confirmer » retirées des statuts, des sections de verdict, du site (« Verdict » partout, règle CSS inutile supprimée) et du bilan, l'historique des entrées datées étant conservé ; paquet de thèses du README renseigné (Énergie). Thèse 1 : argument de la marge du nucléaire borné (T1-09), avec deux repères calculés : 2022 hors champ (réacteurs indisponibles, l'argument y couvrirait 73 % du manque) et niveau de 2019 atteint à 5 % près seulement 3 années sur 12 ; résumé du site complété. Thèse 5 : dernières formulations présentant l'ensoleillement comme mesuré remplacées par « ensoleillement apparent » / « facteur de charge » (titres, lectures, légende, info-bulle, tableau, conclusion ; T5-06). Vérification dans Chromium : aucune erreur.
+- **Fichiers modifiés :** `decisions/DECISIONS.md`, `decisions/these-1.md` à `decisions/these-5.md`, `scripts/justifier_seuils.py`, `data/processed/justification_seuils.csv`, `site/index.html`, `site/js/these5.js`, `site/css/style.css`, `BILAN.md`, `README.md`, `IAGRAPHIE.md`.
+- **Vérification humaine :** validation des thèses par l'équipe ; relecture des nouveaux textes du site.
+
 ## Citations APA
 
 - Anthropic. (2026). _Claude Code_ (Claude Opus 5.5) [Modèle de langage]. https://claude.com/claude-code

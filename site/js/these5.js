@@ -315,13 +315,13 @@ function figureProduction(figure, annees) {
     zone.innerHTML = "";
     zone.appendChild(legende([
       { nom: "Production réelle", couleur: couleur("--serie-4") },
-      { nom: "Avec un ensoleillement ordinaire (trait)", couleur: couleur("--texte") },
+      { nom: "Avec un ensoleillement apparent ordinaire (trait)", couleur: couleur("--texte") },
     ]));
     zone.appendChild(Plot.plot(optionsPlot({
       width: W, height: 340, marginLeft: 44,
       ariaLabel: "Production solaire annuelle 2013-2025, réelle et à facteur de charge médian",
       ariaDescription: "La production passe de 0,8 TWh en 2013 à 7,5 TWh en 2025 et suit de près la production attendue avec un " +
-        "ensoleillement ordinaire ; écart le plus grand en 2024 (−0,9 TWh) et 2025 (−0,6 TWh).",
+        "ensoleillement apparent ordinaire ; écart le plus grand en 2024 (−0,9 TWh) et 2025 (−0,6 TWh).",
       x: { label: null, type: "band", tickFormat: (a) => (W < 560 ? `’${String(a).slice(2)}` : String(a)), padding: 0.2 },
       y: { label: "↑ TWh", grid: true, domain: [0, 8.5], tickFormat: fmt.entier },
       marks: [
@@ -334,8 +334,8 @@ function figureProduction(figure, annees) {
         Plot.ruleY([0], { stroke: couleur("--axe") }),
         Plot.tip(donnees, Plot.pointerX({
           x: "annee", y: "reel",
-          title: (d) => `${d.annee}\nProduction réelle : ${fmt.dec2(d.reel)} TWh\nAvec un ensoleillement ordinaire : ${fmt.dec2(d.median)} TWh\n` +
-            `Effet de l'ensoleillement : ${fmt.signe1(d.effet)} TWh (${fmt.signe1(d.ecart)} %)`,
+          title: (d) => `${d.annee}\nProduction réelle : ${fmt.dec2(d.reel)} TWh\nAvec un ensoleillement apparent ordinaire : ${fmt.dec2(d.median)} TWh\n` +
+            `Effet de l'ensoleillement apparent : ${fmt.signe1(d.effet)} TWh (${fmt.signe1(d.ecart)} %)`,
         })),
       ],
     })));
@@ -350,7 +350,7 @@ function figureProduction(figure, annees) {
       { titre: "Année", valeur: (d) => String(d.annee) },
       { titre: "Production réelle (TWh)", valeur: (d) => fmt.dec2(d.reel) },
       { titre: "À facteur de charge médian (TWh)", valeur: (d) => fmt.dec2(d.median) },
-      { titre: "Effet de l'ensoleillement (TWh)", valeur: (d) => fmt.signe1(d.effet) },
+      { titre: "Effet de l'ensoleillement apparent (TWh)", valeur: (d) => fmt.signe1(d.effet) },
       { titre: "Facteur de charge (%)", valeur: (d) => fmt.dec1(d.fc) },
     ],
     "Production solaire annuelle réelle et production qu'aurait donnée le parc de l'année avec le facteur de charge médian 2015-2025 (14,9 %)"

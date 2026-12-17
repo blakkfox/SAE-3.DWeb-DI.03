@@ -1,6 +1,7 @@
 # Thèse 5 — De 2015 à 2025, la production solaire de la Nouvelle-Aquitaine a fortement augmenté grâce à l'essor de son parc, pas grâce à un meilleur ensoleillement
 
-Statut : en revue (verdict proposé : confirmée, l'ensoleillement apparent ayant même baissé ; à valider par l'équipe)
+Statut : validée par l'équipe (verdict : confirmée, l'ensoleillement apparent ayant même baissé ; énoncé, seuils et
+verdict validés en D-04)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -10,7 +11,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
   l'essor de son parc, pas grâce à un meilleur ensoleillement ». L'énoncé exact n'est écrit nulle part dans le dépôt ;
   cette formulation reprend ce que `SOURCES.md` prévoit pour la thèse 5 (production solaire annuelle 2015-2025,
   évolution du parc, facteur de charge « pour séparer l'effet des nouvelles installations de celui de
-  l'ensoleillement »). **À confirmer par l'équipe** (T5-01).
+  l'ensoleillement »). *Confirmé par l'équipe (D-04).*
 - **Ce que la thèse affirme :** deux choses, à vérifier séparément :
   1. **un fait :** la production solaire a **fortement** augmenté de 2015 à 2025 ;
   2. **une cause :** cette hausse vient surtout de **l'augmentation de la puissance installée** (plus de panneaux),
@@ -180,11 +181,11 @@ verdict tient.
 le parc explique plus que toute la hausse. L'ensoleillement apparent n'a pas aidé : il a baissé, surtout en 2024 et
 2025, ce qui a freiné la hausse sans l'arrêter.
 
-**Verdict proposé : confirmée**, avec une précision : la baisse du FC des années récentes vient en partie de la façon
+**Verdict : confirmée**, avec une précision : la baisse du FC des années récentes vient en partie de la façon
 de compter le parc (révision pour l'autoconsommation, visible dans I6), en partie d'étés 2024 et 2025 au facteur de charge bas
 (la météo en est l'explication probable, mais nos sources ne la mesurent pas : voir T5-05) ;
 d'autres causes possibles (autoconsommation non vue par le réseau, limitation de production lors des prix négatifs)
-ne sont pas mesurables avec nos sources. **À valider par l'équipe** (T5-04).
+ne sont pas mesurables avec nos sources. **Validé par l'équipe** (T5-04, D-04).
 
 **Pronostic vs résultat :** pronostic « confirmée » (85 %), production ×4, part du parc > 100 %, FC en baisse de 5 à
 10 %, biais de mesure du parc visible en 2022-2024 : **conforme** (×4,12 ; 107 % ; −9,2 % ; écart de 4 à 11 %).
@@ -276,3 +277,15 @@ seuil n'est changé.**
   effet, et retirer « pluvieux » et « très ensoleillé », non mesurés. Seuils et verdict inchangés.
 - **Alternatives écartées :** *ajouter une source d'ensoleillement* : écarté en T5-01 (hors du paquet).
 - **Raison :** ne pas présenter comme mesuré un fait météorologique que nos données ne contiennent pas.
+
+### T5-06 — 2026-12-17 20:00 — Ensoleillement « apparent » partout sur le site
+
+- **Décision :** à la suite du second audit, retirer les dernières formulations qui présentaient l'ensoleillement comme
+  mesuré : titre et lecture de la figure 5.3 (« étés les plus ensoleillés » → « facteur de charge le plus haut »),
+  lecture, légende, info-bulle et tableau de la figure 5.2 (« ensoleillement apparent »), conclusion (« le soleil n'y est
+  pour rien » → « un meilleur rendement des panneaux n'y est pour rien », avec le rappel que nos données ne mesurent pas
+  l'ensoleillement). Le creux de 2024 est relié, sur la figure 5.3 aussi, à la révision du parc (écart de 10,9 % avec la
+  puissance d'éCO2mix, I6). Verdict inchangé.
+- **Alternatives écartées :** *ajouter une source d'ensoleillement* : écarté (T5-01, hors du paquet de sources).
+- **Raison :** compléter T5-05, qui avait corrigé le journal mais laissé ces phrases sur le site.
+

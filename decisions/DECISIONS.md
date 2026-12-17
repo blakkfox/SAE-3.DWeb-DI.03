@@ -44,7 +44,7 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
 
 ### D-03 — 2026-12-14 10:00 — Socle technique du site
 
-- **Décision (proposée, à valider par l'équipe) :** site statique dans `site/`, sans étape de compilation : HTML, CSS et
+- **Décision (validée par l'équipe en D-04) :** site statique dans `site/`, sans étape de compilation : HTML, CSS et
   JavaScript (modules ES). Graphiques sur mesure en **D3.js v7** (au moins deux, exigence du sujet : figures 1.1 et
   2.2), les autres en **Observable Plot** (construit sur D3). Les deux bibliothèques sont copiées dans `site/vendor/`
   plutôt que chargées depuis un CDN. Les tables utilisées sont recopiées de `data/processed/` dans `site/data/` par
@@ -58,3 +58,15 @@ Chaque entrée est numérotée, horodatée et écrite avant sa mise en œuvre.
   - *Lire `../data/processed/` directement* : impossible si seul `site/` est publié.
   - *Charger D3 et Plot depuis un CDN* : le site ne marcherait plus hors ligne (soutenance, réseau de l'IUT).
 - **Raison :** un site qui s'ouvre partout avec un simple serveur statique, et un code lisible par toute l'équipe.
+
+### D-04 — 2026-12-17 20:00 — Validation des cinq thèses par l'équipe
+
+- **Décision :** l'équipe valide l'ensemble : les **énoncés** des cinq thèses tels qu'écrits dans les journaux, leurs
+  **seuils** et leurs **verdicts** — thèse 1 nuancée (T1-05, T1-08), thèse 2 confirmée (T2-04, T2-07), thèse 3
+  confirmée (T3-07, T3-08), thèse 4 confirmée (T4-05), thèse 5 confirmée (T5-04) —, ainsi que le socle du site (D-03).
+  Les mentions « à valider » / « à confirmer » sont retirées des statuts, des sections de verdict, du site et du bilan ;
+  celles des entrées datées sont laissées telles quelles, comme trace de l'historique.
+- **Alternatives écartées :** aucune (décision de l'équipe à la suite du second audit).
+- **Points de vigilance gardés dans le récit :** thèse 1, la marge du nucléaire est un plafond observé (2019), pas une
+  production atteignable chaque année, et 2022 en est exclue ; thèse 3, verdict de justesse (rapport chaleur / froid
+  0,29, intervalle 0,25 à 0,33, limite 1/3) ; thèse 5, le facteur de charge est un ensoleillement *apparent*.

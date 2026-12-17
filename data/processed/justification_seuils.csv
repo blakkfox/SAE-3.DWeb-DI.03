@@ -19,6 +19,8 @@ these,seuil,grandeur,valeur,unite
 1,verdict nuancée (C3),2023 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,30.0746,%
 1,verdict nuancée (C3),2024 : manque « sans EnR » / nucléaire que le parc a déjà su produire en plus,17.2772,%
 1,verdict nuancée (C3),années d'import « sans EnR » (hors 2022) dont le manque tient dans cette marge du nucléaire,7,années sur 7
+1,verdict nuancée (C3),"2022 (hors champ, réacteurs indisponibles) : manque « sans EnR » / même marge",73.0202,%
+1,verdict nuancée (C3),années (hors 2022) où le nucléaire atteint au moins 95 % du niveau de 2019,3,années sur 12
 1,"verdict nuancée (C2, C4)","facteur par lequel multiplier la production EnR de l'année pour combler le manque « sans nucléaire », minimum 2013-2025",2.3911,fois
 2,"S = 1,25",rapport hiver le plus consommateur / hiver le moins consommateur (2013-2025),1.1281,
 2,"S = 1,25",rapport été le plus consommateur / été le moins consommateur (2013-2025),1.0442,

@@ -72,6 +72,13 @@ def these1() -> None:
     repere(1, "verdict nuancée (C3)",
            "années d'import « sans EnR » (hors 2022) dont le manque tient dans cette marge du nucléaire",
            int((-hors22["solde_sans_enr_gwh"] <= marge).sum()), f"années sur {len(hors22)}")
+    # 2022 est exclue : l'argument suppose des réacteurs disponibles, ce qu'ils n'étaient pas (thèse 4 : parc
+    # inchangé, production −47,5 %). Le calcul est donné pour montrer jusqu'où l'argument irait si on l'appliquait.
+    repere(1, "verdict nuancée (C3)", "2022 (hors champ, réacteurs indisponibles) : manque « sans EnR » / même marge",
+           -b.loc[2022, "solde_sans_enr_gwh"] / (nuc_max - nuc.loc[2022]) * 100, "%")
+    # le niveau de 2019 n'est pas atteint chaque année : combien d'années l'atteignent à 5 % près ?
+    repere(1, "verdict nuancée (C3)", "années (hors 2022) où le nucléaire atteint au moins 95 % du niveau de 2019",
+           int((nuc.drop(2022) >= 0.95 * nuc_max).sum()), f"années sur {len(nuc) - 1}")
     # et dans l'autre sens : les EnR ne pourraient pas remplacer le nucléaire
     sn = 1 - b["solde_sans_nucleaire_gwh"] / b["production_enr_gwh"]
     repere(1, "verdict nuancée (C2, C4)",

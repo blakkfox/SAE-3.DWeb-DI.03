@@ -1,8 +1,8 @@
 # Thèse 3 — Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité
 
-Statut : en revue (verdict proposé : confirmée sous 15,5 °C, soit 58 % des jours, de justesse, avec une réserve sur
+Statut : validée par l'équipe (verdict : confirmée sous 15,5 °C, soit 58 % des jours, de justesse, avec une réserve sur
 l'été ; volet « été » de C5 révisé en T3-06 puis rétabli selon la règle prévue en T3-07 ; verdict validé par
-l'équipe en T3-08, énoncé encore à confirmer)
+l'équipe en T3-08 ; énoncé, seuils et verdict validés en D-04)
 
 Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa mise en œuvre.
 
@@ -11,7 +11,7 @@ Chaque entrée est numérotée, horodatée (date et heure) et écrite avant sa m
 - **Énoncé retenu :** « Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité ». L'énoncé exact n'est
   écrit nulle part dans le dépôt ; cette formulation reprend ce que `SOURCES.md` prévoit pour la thèse 3
   (consommation journalière croisée avec la température) et le chapô du site (« le froid fait grimper la facture »).
-  **À confirmer par l'équipe** (T3-01).
+  *Confirmé par l'équipe (D-04).*
 - **Différence avec la thèse 2 :** la thèse 2 compare deux saisons ; la thèse 3 affirme une **relation** entre deux
   grandeurs mesurées chaque jour : quand la température baisse, la consommation monte. Or l'hiver diffère de l'été par
   bien d'autres choses que la température (durée du jour, vacances, activité). Il faut donc montrer que c'est bien le
@@ -207,7 +207,7 @@ si l'on exige une corrélation d'au moins 0,90 ou que la relation couvre au moin
 consommer, pas seulement l'hiver. Au-dessus de 20,5 °C, la relation s'inverse (climatisation probable) : la remontée
 est réelle, et elle grandit en 2024-2025.
 
-**Verdict proposé : confirmée**, de justesse, avec une réserve : la thèse décrit la moitié froide de l'année ; l'été,
+**Verdict : confirmée**, de justesse, avec une réserve : la thèse décrit la moitié froide de l'année ; l'été,
 plus il fait chaud, plus la région consomme. La règle fixée avant calcul est remplie sur 2018-2025 (0,29 pour une
 limite de 1/3), mais son intervalle touche la limite et elle est dépassée en 2024 et 2025. **Lecture « nuancée »
 défendable** : la relation n'est vraie que sur 58 % des jours et s'inverse l'été. **Validé par l'équipe** (T3-08).
