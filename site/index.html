@@ -23,8 +23,17 @@
       <ul class="entete-chiffres" aria-label="Le récit en chiffres">
         <li><strong>5</strong> idées reçues</li>
         <li><strong>13</strong> années de mesures</li>
-        <li><strong>½ h</strong> pas de temps RTE</li>
+        <li><strong>½ h</strong> une mesure toutes les 30&nbsp;minutes</li>
       </ul>
+      <div class="guide-lecture">
+        <p class="guide-lecture-titre">Pas besoin d'être spécialiste pour suivre&nbsp;:</p>
+        <ol>
+          <li>chaque onglet teste <strong>une idée reçue</strong> et donne tout de suite son <strong>verdict</strong> (vraie, à moitié vraie ou fausse)&nbsp;;</li>
+          <li>l'encadré <strong>«&nbsp;En bref&nbsp;»</strong> répond en quelques phrases simples&nbsp;;</li>
+          <li>chaque graphique a son <strong>«&nbsp;Comment lire&nbsp;»</strong>&nbsp;: ce que montrent les barres, les lignes, les couleurs&nbsp;;</li>
+          <li>les mots techniques (TWh, solde, facteur de charge…) sont expliqués dans le <a href="#lexique">petit lexique</a>.</li>
+        </ol>
+      </div>
     </div>
   </header>
 
@@ -36,6 +45,7 @@
         <li><a href="#these-3"><span class="onglet-num">3</span><span class="onglet-texte">Froid et consommation</span></a></li>
         <li><a href="#these-4"><span class="onglet-num">4</span><span class="onglet-texte">En 2022</span></a></li>
         <li><a href="#these-5"><span class="onglet-num">5</span><span class="onglet-texte">Solaire</span></a></li>
+        <li><a href="#lexique"><span class="onglet-num" aria-hidden="true">?</span><span class="onglet-texte">Lexique</span></a></li>
         <li><a href="#methode"><span class="onglet-num" aria-hidden="true">i</span><span class="onglet-texte">Méthode</span></a></li>
       </ol>
     </div>
@@ -51,6 +61,18 @@
       <h2 id="these-1-titre">«&nbsp;La Nouvelle-Aquitaine exporte de l'électricité grâce à ses énergies renouvelables&nbsp;»</h2>
       <p class="verdict verdict--nuancee"><span aria-hidden="true">◐</span> Verdict&nbsp;: <strong>nuancée</strong></p>
 
+      <div class="en-bref">
+        <p class="en-bref-titre">En bref, en mots simples</p>
+        <p>Sur une année, la région produit plus d'électricité qu'elle n'en consomme&nbsp;: elle vend le surplus aux régions
+        voisines (elle <a class="lien-lexique" href="#lex-export">exporte</a>). C'est le cas 12 années sur 13. Mais ce surplus ne vient pas seulement du vent et du
+        soleil&nbsp;: l'essentiel de l'électricité de la région sort de ses deux centrales nucléaires.</p>
+        <ul>
+          <li>Sans le <strong>nucléaire</strong>, il manquerait de l'électricité <strong>chaque année</strong>.</li>
+          <li>Sans les <a class="lien-lexique" href="#lex-enr">renouvelables</a> (éoliennes, panneaux solaires, barrages…), il en manquerait <strong>la plupart des années</strong>, mais de peu.</li>
+        </ul>
+        <p>Il faut donc les deux&nbsp;: l'idée reçue n'est vraie <strong>qu'à moitié</strong>.</p>
+      </div>
+
       <p>
         La région produit plus qu'elle ne consomme 12 années sur 13&nbsp;: elle exporte. Mais qui fait cet excédent&nbsp;?
         Un électron exporté n'a pas d'étiquette&nbsp;: on ne peut que raisonner «&nbsp;toutes choses égales par
@@ -61,6 +83,7 @@
       <figure class="figure" id="fig-t1-bilan">
         <h3 class="figure-titre" id="fig-t1-bilan-titre">Production par filière et consommation, 2013-2025</h3>
         <p class="figure-sous-titre">Énergie annuelle, en TWh. Décochez une filière pour voir si la région exporterait encore sans elle.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque colonne est une année. Ses couches de couleur montrent d'où vient l'électricité produite dans la région (le gros bloc bleu du bas, c'est le nucléaire). Le trait horizontal épais indique ce que la région a consommé. Si la colonne dépasse le trait, la région a produit plus qu'il ne lui fallait et vend le surplus (▲ exp.)&nbsp;; sinon, elle doit en acheter (▼ imp.). <strong>Essayez&nbsp;:</strong> décochez une filière, la colonne rétrécit, et l'on voit si la région aurait encore eu assez d'électricité sans elle.</p>
         <fieldset class="controles" aria-describedby="fig-t1-bilan-aide">
           <legend>Filières comptées dans la production</legend>
           <div class="controles-filieres" data-role="filieres"></div>
@@ -83,6 +106,7 @@
       <figure class="figure" id="fig-t1-contrefactuel">
         <h3 class="figure-titre">Solde des échanges, réel et sans une filière</h3>
         <p class="figure-sous-titre">Production − consommation, en TWh par an. Au-dessus de zéro, la région exporte&nbsp;; en dessous, elle importe.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque symbole est une année. La ligne horizontale du milieu, c'est l'équilibre&nbsp;: la région produit exactement ce qu'elle consomme. Au-dessus, elle a de l'électricité en trop et en vend&nbsp;; en dessous, elle en manque et en achète. Les ronds montrent ce qui s'est vraiment passé. Les carrés imaginent la région sans éoliennes, panneaux solaires ni barrages&nbsp;; les triangles, sans le nucléaire (c'est un <a class="lien-lexique" href="#lex-et-si">«&nbsp;et si&nbsp;»</a>). Les triangles sont tous très bas&nbsp;: sans le nucléaire, il manquerait beaucoup d'électricité chaque année.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: sans le nucléaire, la région importerait toutes les années (24 à 37&nbsp;TWh). Sans les renouvelables, elle importerait 8 années sur 13, dont toutes celles de 2020 à 2024. Les deux filières sont nécessaires à l'export&nbsp;; aucune ne suffit seule. Trois années sans renouvelables sont à moins de 1&nbsp;TWh de l'équilibre (2014, 2016, 2025)&nbsp;: le compte de 8 années sur 13 est un ordre de grandeur, pas un chiffre exact.</p>
@@ -112,6 +136,15 @@
       <h2 id="these-2-titre">«&nbsp;La Nouvelle-Aquitaine consomme nettement plus d'électricité en hiver qu'en été&nbsp;»</h2>
       <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict&nbsp;: <strong>confirmée</strong> au seuil de +25&nbsp;%</p>
 
+      <div class="en-bref">
+        <p class="en-bref-titre">En bref, en mots simples</p>
+        <p><strong>Oui.</strong> Un jour d'hiver, la région consomme environ <strong>une fois et demie</strong> l'électricité d'un
+        jour d'été&nbsp;: environ 154&nbsp;<a class="lien-lexique" href="#lex-gwh">GWh</a> par jour en janvier, contre une centaine en été. C'est vrai pour
+        chacune des 13 années étudiées.</p>
+        <p>Pour dire «&nbsp;nettement plus&nbsp;», nous avons demandé au moins <strong>un quart de plus</strong> (+25&nbsp;%)&nbsp;: un
+        <a class="lien-lexique" href="#lex-seuil">seuil</a> largement dépassé. Le froid y est pour beaucoup (c'est l'idée suivante).</p>
+      </div>
+
       <p>
         «&nbsp;Plus&nbsp;», c'est facile à vérifier. «&nbsp;Nettement&nbsp;», il faut le chiffrer&nbsp;: nous avons fixé,
         avant tout calcul, qu'un hiver consommant au moins <strong>un quart de plus</strong> que l'été
@@ -124,6 +157,7 @@
       <figure class="figure" id="fig-t2-mois">
         <h3 class="figure-titre">Consommation moyenne par jour, mois par mois</h3>
         <p class="figure-sous-titre">En GWh par jour. Une ligne grise par année (2013-2025), la moyenne en couleur.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> De gauche à droite, les mois de l'année&nbsp;; plus le point est haut, plus la région a consommé ce mois-là. Chaque ligne grise est une année, la ligne bleue est leur moyenne. La forme en «&nbsp;U&nbsp;» dit l'essentiel&nbsp;: on consomme beaucoup en hiver (aux deux bouts), peu en été (au milieu).</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: la courbe forme un «&nbsp;U&nbsp;»&nbsp;: environ 154&nbsp;GWh par jour en janvier, 97 à 102 de mai à septembre. Toutes les années ont la même forme.</p>
@@ -136,6 +170,7 @@
       <figure class="figure" id="fig-t2-seuil">
         <h3 class="figure-titre" id="fig-t2-seuil-titre">Combien l'hiver consomme-t-il de plus que l'été&nbsp;? Et à partir de quand est-ce «&nbsp;nettement&nbsp;»&nbsp;?</h3>
         <p class="figure-sous-titre">Chaque barre&nbsp;: de combien de % la consommation moyenne d'un jour d'hiver dépasse celle d'un jour d'été, année par année. Le curseur fixe ce qu'on appelle «&nbsp;nettement plus&nbsp;».</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre est une année. Sa hauteur dit de combien l'hiver a consommé plus que l'été&nbsp;: une barre à +50&nbsp;% veut dire que l'hiver a consommé une fois et demie l'électricité de l'été. La ligne pointillée est la barre à franchir pour parler de «&nbsp;nettement plus&nbsp;» (nous avons choisi +25&nbsp;%, un quart de plus). Les barres pleines la dépassent, les barres vides non. Le compteur à côté dit combien d'années la dépassent. <strong>Essayez&nbsp;:</strong> montez le curseur pour être plus exigeant, et regardez à partir de quand la thèse ne tient plus.</p>
         <div class="controles controles--ligne">
           <label for="t2-seuil">«&nbsp;Nettement plus&nbsp;» = au moins <output data-role="seuil-valeur" for="t2-seuil">+25&nbsp;%</output></label>
           <input type="range" id="t2-seuil" data-role="seuil" min="0" max="100" step="1" value="25"
@@ -173,6 +208,7 @@
       <figure class="figure" id="fig-t2-jours">
         <h3 class="figure-titre">Un jour d'hiver consomme-t-il presque toujours plus qu'un jour d'été&nbsp;?</h3>
         <p class="figure-sous-titre">Chaque barre compte les jours dont la consommation tombe dans une même tranche de 5&nbsp;GWh&nbsp;: à gauche les jours qui consomment peu, à droite ceux qui consomment beaucoup. En haut les jours d'hiver, en bas les jours d'été, 2013-2025.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> On a rangé les jours d'hiver et les jours d'été selon l'électricité qu'ils ont consommée. Plus une barre est haute, plus il y a de jours qui ont consommé cette quantité. Les jours d'hiver (en haut) sont regroupés plus à droite que les jours d'été (en bas)&nbsp;: ils consomment plus. Le trait pointillé marque le jour d'été qui a le plus consommé&nbsp;: presque tous les jours d'hiver sont au-delà.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture" data-role="lecture"></p>
@@ -185,6 +221,7 @@
       <figure class="figure" id="fig-t2-jours-inverse">
         <h3 class="figure-titre">Un jour d'hiver consomme-t-il presque toujours plus qu'un jour d'été&nbsp;? (axes inversés)</h3>
         <p class="figure-sous-titre">Les mêmes jours, vus autrement&nbsp;: chaque barre compte les jours dont la consommation tombe dans une même tranche de 5&nbsp;GWh, en bas les jours qui consomment peu, en haut ceux qui consomment beaucoup. À gauche les jours d'hiver, à droite les jours d'été, 2013-2025.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Le même graphique, tourné&nbsp;: plus une barre est longue, plus il y a de jours qui ont consommé cette quantité. Les jours d'hiver (à gauche) sont placés plus haut que les jours d'été (à droite)&nbsp;: ils consomment plus. Le trait pointillé marque le jour d'été qui a le plus consommé&nbsp;: presque tous les jours d'hiver sont au-dessus.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture" data-role="lecture"></p>
@@ -210,6 +247,16 @@
       <h2 id="these-3-titre">«&nbsp;Plus il fait froid, plus la Nouvelle-Aquitaine consomme d'électricité&nbsp;»</h2>
       <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict&nbsp;: <strong>confirmée</strong> sous 15,5&nbsp;°C, avec une réserve pour l'été</p>
 
+      <div class="en-bref">
+        <p class="en-bref-titre">En bref, en mots simples</p>
+        <p><strong>Oui, tant qu'il fait moins de 15,5&nbsp;°C</strong> en moyenne dans la journée, c'est-à-dire un peu plus de la moitié
+        des jours de l'année. Sous cette température, <strong>chaque degré en moins fait consommer environ 5&nbsp;% d'électricité
+        en plus</strong> à la région (le chauffage). Un jour à 2&nbsp;°C consomme ainsi environ 57&nbsp;<a class="lien-lexique" href="#lex-gwh">GWh</a> de plus qu'un
+        jour à 12&nbsp;°C, plus de la moitié de ce que la région consomme un jour d'été.</p>
+        <p>Une réserve&nbsp;: quand il fait <strong>très chaud</strong> (au-dessus de 20,5&nbsp;°C), la consommation remonte un peu, sans
+        doute à cause de la climatisation, et cet effet grandit ces dernières années.</p>
+      </div>
+
       <p>
         La thèse 2 a montré que l'hiver consomme plus que l'été. Celle-ci va plus loin&nbsp;: elle affirme que la
         consommation <strong>suit la température</strong>, jour après jour. Nous avons mis face à face, pour chacun des
@@ -222,6 +269,7 @@
       <figure class="figure" id="fig-t3-nuage">
         <h3 class="figure-titre" id="fig-t3-nuage-titre">Chaque jour, la température et la consommation&nbsp;: à partir de quelle température le froid fait-il consommer&nbsp;?</h3>
         <p class="figure-sous-titre">Un point par jour, 2018-2025. Consommation en GWh par jour, ramenée à un jour de semaine ordinaire (sans l'effet des week-ends et des jours fériés). La ligne est le modèle&nbsp;: une pente sous la température de bascule, presque plate au-dessus.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque point est un jour. Plus il est à droite, plus il faisait chaud&nbsp;; plus il est haut, plus la région a consommé d'électricité. À gauche, les points bleus (jours froids) forment une pente&nbsp;: plus il fait froid, plus on consomme. Au milieu, les points gris restent à peu près à la même hauteur&nbsp;: la température n'y change presque rien. À droite, les points orange (fortes chaleurs) remontent un peu. La ligne verticale est la <a class="lien-lexique" href="#lex-bascule">température de bascule</a>&nbsp;: là où le froid commence à compter. <strong>Essayez&nbsp;:</strong> déplacez-la, et regardez la ligne du modèle coller plus ou moins bien aux points.</p>
         <div class="controles controles--ligne">
           <label for="t3-bascule">Température de bascule&nbsp;: <output data-role="bascule-valeur" for="t3-bascule">15,5&nbsp;°C</output></label>
           <input type="range" id="t3-bascule" data-role="bascule" min="10" max="20" step="0.5" value="15.5"
@@ -250,6 +298,7 @@
       <figure class="figure" id="fig-t3-mois">
         <h3 class="figure-titre">Est-ce le froid, ou seulement l'hiver&nbsp;?</h3>
         <p class="figure-sous-titre">Pour chaque mois, on compare les jours plus froids et les jours plus doux <strong>de ce même mois</strong> (même durée du jour, même calendrier)&nbsp;: de combien de GWh la consommation augmente-t-elle par degré en moins&nbsp;? Moyenne 2018-2025.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre est un mois. On compare les jours froids et les jours doux <strong>d'un même mois</strong>, pour être sûr que c'est bien le froid qui joue, et pas seulement l'hiver (jours plus courts, fêtes…). Hauteur de la barre&nbsp;: l'électricité consommée en plus quand il fait 1&nbsp;degré de moins. En hiver, les barres montent nettement&nbsp;: un jour plus froid consomme plus. En été, elles passent sous zéro&nbsp;: c'est alors un jour plus <em>chaud</em> qui consomme plus.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: de novembre à mars, même à l'intérieur du mois, un jour plus froid consomme 4 à 5&nbsp;GWh de plus par degré&nbsp;: c'est bien le froid qui fait consommer, pas seulement la saison. Chaque hiver de 2018-2019 à 2024-2025 le confirme (3,6 à 5,3&nbsp;GWh par degré). En juin, juillet et août, l'effet s'inverse&nbsp;: un jour plus <em>chaud</em> consomme plus.</p>
@@ -262,6 +311,7 @@
       <figure class="figure" id="fig-t3-annees">
         <h3 class="figure-titre">La relation tient-elle chaque année&nbsp;? Et l'été, que se passe-t-il&nbsp;?</h3>
         <p class="figure-sous-titre">GWh de plus par jour, par degré. En bleu&nbsp;: par degré <strong>en moins</strong> sous 15,5&nbsp;°C (chauffage). En orange&nbsp;: par degré <strong>en plus</strong> au-dessus de 20,5&nbsp;°C (climatisation, probablement).</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque point est une année. Points bleus&nbsp;: ce que le froid ajoute à la consommation de la journée, pour chaque degré en moins. Points orange&nbsp;: ce que la chaleur ajoute, pour chaque degré en plus. Le petit trait vertical autour de chaque point est une <a class="lien-lexique" href="#lex-intervalle">fourchette</a>&nbsp;: la vraie valeur s'y trouve très probablement. Les tirets gris marquent le tiers de l'effet du froid&nbsp;: quand un point orange les dépasse, la chaleur commence à peser.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: l'effet du froid est très stable, de 5,3 à 6,0&nbsp;GWh par degré selon l'année, et baisse légèrement depuis 2023. L'effet de la chaleur est environ trois fois plus faible par degré, mais il est bien réel (son intervalle ne touche jamais zéro) et il grandit&nbsp;: en 2024 et 2025, il dépasse le tiers de l'effet du froid, la limite que nous avions fixée avant calcul (trait pointillé). Sur 2018-2025, il reste juste sous cette limite (0,29&nbsp;; intervalle 0,25 à 0,33).</p>
@@ -289,6 +339,16 @@
       <h2 id="these-4-titre">«&nbsp;En 2022, la Nouvelle-Aquitaine a dû importer de l'électricité à cause de la chute de son nucléaire&nbsp;»</h2>
       <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict&nbsp;: <strong>confirmée</strong>, la crise débordant un peu de l'année 2022</p>
 
+      <div class="en-bref">
+        <p class="en-bref-titre">En bref, en mots simples</p>
+        <p><strong>Oui.</strong> En 2022, les deux centrales nucléaires de la région (Blayais en Gironde, Civaux dans la Vienne)
+        ont produit <strong>presque deux fois moins</strong> que d'habitude&nbsp;: leurs réacteurs ont beaucoup moins tourné, sans
+        qu'aucun ne ferme. Pour la seule fois en 13 ans, la région a dû <strong>acheter de l'électricité à ses voisines</strong>
+        (<a class="lien-lexique" href="#lex-export">importer</a>)&nbsp;: 6,3&nbsp;<a class="lien-lexique" href="#lex-twh">TWh</a>, à peu près ce qu'elle consomme en 55 jours.</p>
+        <p>D'autres choses ont changé en 2022 (moins d'eau pour les barrages, par exemple), mais plus de soleil, plus de vent et
+        une consommation en baisse ont plus que compensé&nbsp;: c'est bien le nucléaire qui a fait basculer la région.</p>
+      </div>
+
       <p>
         La thèse 1 l'a montré&nbsp;: sur 13 ans, la région n'a importé qu'<strong>une seule année</strong>, 2022, et
         elle a même importé 6,3&nbsp;TWh, 15&nbsp;% de ce qu'elle a consommé. Cette année-là, ses centrales nucléaires
@@ -302,6 +362,7 @@
       <figure class="figure" id="fig-t4-cascade">
         <h3 class="figure-titre" id="fig-t4-cascade-titre">D'une année normale à 2022&nbsp;: qu'est-ce qui a fait passer la région de l'export à l'import&nbsp;?</h3>
         <p class="figure-sous-titre">Solde de la région en TWh (production − consommation&nbsp;: au-dessus de zéro, elle exporte&nbsp;; en dessous, elle importe). À gauche, le solde d'une année normale&nbsp;; chaque marche montre ce que la filière (ou la consommation) a changé en 2022&nbsp;; à droite, le solde réel de 2022.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Se lit de gauche à droite, comme un escalier. La première colonne est le surplus d'une <a class="lien-lexique" href="#lex-mediane">année normale</a>&nbsp;: la région vend environ 10&nbsp;TWh à ses voisines. Chaque marche montre ce qu'un changement de 2022 a ajouté (marche qui monte) ou retiré (marche qui descend). La très grande marche qui descend, c'est le nucléaire. La dernière colonne est le résultat réel de 2022&nbsp;: sous zéro, la région a dû acheter de l'électricité. <strong>Essayez&nbsp;:</strong> le bouton «&nbsp;Et si…&nbsp;» remet le nucléaire à son niveau habituel&nbsp;; la région repasse alors au-dessus de zéro.</p>
         <div class="controles controles--ligne">
           <label>Année «&nbsp;normale&nbsp;» prise comme point de départ
             <select data-role="reference"></select>
@@ -325,6 +386,7 @@
       <figure class="figure" id="fig-t4-nucleaire">
         <h3 class="figure-titre">Un accident de quelques semaines, ou une année entière&nbsp;?</h3>
         <p class="figure-sous-titre">Production nucléaire de la région, en TWh par mois. La bande grise couvre les autres années (de la plus faible à la plus forte, 2022 exclue)&nbsp;; le pointillé est leur médiane.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> De gauche à droite, les mois de l'année&nbsp;; plus la ligne est haute, plus les centrales nucléaires ont produit. La bande grise montre ce qui est habituel (de la plus faible à la plus forte des autres années). La ligne bleue de 2022 passe presque tout le temps sous cette bande&nbsp;: les centrales ont beaucoup moins produit que d'habitude, et pas seulement quelques semaines.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: en 2022, le nucléaire produit moins qu'une année normale <strong>chaque mois</strong>, et moins que la plus faible des autres années 9 mois sur 12&nbsp;; au plus bas, en août, il ne produit que 0,8&nbsp;TWh, le quart d'un mois d'août ordinaire. La chute commence dès novembre 2021 et dure jusqu'en mars 2023.</p>
@@ -337,9 +399,10 @@
       <figure class="figure" id="fig-t4-solde">
         <h3 class="figure-titre">Quand la région a-t-elle importé&nbsp;?</h3>
         <p class="figure-sous-titre">Solde de chaque mois, en TWh, de 2020 à 2024&nbsp;: barre vers le haut, la région exporte&nbsp;; vers le bas, elle importe.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre est un mois, de 2020 à 2024. Barre vers le haut (▲)&nbsp;: ce mois-là, la région avait de l'électricité en trop et en a vendu. Barre vers le bas (▼)&nbsp;: elle en manquait et en a acheté. La zone colorée marque la période où le nucléaire s'est effondré&nbsp;: presque toutes ses barres descendent.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: de novembre 2021 à mars 2023, la région importe <strong>16 mois sur 17</strong>, exactement pendant la chute du nucléaire&nbsp;; dès que les réacteurs reviennent, au printemps 2023, elle exporte de nouveau. Sur les 13 années, plus le nucléaire d'un mois s'écarte de la normale, plus le solde s'en écarte aussi (corrélation de 0,83).</p>
+          <p class="lecture">Lecture&nbsp;: de novembre 2021 à mars 2023, la région importe <strong>16 mois sur 17</strong>, exactement pendant la chute du nucléaire&nbsp;; dès que les réacteurs reviennent, au printemps 2023, elle exporte de nouveau. Sur les 13 années, plus le nucléaire d'un mois s'écarte de la normale, plus le solde s'en écarte aussi (<a class="lien-lexique" href="#lex-correlation">corrélation</a> de 0,83, sur une échelle qui va jusqu'à 1).</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ)&nbsp;; calculs de l'équipe. Solde = production totale − consommation du mois. Le seul mois d'export de cette période (mai 2022, +0,1&nbsp;TWh) est presque à l'équilibre.</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
@@ -359,6 +422,15 @@
       <h2 id="these-5-titre">«&nbsp;De 2015 à 2025, la production solaire de la Nouvelle-Aquitaine a fortement augmenté grâce à l'essor de son parc, pas grâce à un meilleur ensoleillement&nbsp;»</h2>
       <p class="verdict verdict--confirmee"><span aria-hidden="true">✓</span> Verdict&nbsp;: <strong>confirmée</strong>, l'ensoleillement apparent ayant même baissé</p>
 
+      <div class="en-bref">
+        <p class="en-bref-titre">En bref, en mots simples</p>
+        <p><strong>Oui.</strong> En dix ans, la production des panneaux solaires de la région a été <strong>multipliée par plus
+        de 4</strong> (de 1,8 à 7,5&nbsp;<a class="lien-lexique" href="#lex-twh">TWh</a>). La raison&nbsp;: on a installé beaucoup plus de panneaux (4,5 fois plus de
+        <a class="lien-lexique" href="#lex-puissance">puissance</a>).</p>
+        <p>Le soleil, lui, n'a pas aidé&nbsp;: en moyenne, un panneau a même produit un peu <strong>moins</strong> ces dernières années
+        qu'au début (c'est le <a class="lien-lexique" href="#lex-facteur-charge">facteur de charge</a>).</p>
+      </div>
+
       <p>
         En 2015, les panneaux solaires de la région ont produit 1,8&nbsp;TWh d'électricité&nbsp;; en 2025,
         <strong>7,5&nbsp;TWh</strong>, assez pour couvrir 18&nbsp;% de sa consommation. Deux choses peuvent faire monter
@@ -373,6 +445,7 @@
       <figure class="figure" id="fig-t5-indices">
         <h3 class="figure-titre" id="fig-t5-indices-titre">Plus de panneaux, ou plus de soleil&nbsp;?</h3>
         <p class="figure-sous-titre">Production solaire, puissance installée en service et facteur de charge, en indice (100 = l'année de départ). Échelle logarithmique&nbsp;: un doublement fait toujours la même hauteur, et l'écart de la production se lit comme la somme des écarts du parc et du facteur de charge.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Les trois lignes partent toutes de 100 l'année de départ, pour comparer leur croissance&nbsp;: 200 veut dire «&nbsp;deux fois plus qu'au départ&nbsp;» (c'est un <a class="lien-lexique" href="#lex-indice">indice</a>). Ligne jaune épaisse&nbsp;: l'électricité solaire produite. Tirets&nbsp;: la quantité de panneaux installés. Pointillés&nbsp;: ce que produit un panneau en moyenne, qui dépend surtout du soleil (le <a class="lien-lexique" href="#lex-facteur-charge">facteur de charge</a>). La production monte avec les tirets, tandis que les pointillés restent à plat ou baissent&nbsp;: la hausse vient des nouveaux panneaux. L'échelle est <a class="lien-lexique" href="#lex-log">logarithmique</a>&nbsp;: chaque doublement prend la même hauteur.</p>
         <div class="controles controles--ligne">
           <label>Année de départ
             <select data-role="debut"></select>
@@ -387,7 +460,7 @@
           <div class="panneau-verdict" data-role="panneau"></div>
         </div>
         <figcaption>
-          <p class="lecture">Lecture&nbsp;: de 2015 à 2025, la production solaire est multipliée par <strong>4,1</strong>. Le parc en service est multiplié par 4,5, et le facteur de charge baisse de 9&nbsp;%&nbsp;: le parc explique donc <strong>plus que toute</strong> la hausse (107&nbsp;%), le facteur de charge en retire un peu (−7&nbsp;%). Essayez d'autres années&nbsp;: dès qu'elles sont séparées d'au moins trois ans, la part du parc ne descend jamais sous 80&nbsp;%. Elle ne s'en approche que d'une année à la suivante, quand un été au fort ensoleillement apparent (2018) suit un été ordinaire.</p>
+          <p class="lecture">Lecture&nbsp;: de 2015 à 2025, la production solaire est multipliée par <strong>4,1</strong>. Le parc en service (la puissance des panneaux installés) est multiplié par 4,5, et le facteur de charge (ce que produit en moyenne chaque panneau) baisse de 9&nbsp;%&nbsp;: le parc explique donc <strong>plus que toute</strong> la hausse (107&nbsp;%), le facteur de charge en retire un peu (−7&nbsp;%). Essayez d'autres années&nbsp;: dès qu'elles sont séparées d'au moins trois ans, la part du parc ne descend jamais sous 80&nbsp;%. Elle ne s'en approche que d'une année à la suivante, quand un été au fort ensoleillement apparent (2018) suit un été ordinaire.</p>
           <p class="source">Source&nbsp;: RTE, éCO2mix régional (production, sommes des demi-heures) et parc régional annuel de production par filière (ODRÉ)&nbsp;; calculs de l'équipe (<code>scripts/analyser_these5.py</code>). Parc en service = moyenne du parc au 31&nbsp;décembre de l'année précédente et de l'année. Facteur de charge = production ÷ (parc en service × heures de l'année). Part du parc = ln(rapport des parcs) ÷ ln(rapport des productions).</p>
           <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
         </figcaption>
@@ -397,6 +470,7 @@
       <figure class="figure" id="fig-t5-production">
         <h3 class="figure-titre">Chaque année, l'ensoleillement apparent ne fait qu'ajuster une production portée par le parc</h3>
         <p class="figure-sous-titre">Production solaire annuelle, en TWh. Barres&nbsp;: production réelle. Trait noir&nbsp;: ce qu'aurait produit le parc de l'année avec un ensoleillement apparent ordinaire (facteur de charge médian 2015-2025, 14,9&nbsp;%).</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre jaune est l'électricité solaire réellement produite une année. Le trait noir montre ce que les panneaux installés cette année-là auraient produit avec un soleil «&nbsp;ordinaire&nbsp;». Les barres arrivent presque toujours au niveau du trait&nbsp;: c'est le nombre de panneaux qui fait monter la production, le soleil de l'année n'ajoute ou ne retire qu'un peu.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: le trait suit la montée du parc, et les barres restent collées à lui. L'écart, effet de l'ensoleillement apparent de l'année, ne dépasse jamais 0,25&nbsp;TWh jusqu'en 2023. En 2024, année au facteur de charge le plus bas de la série, la région produit <strong>0,9&nbsp;TWh de moins</strong> que son parc ne l'aurait permis (−13&nbsp;%)&nbsp;: la production ne gagne alors que 5&nbsp;%, alors que le parc a grandi de 20&nbsp;%. En 2025, elle bondit de 29&nbsp;%.</p>
@@ -409,6 +483,7 @@
       <figure class="figure" id="fig-t5-mois">
         <h3 class="figure-titre">Mois par mois&nbsp;: des étés plus ou moins productifs, mais pas d'ensoleillement apparent «&nbsp;en plus&nbsp;»</h3>
         <p class="figure-sous-titre">Écart du facteur de charge de chaque mois à la médiane du même mois (2015-2025), en %. Au-dessus de zéro, les panneaux ont produit plus qu'un mois ordinaire.</p>
+        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre est un mois. Au-dessus de zéro (▲), les panneaux ont produit plus que d'habitude pour ce mois de l'année&nbsp;; en dessous (▼), moins. Si un meilleur soleil avait fait monter la production, les barres des dernières années seraient plutôt au-dessus de zéro. C'est l'inverse&nbsp;: 2024 et 2025 sont plutôt en dessous.</p>
         <div class="graphique" data-role="graphique"></div>
         <figcaption>
           <p class="lecture">Lecture&nbsp;: les mois au-dessus et au-dessous de la normale alternent, sans tendance à la hausse. Les étés 2018 et 2019 ont le facteur de charge le plus haut (+12 et +9&nbsp;% d'avril à septembre)&nbsp;; ceux de 2024 et 2025 le plus bas (−13 et −11&nbsp;%), en partie à cause de la façon de compter le parc en 2024 (voir la figure précédente). Si un meilleur ensoleillement avait porté la hausse de la production, on verrait l'inverse&nbsp;: des années récentes au-dessus de zéro.</p>
@@ -425,6 +500,34 @@
         de cette baisse vient de la façon de compter le parc (révision de 2024), pas du ciel&nbsp;; nos données ne
         mesurent pas l'ensoleillement lui-même.
       </p>
+    </section>
+
+    <!-- ===================================================================
+         Lexique : les mots techniques expliqués simplement
+         =================================================================== -->
+    <section class="these" id="lexique" aria-labelledby="lexique-titre">
+      <h2 id="lexique-titre">Petit lexique</h2>
+      <p>Les mots techniques du site, expliqués simplement. Les liens soulignés en pointillés dans les textes mènent ici.</p>
+      <dl class="lexique">
+        <div class="lexique-terme" id="lex-kwh"><dt>kWh (kilowattheure)</dt><dd>L'unité de la facture d'électricité. Un radiateur électrique de 1&nbsp;000&nbsp;W allumé pendant une heure consomme 1&nbsp;kWh.</dd></div>
+        <div class="lexique-terme" id="lex-gwh"><dt>GWh (gigawattheure)</dt><dd>Un million de kWh. La région consomme en moyenne environ 117&nbsp;GWh par jour&nbsp;: 1&nbsp;GWh, c'est à peu près ce qu'elle consomme en 12&nbsp;minutes.</dd></div>
+        <div class="lexique-terme" id="lex-twh"><dt>TWh (térawattheure)</dt><dd>Mille GWh, soit un milliard de kWh. La région consomme 41 à 44&nbsp;TWh par an&nbsp;: 1&nbsp;TWh, c'est à peu près 9&nbsp;jours de sa consommation.</dd></div>
+        <div class="lexique-terme" id="lex-puissance"><dt>Puissance (MW) et énergie (TWh)</dt><dd>La puissance dit <em>à quelle vitesse</em> on produit ou consomme (comme le débit d'un robinet), l'énergie dit <em>combien au total</em> (comme l'eau dans la baignoire). La <strong>puissance installée</strong> (ou «&nbsp;parc&nbsp;») est le maximum que peuvent fournir toutes les centrales ou tous les panneaux d'une filière&nbsp;; elle se compte en MW (mégawatts, mille kilowatts).</dd></div>
+        <div class="lexique-terme" id="lex-filiere"><dt>Filière</dt><dd>Une famille de moyens de production&nbsp;: nucléaire, thermique fossile (centrales au gaz ou au fioul), hydraulique (barrages), solaire, éolien, bioénergies (bois, biogaz, déchets…).</dd></div>
+        <div class="lexique-terme" id="lex-enr"><dt>Énergies renouvelables</dt><dd>Les filières qui utilisent une ressource qui se renouvelle&nbsp;: l'eau des barrages, le soleil, le vent et les bioénergies. Le nucléaire n'en fait pas partie.</dd></div>
+        <div class="lexique-terme" id="lex-export"><dt>Exporter, importer, solde</dt><dd>L'électricité se stocke très peu&nbsp;: à chaque instant, le réseau doit équilibrer production et consommation. Il relie la région aux régions voisines. Quand la région produit plus qu'elle ne consomme, le surplus part chez ses voisines&nbsp;: elle <strong>exporte</strong>. Quand elle produit moins, elle <strong>importe</strong>. Le <strong>solde</strong> = production − consommation&nbsp;: positif, elle exporte&nbsp;; négatif, elle importe.</dd></div>
+        <div class="lexique-terme" id="lex-facteur-charge"><dt>Facteur de charge</dt><dd>Ce qu'une installation produit vraiment, comparé à ce qu'elle produirait si elle tournait à fond jour et nuit toute l'année. Pour le solaire, il est d'environ 15&nbsp;% (la nuit, les nuages et l'hiver font baisser la moyenne). Il dépend surtout de la météo&nbsp;: c'est un <em>ensoleillement apparent</em>.</dd></div>
+        <div class="lexique-terme" id="lex-seuil"><dt>Seuil</dt><dd>La limite que nous avons fixée <em>avant</em> de faire les calculs pour décider si l'idée reçue est vraie. Par exemple, «&nbsp;nettement plus&nbsp;» = au moins un quart de plus (+25&nbsp;%). Les curseurs du site permettent de déplacer ces seuils.</dd></div>
+        <div class="lexique-terme" id="lex-verdict"><dt>Verdict&nbsp;: confirmée, nuancée, réfutée</dt><dd><strong>Confirmée</strong>&nbsp;: les données donnent raison à l'idée reçue. <strong>Nuancée</strong>&nbsp;: elle est en partie vraie, avec des «&nbsp;mais&nbsp;» importants. <strong>Réfutée</strong>&nbsp;: les données la contredisent.</dd></div>
+        <div class="lexique-terme" id="lex-et-si"><dt>«&nbsp;Et si…&nbsp;» (contrefactuel)</dt><dd>On imagine une situation qui n'a pas eu lieu, en changeant une seule chose&nbsp;: par exemple, «&nbsp;et si la région n'avait pas eu de nucléaire&nbsp;?&nbsp;». Tout le reste est supposé identique. C'est un ordre de grandeur, pas une prédiction exacte.</dd></div>
+        <div class="lexique-terme" id="lex-mediane"><dt>Médiane, année normale</dt><dd>La valeur du milieu&nbsp;: si on range les années de la plus faible à la plus forte, autant d'années sont au-dessus que au-dessous. Une «&nbsp;année normale&nbsp;» est construite avec ces valeurs du milieu, pour ne pas se laisser influencer par une année exceptionnelle.</dd></div>
+        <div class="lexique-terme" id="lex-bascule"><dt>Température de bascule</dt><dd>La température en dessous de laquelle le froid commence à faire consommer plus (on allume le chauffage). Les données la placent à 15,5&nbsp;°C en moyenne sur la journée.</dd></div>
+        <div class="lexique-terme" id="lex-indice"><dt>Indice (100 = année de départ)</dt><dd>Une façon de comparer des grandeurs qui n'ont pas la même unité&nbsp;: on met toutes les courbes à 100 au départ. 150 veut dire «&nbsp;une fois et demie plus&nbsp;», 200 «&nbsp;deux fois plus&nbsp;», 90 «&nbsp;10&nbsp;% de moins&nbsp;».</dd></div>
+        <div class="lexique-terme" id="lex-log"><dt>Échelle logarithmique</dt><dd>Une échelle où chaque doublement prend la même hauteur (de 100 à 200, autant que de 200 à 400). Elle sert à comparer des croissances&nbsp;: deux lignes de même pente grandissent au même rythme.</dd></div>
+        <div class="lexique-terme" id="lex-intervalle"><dt>Fourchette (intervalle à 95&nbsp;%)</dt><dd>Une mesure n'est jamais parfaite&nbsp;: d'autres semaines du même genre auraient donné un chiffre un peu différent. La fourchette donne les valeurs plausibles. Si elle reste entièrement d'un côté d'une limite, on peut conclure sans craindre le hasard.</dd></div>
+        <div class="lexique-terme" id="lex-correlation"><dt>Corrélation</dt><dd>Un nombre entre −1 et 1 qui dit si deux grandeurs bougent ensemble. Proche de 1&nbsp;: quand l'une monte, l'autre monte presque toujours aussi. Proche de 0&nbsp;: pas de lien.</dd></div>
+        <div class="lexique-terme" id="lex-rte"><dt>RTE et éCO2mix</dt><dd>RTE (Réseau de transport d'électricité) gère les grandes lignes électriques en France. Sa base éCO2mix mesure toutes les 30&nbsp;minutes, région par région, ce que chaque filière produit et ce qui est consommé&nbsp;: c'est notre principale source.</dd></div>
+      </dl>
     </section>
 
     <!-- ===================================================================
@@ -476,6 +579,7 @@
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Analyse d'une thèse de tendance : proposition d'énoncé, décomposition exacte de la hausse (parc × facteur de charge, en logarithmes), variantes de bornes, contrefactuels, contrôle du parc par une deuxième mesure (taux de charge éCO2mix), sensibilité aux seuils, verdict proposé, puis section du site (indices D3 avec choix des années et panneau de décomposition, deux figures Plot)</td><td>« fais la thèse 5 »</td><td>GIA <em>(à valider)</em></td></tr>
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Audit critique des thèses (cohérence des règles de verdict, critères statistiques, affirmations du site), corrections et justification chiffrée des verdicts (intervalles par bootstrap, repères mesurés)</td><td>« fait un audit de nos thèses et dis moi ce qui ne va pas » ; « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier »</td><td>AIA <em>(à valider)</em></td></tr>
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Mise en conformité des livrables avec le sujet : section IAgraphie du site générée par script, correctif d'affichage mobile, faits tirés des journaux pour le bilan, documentation de la chaîne de scripts et des dépendances</td><td>« Corriger ces points » (écarts relevés en comparant le dépôt au sujet)</td><td>AIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Vulgarisation du site pour le grand public : encadrés « En bref » par thèse, « Comment lire » pour chaque graphique, guide de lecture en tête de page, petit lexique (unités, solde, facteur de charge, médiane, fourchette…) avec équivalences tirées des données, libellés statistiques reformulés</td><td>« Le site n'est pas accessible aux gens qui n'y connaissent rien. On aimerait que tout le monde puisse comprendre les données et les graphs, donc vulgarise-les »</td><td>GIA <em>(à valider)</em></td></tr>
           </tbody>
         </table>
       </div>

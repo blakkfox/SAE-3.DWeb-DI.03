@@ -218,7 +218,7 @@ function figureNuage(figure, jours, bascules) {
     pente.className = "compteur";
     pente.innerHTML = `<span class="compteur-chiffre">+${fmt.dec1(b.g_gwh_par_degre)}</span>` +
       `<span class="compteur-texte">GWh par jour pour chaque degré en moins sous la bascule ; ` +
-      `${fmt.pct0(100 * b.r2)} des variations jour par jour expliquées</span>`;
+      `la température explique ${fmt.pct0(100 * b.r2)} des écarts de consommation d'un jour à l'autre</span>`;
     panneau.appendChild(pente);
 
     const titre = document.createElement("p");
@@ -255,7 +255,7 @@ function figureNuage(figure, jours, bascules) {
     sv.append("path").attr("fill", "none").attr("stroke", c.texte2).attr("stroke-width", 1.5)
       .attr("d", d3.line().x((l) => xb(l.tstar)).y((l) => yr(l.r2))(bascules));
     sv.append("text").attr("x", xb(10) + 2).attr("y", yr(bascules[0].r2) - 6).attr("font-size", 10)
-      .attr("fill", c.texte2).text("qualité de l'ajustement");
+      .attr("fill", c.texte2).text("qualité de l'ajustement (haut = mieux)");
     sv.append("g").attr("transform", `translate(0,${114})`)
       .call(d3.axisBottom(xb).tickValues([10, 12, 14, 16, 18, 20]).tickFormat((v) => `${v} °C`).tickSize(4))
       .call((g) => g.select(".domain").remove())

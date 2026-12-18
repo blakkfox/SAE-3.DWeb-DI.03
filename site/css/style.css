@@ -170,17 +170,19 @@ h1 {
 .sommaire ol {
   display: flex; gap: 0.2rem;
   list-style: none; margin: 0; padding: 0.6rem 0;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   flex-wrap: wrap;
 }
 /* Sur petit écran : une seule ligne qui défile horizontalement */
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .sommaire ol { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
 }
+/* Un peu plus large que le texte pour que les 7 onglets tiennent sur une ligne */
+.sommaire .conteneur { max-width: 66rem; }
 .sommaire li { flex: none; }
 .sommaire a {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.4rem 0.7rem 0.4rem 0.4rem;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.6rem 0.4rem 0.4rem;
   border-radius: 999px;
   text-decoration: none; color: var(--texte-2); font-weight: 500;
   transition: background-color 0.15s, color 0.15s;
@@ -256,6 +258,48 @@ main:focus { outline: none; }
   box-shadow: var(--ombre);
 }
 .conclusion strong:first-child { color: var(--accent); }
+
+/* ---------- Vulgarisation : guide, « En bref », « Comment lire », lexique ---------- */
+
+.guide-lecture {
+  margin: 2rem 0 0; padding: 1rem 1.25rem; max-width: 44rem;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06); color: var(--entete-texte-2); font-size: 0.95rem;
+}
+.guide-lecture-titre { margin: 0 0 0.4rem; font-weight: 600; color: var(--entete-texte); }
+.guide-lecture ol { margin: 0; padding-left: 1.25rem; }
+.guide-lecture li { margin: 0.15rem 0; }
+.guide-lecture strong { color: var(--entete-texte); }
+
+.en-bref {
+  max-width: 46rem; margin: 1.25rem 0 1.5rem; padding: 1rem 1.25rem;
+  background: var(--fond-graphique); border: 1px solid var(--bordure);
+  border-left: 5px solid var(--soleil); border-radius: 12px; box-shadow: var(--ombre);
+}
+.en-bref-titre {
+  margin: 0 0 0.4rem; font-size: 0.8rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--texte-2);
+}
+.en-bref p { margin: 0.4rem 0; }
+.en-bref ul { margin: 0.4rem 0; padding-left: 1.25rem; }
+
+.comment-lire {
+  margin: 0 0 1rem; padding: 0.6rem 0.9rem; font-size: 0.92rem;
+  background: var(--accent-doux); border-radius: 8px;
+}
+.comment-lire > strong:first-child { color: var(--accent); }
+
+.lien-lexique { text-decoration: underline dotted; text-underline-offset: 0.2em; color: inherit; }
+.lien-lexique:hover { color: var(--accent); }
+
+.lexique { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.lexique-terme {
+  padding: 0.9rem 1.1rem; background: var(--fond-graphique);
+  border: 1px solid var(--bordure); border-radius: 10px; scroll-margin-top: 5rem;
+}
+.lexique-terme:target, .lexique-terme.surligne { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-doux); }
+.lexique dt { font-weight: 700; margin: 0 0 0.3rem; }
+.lexique dd { margin: 0; font-size: 0.93rem; }
 
 /* Liens « précédent / suivant » en bas de section */
 .suite {
