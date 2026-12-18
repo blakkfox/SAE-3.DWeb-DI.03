@@ -76,7 +76,6 @@ python3 scripts/copier_donnees_site.py
 | 4.3 Solde mensuel 2020-2024 | Observable Plot | survol détaillé |
 | 5.1 Production, parc et facteur de charge en indice | **D3 sur mesure** | **choix des années de départ et d'arrivée** : les indices et le panneau de décomposition (part de la hausse due au parc / au facteur de charge) se recalculent ; années atteignables au clavier ; survol détaillé |
 | 5.2 Production solaire réelle et production à ensoleillement apparent ordinaire | Observable Plot | survol détaillé |
-| 5.3 Écart mensuel du facteur de charge | Observable Plot | survol détaillé |
 
 **Honnêteté graphique.** Axes à partir de zéro pour les quantités (TWh, GWh, nombre de jours). L'écart
 hiver / été de la figure 2.2 est exprimé en « % de plus en hiver », ce qui permet aussi un axe à partir de 0. Échelle

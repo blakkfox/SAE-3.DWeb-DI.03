@@ -217,18 +217,6 @@
         </figcaption>
       </figure>
 
-      <!-- Figure 2.4 : même distribution, axes inversés -->
-      <figure class="figure" id="fig-t2-jours-inverse">
-        <h3 class="figure-titre">Un jour d'hiver consomme-t-il presque toujours plus qu'un jour d'été&nbsp;? (axes inversés)</h3>
-        <p class="figure-sous-titre">Les mêmes jours, vus autrement&nbsp;: chaque barre compte les jours dont la consommation tombe dans une même tranche de 5&nbsp;GWh, en bas les jours qui consomment peu, en haut ceux qui consomment beaucoup. À gauche les jours d'hiver, à droite les jours d'été, 2013-2025.</p>
-        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Le même graphique, tourné&nbsp;: plus une barre est longue, plus il y a de jours qui ont consommé cette quantité. Les jours d'hiver (à gauche) sont placés plus haut que les jours d'été (à droite)&nbsp;: ils consomment plus. Le trait pointillé marque le jour d'été qui a le plus consommé&nbsp;: presque tous les jours d'hiver sont au-dessus.</p>
-        <div class="graphique" data-role="graphique"></div>
-        <figcaption>
-          <p class="lecture" data-role="lecture"></p>
-          <p class="source">Source&nbsp;: RTE, éCO2mix régional (ODRÉ), jours complets seulement&nbsp;; calculs de l'équipe. Même axe vertical pour les deux saisons.</p>
-          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
-        </figcaption>
-      </figure>
 
       <p class="conclusion">
         <strong>En résumé.</strong> L'hiver consomme environ une fois et demie l'électricité de l'été, toutes les années,
@@ -479,18 +467,6 @@
         </figcaption>
       </figure>
 
-      <!-- Figure 5.3 : Plot, ensoleillement apparent mois par mois -->
-      <figure class="figure" id="fig-t5-mois">
-        <h3 class="figure-titre">Mois par mois&nbsp;: des étés plus ou moins productifs, mais pas d'ensoleillement apparent «&nbsp;en plus&nbsp;»</h3>
-        <p class="figure-sous-titre">Écart du facteur de charge de chaque mois à la médiane du même mois (2015-2025), en %. Au-dessus de zéro, les panneaux ont produit plus qu'un mois ordinaire.</p>
-        <p class="comment-lire"><strong>Comment lire&nbsp;:</strong> Chaque barre est un mois. Au-dessus de zéro (▲), les panneaux ont produit plus que d'habitude pour ce mois de l'année&nbsp;; en dessous (▼), moins. Si un meilleur soleil avait fait monter la production, les barres des dernières années seraient plutôt au-dessus de zéro. C'est l'inverse&nbsp;: 2024 et 2025 sont plutôt en dessous.</p>
-        <div class="graphique" data-role="graphique"></div>
-        <figcaption>
-          <p class="lecture">Lecture&nbsp;: les mois au-dessus et au-dessous de la normale alternent, sans tendance à la hausse. Les étés 2018 et 2019 ont le facteur de charge le plus haut (+12 et +9&nbsp;% d'avril à septembre)&nbsp;; ceux de 2024 et 2025 le plus bas (−13 et −11&nbsp;%), en partie à cause de la façon de compter le parc en 2024 (voir la figure précédente). Si un meilleur ensoleillement avait porté la hausse de la production, on verrait l'inverse&nbsp;: des années récentes au-dessus de zéro.</p>
-          <p class="source">Source&nbsp;: RTE, éCO2mix régional et parc régional annuel (ODRÉ)&nbsp;; calculs de l'équipe. Parc du mois interpolé entre deux 31&nbsp;décembre. En hiver, la production est faible et un même écart en TWh pèse plus en %&nbsp;: les barres de décembre et janvier sont plus hautes sans compter davantage dans l'année. Le facteur de charge est un ensoleillement <em>apparent</em>&nbsp;: il mêle la météo et d'autres effets (autoconsommation non vue par le réseau, installations limitées quand les prix sont négatifs…) que nos données ne séparent pas.</p>
-          <details class="donnees"><summary>Voir les données en tableau</summary><div data-role="tableau"></div></details>
-        </figcaption>
-      </figure>
 
       <p class="conclusion">
         <strong>En résumé.</strong> En dix ans, la production solaire de la région a été multipliée par plus de quatre,
@@ -580,6 +556,7 @@
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Audit critique des thèses (cohérence des règles de verdict, critères statistiques, affirmations du site), corrections et justification chiffrée des verdicts (intervalles par bootstrap, repères mesurés)</td><td>« fait un audit de nos thèses et dis moi ce qui ne va pas » ; « garde les verdicts qu'on a déjà, cependant utilise les données et tout pour tout justifier »</td><td>AIA <em>(à valider)</em></td></tr>
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Mise en conformité des livrables avec le sujet : section IAgraphie du site générée par script, correctif d'affichage mobile, faits tirés des journaux pour le bilan, documentation de la chaîne de scripts et des dépendances</td><td>« Corriger ces points » (écarts relevés en comparant le dépôt au sujet)</td><td>AIA <em>(à valider)</em></td></tr>
             <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Vulgarisation du site pour le grand public : encadrés « En bref » par thèse, « Comment lire » pour chaque graphique, guide de lecture en tête de page, petit lexique (unités, solde, facteur de charge, médiane, fourchette…) avec équivalences tirées des données, libellés statistiques reformulés</td><td>« Le site n'est pas accessible aux gens qui n'y connaissent rien. On aimerait que tout le monde puisse comprendre les données et les graphs, donc vulgarise-les »</td><td>GIA <em>(à valider)</em></td></tr>
+            <tr><td>Claude Code (Claude Opus 5.5, Anthropic)</td><td>Revue de l'utilité des graphiques du site et retrait des figures redondantes (2.4, 5.3)</td><td>« Vérifie que les graphs apportent tous quelque chose de différent, et s'il y en a qui ne servent à rien n'hésite pas à les supprimer »</td><td>AIA <em>(à valider)</em></td></tr>
           </tbody>
         </table>
       </div>

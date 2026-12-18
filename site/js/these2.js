@@ -5,7 +5,6 @@
 //   curseur de seuil, choix de la comparaison, et vue liée : compteur + bande
 //   qui montre pour quels seuils la thèse tient toutes / certaines / aucune année(s).
 // Figure 2.3 (Observable Plot) : distribution des jours d'hiver et d'été.
-// Figure 2.4 (Observable Plot) : la même distribution, axes inversés.
 
 import {
   chargerCSV, fmt, couleur, legende, remplirTableau, largeur, surRedimensionnement,
@@ -58,7 +57,6 @@ export async function initThese2() {
   figureMois(document.getElementById("fig-t2-mois"), moisMoyen);
   figureSeuil(document.getElementById("fig-t2-seuil"), saisons.filter((d) => d.couple <= DERNIER_COUPLE), sensibilite);
   figureJours(document.getElementById("fig-t2-jours"), jours.filter((d) => d.couple <= DERNIER_COUPLE));
-  figureJoursInverse(document.getElementById("fig-t2-jours-inverse"), jours.filter((d) => d.couple <= DERNIER_COUPLE));
 }
 
 /* =========================================================================
@@ -419,74 +417,6 @@ function figureJours(figure, jours) {
         Plot.text([maxEte], {
           x: (d) => d, frameAnchor: "top", fy: [SAISONS.ete], text: () => `record de l'été : ${fmt.dec1(maxEte)} GWh`,
           dx: 6, dy: 4, textAnchor: "start", fill: couleur("--texte"), fontSize: 11,
-        }),
-      ],
-    })));
-  }
-  dessiner();
-  surRedimensionnement(zone, dessiner);
-
-  // Tableau : nombre de jours par tranche de 10 GWh
-  const tranches = d3.range(60, 200, 10);
-  remplirTableau(
-    figure.querySelector('[data-role="tableau"]'),
-    tranches.map((t) => ({
-      t,
-      hiver: hiver.filter((d) => d.consommation_gwh >= t && d.consommation_gwh < t + 10).length,
-      ete: donnees.filter((d) => d.saison === "ete" && d.consommation_gwh >= t && d.consommation_gwh < t + 10).length,
-    })).filter((d) => d.hiver + d.ete > 0),
-    [
-      { titre: "Consommation du jour", valeur: (d) => `${d.t} à ${d.t + 10} GWh` },
-      { titre: "Jours d'hiver", valeur: (d) => d.hiver },
-      { titre: "Jours d'été", valeur: (d) => d.ete },
-    ],
-    "Nombre de jours par tranche de consommation, étés et hivers 2013-2025"
-  );
-}
-
-/* =========================================================================
-   Figure 2.4 — distribution des jours, axes inversés
-   (consommation du jour en vertical, nombre de jours en horizontal)
-   ========================================================================= */
-
-function figureJoursInverse(figure, jours) {
-  const zone = figure.querySelector('[data-role="graphique"]');
-  const lecture = figure.querySelector('[data-role="lecture"]');
-  const SAISONS = { hiver: "Hiver (déc.-fév.)", ete: "Été (juin-août)" };
-  const donnees = jours.map((d) => ({ ...d, nomSaison: SAISONS[d.saison] }));
-  const coul = { "Hiver (déc.-fév.)": couleur("--serie-1"), "Été (juin-août)": couleur("--serie-2") };
-
-  const maxEte = d3.max(donnees.filter((d) => d.saison === "ete"), (d) => d.consommation_gwh);
-  const hiver = donnees.filter((d) => d.saison === "hiver");
-  const sousMaxEte = hiver.filter((d) => d.consommation_gwh < maxEte).length;
-  const pctSous = (100 * sousMaxEte) / hiver.length;
-  lecture.textContent = `Lecture : les jours d'hiver sont presque tous plus haut que les jours d'été. ` +
-    `Le jour d'été qui a le plus consommé (${fmt.dec1(maxEte)} GWh, ligne pointillée) consomme moins que ` +
-    `${fmt.pct0(100 - pctSous)} des jours d'hiver : seuls ${sousMaxEte} jours d'hiver sur ${fmt.entier(hiver.length)} ` +
-    `consomment moins que lui.`;
-
-  function dessiner() {
-    const W = largeur(zone);
-    zone.innerHTML = "";
-    zone.appendChild(legende(Object.entries(coul).map(([nom, c]) => ({ nom, couleur: c }))));
-    zone.appendChild(Plot.plot(optionsPlot({
-      width: W, height: 520, marginLeft: 56, marginTop: 30, marginBottom: 40,
-      ariaLabel: "Nombre de jours par tranche de consommation, jours d'hiver et jours d'été, 2013-2025 (axes inversés)",
-      ariaDescription: lecture.textContent,
-      y: { label: "↑ Consommation du jour (GWh)", domain: [0, 200], grid: false },
-      x: { label: "Nombre de jours →", grid: true, labelAnchor: "right" },
-      fx: { label: null, domain: Object.values(SAISONS) },
-      color: { domain: Object.keys(coul), range: Object.values(coul) },
-      marks: [
-        Plot.rectX(donnees, Plot.binY({ x: "count" }, {
-          y: "consommation_gwh", fx: "nomSaison", fill: "nomSaison", thresholds: d3.range(0, 205, 5), insetTop: 1, insetBottom: 1,
-          tip: true,
-        })),
-        Plot.ruleX([0], { stroke: couleur("--axe") }),
-        Plot.ruleY([maxEte], { stroke: couleur("--texte"), strokeDasharray: "4 3" }),
-        Plot.text([maxEte], {
-          y: (d) => d, frameAnchor: "right", fx: [SAISONS.ete], text: () => `record de l'été : ${fmt.dec1(maxEte)} GWh`,
-          dy: -8, textAnchor: "end", fill: couleur("--texte"), fontSize: 11,
         }),
       ],
     })));
