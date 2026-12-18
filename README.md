@@ -54,5 +54,5 @@ les fichiers bruts du dépôt sont ceux des dates indiquées dans `SOURCES.md` (
 
 ## Liens
 
-- Récit en ligne : _(à venir)_
+- Récit en ligne : <https://blakkfox.github.io/SAE-3.DWeb-DI.03/> (site hébergé sur GitHub Pages)
 - Voir le site en local : dans VS Code, clic droit sur `site/index.html` → *Open with Live Server* ; ou, depuis la racine du dépôt, `python3 -m http.server 8000`, puis <http://localhost:8000> (redirige vers `site/` ; détails dans [`site/README.md`](site/README.md))
