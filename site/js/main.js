@@ -98,13 +98,37 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
   if (!a) return;
   const id = a.getAttribute("href").slice(1);
-  if (!sections.some((s) => s.id === id)) return;
+  if (!sectionDe(id)) return;
   e.preventDefault();
   if (location.hash !== `#${id}`) history.pushState(null, "", `#${id}`);
-  afficher(id, { defiler: true });
+  aller(id);
 });
 
-window.addEventListener("popstate", () => afficher(location.hash.slice(1), { defiler: true }));
-window.addEventListener("hashchange", () => afficher(location.hash.slice(1), { defiler: true }));
+// Une ancre peut viser une section (#these-2) ou un élément à l'intérieur
+// d'une section (#lex-twh, un mot du lexique) : on affiche alors sa section
+// puis on fait défiler jusqu'à l'élément.
+function sectionDe(id) {
+  if (!id) return null;
+  const el = document.getElementById(id);
+  return el?.closest("main > section") ?? null;
+}
 
-afficher(location.hash.slice(1));
+function aller(id, { defiler = true } = {}) {
+  const section = sectionDe(id);
+  if (!section || section.id === id) {
+    afficher(section?.id ?? id, { defiler });
+    return;
+  }
+  afficher(section.id);
+  const el = document.getElementById(id);
+  el.classList.add("surligne");
+  setTimeout(() => el.classList.remove("surligne"), 2000);
+  el.tabIndex = -1;
+  el.scrollIntoView({ block: "center" });
+  el.focus({ preventScroll: true });
+}
+
+window.addEventListener("popstate", () => aller(location.hash.slice(1)));
+window.addEventListener("hashchange", () => aller(location.hash.slice(1)));
+
+aller(location.hash.slice(1), { defiler: false });

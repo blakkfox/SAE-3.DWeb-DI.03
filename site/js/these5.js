@@ -5,11 +5,10 @@
 //   interactions : choix de l'année de départ et d'arrivée ; panneau lié : part de la hausse due au parc,
 //   critères pour ce choix, et part du parc pour les variantes prévues avant calcul, face au seuil de 2/3.
 // Figure 5.2 (Observable Plot) : production annuelle réelle et production à facteur de charge médian.
-// Figure 5.3 (Observable Plot) : écart du facteur de charge mensuel à la médiane du même mois.
 
 import {
   chargerCSV, fmt, couleur, remplirTableau, largeur, surRedimensionnement,
-  afficherBulle, afficherBulleSurElement, masquerBulle, optionsPlot, MOIS_LONGS, legende,
+  afficherBulle, afficherBulleSurElement, masquerBulle, optionsPlot, legende,
 } from "./commun.js";
 
 const d3 = window.d3;
@@ -29,14 +28,12 @@ const LIBELLE_COURT = {
 const mult = (v) => "×" + fmt.dec1(v);
 
 export async function initThese5() {
-  const [annees, variantes, mois] = await Promise.all([
+  const [annees, variantes] = await Promise.all([
     chargerCSV("these5_annees.csv"),
     chargerCSV("these5_variantes.csv"),
-    chargerCSV("these5_mois.csv"),
   ]);
   figureIndices(document.getElementById("fig-t5-indices"), annees, variantes);
   figureProduction(document.getElementById("fig-t5-production"), annees);
-  figureMois(document.getElementById("fig-t5-mois"), mois);
 }
 
 /** Décomposition exacte entre deux années : production = parc × heures × FC. */
@@ -354,66 +351,5 @@ function figureProduction(figure, annees) {
       { titre: "Facteur de charge (%)", valeur: (d) => fmt.dec1(d.fc) },
     ],
     "Production solaire annuelle réelle et production qu'aurait donnée le parc de l'année avec le facteur de charge médian 2015-2025 (14,9 %)"
-  );
-}
-
-/* =========================================================================
-   Figure 5.3 — Plot : ensoleillement apparent mois par mois
-   ========================================================================= */
-
-function figureMois(figure, mois) {
-  const zone = figure.querySelector('[data-role="graphique"]');
-  const donnees = mois.filter((d) => d.annee >= 2015).map((d) => ({
-    date: new Date(d.annee, d.num_mois - 1, 1), fin: new Date(d.annee, d.num_mois, 1),
-    annee: d.annee, m: d.num_mois, ecart: d.fc_ecart_mediane_pct, fc: d.fc_pct, med: d.fc_mediane_mois_pct,
-    prod: d.production_gwh, sens: d.fc_ecart_mediane_pct >= 0 ? "Plus que d'habitude" : "Moins que d'habitude",
-  }));
-  // moyenne d'avril à septembre de chaque année (la saison qui fait l'essentiel de la production)
-  const etes = d3.rollups(donnees.filter((d) => d.m >= 4 && d.m <= 9), (v) => d3.mean(v, (d) => d.ecart), (d) => d.annee)
-    .map(([annee, v]) => ({ annee, v, x1: new Date(annee, 3, 1), x2: new Date(annee, 9, 1) }));
-
-  function dessiner() {
-    const W = largeur(zone);
-    zone.innerHTML = "";
-    zone.appendChild(legende([
-      { nom: "▲ Plus que d'habitude", couleur: couleur("--serie-4") },
-      { nom: "▼ Moins que d'habitude", couleur: couleur("--texte-2") },
-      { nom: "Moyenne d'avril à septembre (trait)", couleur: couleur("--texte") },
-    ]));
-    zone.appendChild(Plot.plot(optionsPlot({
-      width: W, height: 320, marginLeft: 44,
-      ariaLabel: "Écart du facteur de charge mensuel à la médiane du même mois, 2015-2025",
-      ariaDescription: "Les écarts alternent sans tendance à la hausse ; étés les plus forts : 2018 (+12 %) et 2019 (+9 %) ; " +
-        "les plus faibles : 2024 (−13 %) et 2025 (−11 %).",
-      x: { label: null, type: "time", tickFormat: (d) => (W < 560 ? `’${String(d.getFullYear()).slice(2)}` : String(d.getFullYear())), ticks: d3.timeYear.every(1) },
-      y: { label: "↑ écart à la normale du mois (%)", grid: true, domain: [-40, 60], tickFormat: (v) => fmt.signe1(v).replace(",0", "") },
-      color: { domain: ["Plus que d'habitude", "Moins que d'habitude"], range: [couleur("--serie-4"), couleur("--texte-2")] },
-      marks: [
-        Plot.rect(donnees, { x1: "date", x2: "fin", y1: 0, y2: "ecart", fill: "sens", inset: 0.6 }),
-        Plot.ruleY([0], { stroke: couleur("--texte") }),
-        Plot.ruleY(etes, { x1: "x1", x2: "x2", y: "v", stroke: couleur("--texte"), strokeWidth: 2.5 }),
-        Plot.tip(donnees, Plot.pointerX({
-          x: (d) => new Date((+d.date + +d.fin) / 2), y: "ecart",
-          title: (d) => `${MOIS_LONGS[d.m - 1]} ${d.annee}\nFacteur de charge : ${fmt.dec1(d.fc)} % (normale du mois : ${fmt.dec1(d.med)} %)\n` +
-            `Écart : ${fmt.signe1(d.ecart)} %`,
-        })),
-      ],
-    })));
-  }
-  dessiner();
-  surRedimensionnement(zone, dessiner);
-
-  remplirTableau(
-    figure.querySelector('[data-role="tableau"]'),
-    etes.map((e) => ({ ...e, mois: donnees.filter((d) => d.annee === e.annee) })),
-    [
-      { titre: "Année", valeur: (d) => String(d.annee) },
-      { titre: "Avril-septembre", valeur: (d) => fmt.signe1(d.v) + " %" },
-      ...d3.range(1, 13).map((m) => ({
-        titre: MOIS_LONGS[m - 1].slice(0, 4) + (MOIS_LONGS[m - 1].length > 4 ? "." : ""),
-        valeur: (d) => { const x = d.mois.find((o) => o.m === m); return x ? fmt.signe1(x.ecart) : "—"; },
-      })),
-    ],
-    "Écart du facteur de charge de chaque mois à la médiane du même mois sur 2015-2025, en %"
   );
 }

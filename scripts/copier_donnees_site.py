@@ -39,7 +39,6 @@ FICHIERS = [
     # Thèse 5
     "these5_annees.csv",
     "these5_variantes.csv",
-    "these5_mois.csv",
 ]
 
 
